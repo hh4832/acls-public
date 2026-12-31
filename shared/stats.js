@@ -2,7 +2,7 @@
 // 同一個瀏覽器分頁工作階段內，同一頁只算一次。只在正式網址運作。
 (function () {
   var URL_ = "https://mlxkhzmatjopvycmrjfx.supabase.co";
-  var KEY = "";   // Supabase publishable key（公開金鑰，只能呼叫計數函式）
+  var KEY = "sb_publishable_k503kpBlOmVcHFTq2a9kkg_aVeS4d9Z";   // Supabase publishable key（公開金鑰，只能呼叫計數函式）
   try {
     if (!KEY || location.hostname !== "hh4832.github.io") return;
     var seg = location.pathname.split("/").filter(Boolean);   // ["acls-public", "cpr", ...]
