@@ -42,3 +42,19 @@
 本教材為作者個人教學資料，不代表任職機構立場。
 
 本投影片供教學使用，不能取代 AHA 官方課程與教材。臨床處置請依病人狀況、藥品仿單與院內規範。
+
+## 三個版本
+
+| 版本 | 位置 | 存取 |
+|---|---|---|
+| Public 公開版 | 本 repo，GitHub Pages | 公開 |
+| Open 授權講師版 | 私人 repo，獨立 Vercel 專案 | 密碼（伺服器端驗證） |
+| Full 講師完整版 | 私人 repo，獨立 Vercel 專案 | 密碼（伺服器端驗證） |
+
+首頁的「版本」區塊連到三個版本；Open 與 Full 的權限在各自的 Vercel 專案獨立驗證，不靠入口頁。Open 與 Full 的受限教材不會自動發布到本 repo。
+
+## 作者識別與授權
+
+- 每頁頁尾、原創圖表與 ECG 動畫署名由 `shared/brand.js` 加上，設定在 `shared/site.js`（作者、版本、原始網站、授權）。三個版本共用同一套程式。
+- 標題頁「教材作者」與「本次授課講師」分開：網址加 `?instructor=姓名` 會在標題頁顯示「本次授課講師」。
+- 未來版本的授權草案（不影響本 repo 既有的 CC BY-NC-SA 4.0 與 MIT）：[EDUCATIONAL-USE-LICENSE-DRAFT.md](EDUCATIONAL-USE-LICENSE-DRAFT.md)（尚未生效，不影響既有授權）。

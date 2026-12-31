@@ -180,6 +180,7 @@ Strip.prototype.draw=function(mode,el){ /* mode: "static" full strip (print) · 
   if(hrv){g.textAlign="right";g.fillStyle=th.tx;g.font="700 15px 'JetBrains Mono',monospace";g.fillText("HR",W-92,26);g.font="700 30px 'JetBrains Mono',monospace";g.fillText(hrv,W-14,32)}
   if(gain<9.5&&c.autoplay===undefined){g.textAlign="right";g.fillStyle=th.tx2;g.font="700 14px 'JetBrains Mono',monospace";g.fillText((gain).toFixed(1)+" mm/mV",W-12,H-10)}
   if(c.label){g.textAlign="left";g.fillStyle=th.tx;g.font="700 18px 'Noto Sans TC','Noto Sans CJK TC',sans-serif";g.fillText(c.label,54,26)}
+  {const a=(window.ACLS_SITE&&window.ACLS_SITE.author)||"懷顥";g.save();g.globalAlpha=.4;g.textAlign="right";g.fillStyle=th.tx2;g.font="500 12px 'JetBrains Mono',monospace";g.fillText("© "+a,W-12,(gain<9.5&&c.autoplay===undefined)?H-30:H-8);g.restore()} /* 作者署名 */
 };
 /* play / pause: every strip starts paused (static strip); the button starts the monitor sweep */
 const css=document.createElement("style");

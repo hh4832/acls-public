@@ -31,6 +31,13 @@ a.card.teal{border-top-color:var(--teal)}a.card.navy{border-top-color:var(--navy
 .help{margin-top:40px;font-size:15px;color:var(--muted)}
 .help b{color:var(--navy)}
 a.card.soon{opacity:.55;pointer-events:none;border-top-color:#9a9486}
+.eds{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-bottom:40px}
+.ed{display:block;background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--navy);border-radius:12px;padding:16px 20px;color:inherit;text-decoration:none}
+.ed.here{border-left-color:var(--red)}.ed.lock{border-left-color:var(--teal)}
+.ed .t{font:700 13px var(--mono);letter-spacing:.1em;color:var(--muted)}
+.ed h3{font-size:20px;color:var(--navy);margin-top:2px}
+.ed p{font-size:14px;color:var(--muted);margin-top:6px}
+.sec{font:700 14px var(--mono);letter-spacing:.14em;color:var(--red);margin:0 0 12px}
 footer{font-size:14px;color:#9a9486;padding:0 24px 40px}
 </style>
 </head>
@@ -38,9 +45,17 @@ footer{font-size:14px;color:#9a9486;padding:0 24px 40px}
 <header><div class="wrap">
   <div class="kicker">ACLS · Open Slides</div>
   <h1>ACLS 教學投影片</h1>
-  <p>依 2025 AHA CPR &amp; ECC 指引整理，照 ACLS 學員課程安排<br>作者：懷顥　急診主治醫師・ACLS 講師</p>
+  <p>依 2025 AHA CPR &amp; ECC 指引整理，照 ACLS 學員課程安排<br>教材作者：懷顥　急診主治醫師・ACLS 講師</p>
 </div></header>
 <main><div class="wrap">
+  <!-- 版本入口：Open / Full 的網址在 Vercel 建好專案後更新 -->
+  <div class="sec">版本 EDITIONS</div>
+  <div class="eds">
+    <a class="ed here" href="#units"><div class="t">PUBLIC · v1.0</div><h3>公開版（本站）</h3><p>學生與自學用，13 個單元，公開瀏覽。</p></a>
+    <a class="ed lock" href="https://acls-open.vercel.app/" rel="nofollow"><div class="t">OPEN · v1.0 · 需密碼</div><h3>授權講師版</h3><p>提供授權講師與特定學員，含講者備註。</p></a>
+    <a class="ed lock" href="https://acls-teaching.vercel.app/" rel="nofollow"><div class="t">FULL · v1.0 · 需密碼</div><h3>講師完整版</h3><p>完整講師教材，僅限講師使用。</p></a>
+  </div>
+  <div class="sec" id="units">教學單元 UNITS</div>
   <div class="grid">
     <a class="card" href="intro/">
       <div class="no">UNIT 00</div>
@@ -123,6 +138,6 @@ footer{font-size:14px;color:#9a9486;padding:0 24px 40px}
   </div>
   <p class="help"><b>操作：</b>← → 翻頁 · F 全螢幕 · N 講者備註 · P 列印（16:9 PDF）· 網址加 <b>#頁碼</b> 直接跳頁；手機自動切換直式閱讀。</p>
 </div></main>
-<footer><div class="wrap">本投影片供教學與課前預習使用，不能取代 AHA 官方課程與教材；臨床處置請依病人狀況與院內規範。© 2026 懷顥，內容以 CC BY-NC-SA 4.0 授權。</div></footer>
+<footer><div class="wrap">本投影片供教學與課前預習使用，不能取代 AHA 官方課程與教材；臨床處置請依病人狀況與院內規範。<br>© 2026 懷顥（Hwai Haw）· ACLS 教學投影片 公開版 v1.0 · 原始網站 <a href="https://hh4832.github.io/acls-public/" style="color:inherit">hh4832.github.io/acls-public</a> · 內容以 CC BY-NC-SA 4.0 授權，程式碼（shared/）以 MIT 授權。教材作者不一定是本次授課講師。</div></footer>
 </body>
 </html>
