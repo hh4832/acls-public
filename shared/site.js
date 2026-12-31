@@ -2,6 +2,7 @@
 window.ACLS_SITE = {
   "author": "懷顥",
   "authorEn": "Hwai Haw",
+  "affiliation": "台北市立聯合醫院陽明院區 急診主治醫師",
   "year": "2026",
   "edition": "Public",
   "editionName": "公開版",
