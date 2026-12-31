@@ -19,6 +19,8 @@
 | 09 急性中風 | [`stroke/`](stroke/) | ✓ |
 | 10 復甦後照護 | [`post-arrest/`](post-arrest/) | ✓ |
 | 11 團隊動力學與 Megacode | [`team-megacode/`](team-megacode/) | ✓ |
+| 12 特殊情況的復甦 | [`special/`](special/) | ✓ |
+| 13 急性肺水腫、低血壓與休克 | [`shock/`](shock/) | ✓ |
 
 ## 原則
 
