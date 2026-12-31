@@ -42,7 +42,7 @@ function go(n){
   document.getElementById("mpg").textContent=(cur+1)+" / "+slides.length;
   document.getElementById("mprev").disabled=cur===0;
   document.getElementById("mnext").disabled=cur===slides.length-1;
-  const nt=slides[cur].querySelector(".notes");notesEl.textContent=nt?nt.textContent:"（本頁無備註）";
+  const nt=slides[cur].querySelector(".notes");notesEl.textContent=nt?nt.textContent:"（本頁無補充說明）";
   try{if(location.hash!=="#"+(cur+1))history.replaceState(null,"","#"+(cur+1))}catch(e){}
 }
 addEventListener("resize",fit);fit();
