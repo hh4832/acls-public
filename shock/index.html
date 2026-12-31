@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>急性肺水腫、低血壓與休克｜ACLS 教學投影片（依 2025 AHA 指引）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/deck.css">
+<style>
+/* ---------- chapter 12 components ---------- */
+.ecgbox{border-radius:12px;overflow:hidden;border:1px solid #1e2a40}
+.ecgbox canvas{display:block}
+.title .ekg-live{position:absolute;left:0;right:0;top:600px;opacity:.95}
+.title .ekg-live .ecgbox{border:0;border-radius:0}
+.toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.toc-item{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:16px;align-items:baseline;background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--navy);border-radius:14px;padding:14px 22px;color:var(--ink);text-decoration:none;transition:border-color .15s}
+.toc-item:hover{border-color:var(--red)}
+.toc-no{grid-row:1/3;font:700 36px var(--mono);color:var(--red);min-width:2.2ch}
+.toc-t{font-weight:900;font-size:24px;color:var(--navy)}
+.toc-d{color:var(--muted);font-size:17px;line-height:1.45;margin-top:4px}
+.t18 th,.t18 td{font-size:18px;line-height:1.42;padding:8px 12px}
+.t17 th,.t17 td{font-size:17px;line-height:1.38;padding:7px 11px}
+.t18 tr.hl td,.t17 tr.hl td{background:#fbecec}
+td .cor,th .cor{margin-left:2px;font-size:14px;padding:1px 7px}
+.li .cor{font-size:14px;padding:1px 7px}
+.card .cor{font-size:14px;padding:1px 7px;vertical-align:2px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.steps .st{background:var(--paper);border:1px solid var(--line);border-top:8px solid var(--navy);border-radius:14px;padding:14px 16px}
+.steps .st.r{border-top-color:var(--red)}.steps .st.t{border-top-color:var(--teal)}.steps .st.a{border-top-color:var(--amber)}
+.steps .st .when{font:700 26px var(--mono);color:var(--red);line-height:1.1}
+.steps .st.t .when{color:var(--teal)}.steps .st.a .when{color:var(--amber)}
+.steps .st h4{font-size:22px;color:var(--navy);margin:6px 0 4px}
+.steps .st p{font-size:18px;line-height:1.45}
+.k3e{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.k3e .cell{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.k3e .cell h4{font-size:21px;color:var(--navy);margin:8px 0 2px}
+.k3e .cell p{font-size:17px;line-height:1.42}
+.qa{font-size:21px;line-height:1.5}
+.ans{margin-top:10px;font-size:20px;line-height:1.5}
+.card .sm2 li{font-size:19px;line-height:1.42;margin:3px 0}
+.tag.tin{background:#e4eaf6;color:var(--navy)}
+.mini{font-size:17px!important;line-height:1.45!important;color:var(--muted)}
+body.m .toc,body.m .steps,body.m .k3e{grid-template-columns:1fr}
+body.m .title .ekg-live{position:relative;top:auto;margin-top:30px}
+</style>
+
+</head>
+<body>
+<div id="stage"><div id="deck">
+
+<!-- ============ TITLE ============ -->
+<section class="slide title">
+  <div class="ekg-live"><div class="ecgbox"><canvas class="ecg" data-r="st" data-h="150" data-sec="6" data-hr="120" data-lead=" " data-autoplay></canvas></div></div>
+  <div class="inner">
+    <div class="kicker">ACLS · 休克</div>
+    <h1>急性肺水腫、低血壓與休克<br><span style="font-size:52px;font-weight:500;color:#c8d3ea">Pulmonary Edema, Hypotension &amp; Shock</span></h1>
+    <p class="sub">先問心率，再問容積，最後問幫浦</p>
+    <p class="sub" style="margin-top:28px;font-size:30px;color:#fff;font-weight:700">講師：台北市立聯合醫院陽明院區　急診主治醫師 懷顥</p>
+    <p class="sub" style="font-size:18px;color:#c8d3ea;margin-top:6px">個人教學資料，不代表任職機構立場</p>
+  </div>
+  <div class="meta">依 2025 AHA CPR &amp; ECC 指引<br>操作：← → 翻頁 · F 全螢幕 · N 講者備註 · E 播放 / 暫停心電圖</div>
+  <div class="notes">開場：低血壓病人先看灌流，再用 Rate → Volume → Pump 的順序找問題。這個單元講休克的辨識、升壓劑怎麼選、急性肺水腫、心因性休克與右心室梗塞，最後帶過其他休克與持續休克的檢查。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Contents · 目錄</div><h2>學習目標與目錄</h2><div class="rule"></div>
+  <div class="cols c2" style="gap:24px;align-items:start">
+    <div><div class="card navy"><h3>學完這個單元，你能</h3><ul class="dots sm"><li>用<b>灌流</b>（意識、皮膚、尿量、乳酸）辨識休克</li><li>依 <b>Rate → Volume → Pump</b> 評估低血壓，並依收縮壓選升壓劑</li><li><b>急性肺水腫</b>第一線：正壓、硝化甘油、利尿劑</li><li><b>心因性休克</b>以再灌流為優先；<b>右心室梗塞</b>避免血管擴張劑</li><li>敗血性、低血容、阻塞性、神經性休克：治療原因</li></ul></div>
+      <p style="margin-top:16px;font-size:19px;line-height:1.9" class="muted">建議等級：<span class="cor c1">1</span> 建議　<span class="cor c2a">2a</span> 合理<br><span class="cor c2b">2b</span> 可考慮　<span class="cor c3">3</span> 無益／有害<br>點選右側章節可直接跳頁</p></div>
+    <div class="toc" style="grid-template-columns:1fr"><a class="toc-item" data-key="休克總論 · 定義與分類" href="#"><span class="toc-no"></span><span class="toc-t">休克總論</span><span class="toc-d">定義與分類 → 臨床表現</span></a><a class="toc-item" data-key="Rate–Volume–Pump · 三要素" href="#"><span class="toc-no"></span><span class="toc-t">Rate–Volume–Pump</span><span class="toc-d">三要素 → 依收縮壓 → 輸液 → 升壓劑 → 情境</span></a><a class="toc-item" data-key="急性肺水腫 · 診斷" href="#"><span class="toc-no"></span><span class="toc-t">急性肺水腫</span><span class="toc-d">診斷 → 第一線 → IV NTG → 不再常規 → 情境</span></a><a class="toc-item" data-key="心因性休克 · 定義與原因" href="#"><span class="toc-no"></span><span class="toc-t">心因性休克</span><span class="toc-d">原因 → 治療 → 右心室梗塞 → 情境</span></a><a class="toc-item" data-key="其他休克 · 敗血性休克" href="#"><span class="toc-no"></span><span class="toc-t">其他休克</span><span class="toc-d">敗血性 → 依原因 → 持續休克</span></a></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">休克總論 · 定義與分類</div>
+  <h2>休克：組織灌流與氧氣供應不足以應付需求</h2><div class="rule" style="margin-bottom:16px"></div>
+  <table class="t18">
+    <tr><th style="width:16%">類型</th><th style="width:34%">血行動力學</th><th style="width:34%">常見原因</th><th>頸靜脈／四肢</th></tr>
+    <tr><td><b>分佈型</b></td><td>前負荷↓、<b>SVR↓</b>、心輸出量不一定</td><td>敗血症、過敏性、神經性、腎上腺功能不足</td><td>扁平／<b>溫暖</b></td></tr>
+    <tr><td><b>低血容</b></td><td><b>前負荷↓</b>、SVR↑、心輸出量↓</td><td>出血、腸胃道流失、燒燙傷</td><td>扁平／冰冷</td></tr>
+    <tr class="hl"><td><b>心因性</b></td><td>前負荷↑、SVR↑、<b>心輸出量↓</b></td><td>心肌梗塞、心律不整、心衰竭、瓣膜疾病</td><td><b>怒張</b>／冰冷、肺水腫</td></tr>
+    <tr><td><b>阻塞性</b></td><td>回流受阻、SVR↑、心輸出量↓</td><td>肺栓塞、心包填塞、張力性氣胸</td><td><b>怒張</b>／冰冷</td></tr>
+  </table>
+  <div class="callout ok" style="margin-top:14px;font-size:19px"><span class="h">另一種分法</span>心因性、低血容、神經性、過敏性、阻塞性 —— 神經性與過敏性都屬於<b>分佈型</b>。</div>
+  <div class="notes">四類分法依 Tintinalli 9e Table 12-1。急診休克病人約：分佈型 33–50%、低血容 31–36%、心因性 14–29%、阻塞性約 1%。同一病人可同時有多種機轉，例如敗血症合併心肌抑制（敗血性心肌病變），或心因性休克後期合併感染。SVR = systemic vascular resistance，全身血管阻力。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">休克總論 · 臨床表現</div>
+  <h2>辨識休克：看灌流，不只看血壓</h2><div class="rule" style="margin-bottom:16px"></div>
+  <div class="cols c2" style="gap:20px">
+    <div class="card navy">
+      <h3>灌流不足的徵象</h3>
+      <ul class="dots sm sm2">
+        <li><b>意識</b>：躁動、混亂、嗜睡</li>
+        <li><b>皮膚</b>：冰冷、斑駁、冒冷汗；微血管回填 &gt; 2–3 秒</li>
+        <li><b>尿量</b> &lt; 0.5 mL/kg/h</li>
+        <li><b>乳酸</b> &gt; 2 mmol/L</li>
+        <li>MAP 常 &lt; 65 mmHg</li>
+      </ul>
+    </div>
+    <div class="card red">
+      <h3>為什麼血壓會騙人</h3>
+      <ul class="dots sm sm2">
+        <li>早期 SVR 代償性上升 → 血壓<b>還正常</b>（隱性休克）</li>
+        <li><b>脈壓變窄</b>常比收縮壓先下降</li>
+        <li>β 阻斷劑、老人、心律調節器：心跳<b>不會快</b></li>
+        <li>低血壓也不一定是休克</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout red" style="margin-top:16px;font-size:19px"><span class="h">重點</span>沒有單一生命徵象或檢驗能診斷休克；要<b>合併</b>意識、皮膚、尿量、乳酸一起看。</div>
+  <div class="notes">依 Tintinalli 9e Ch12（Table 12-2）。隱性休克（cryptic shock）：血壓正常但已有灌流不足，例如乳酸升高。乳酸正常值 &lt; 2.0 mmol/L；升高與預後相關，連續追蹤乳酸下降與預後較好有關。MAP = 平均動脈壓 ≈ 舒張壓 + 1/3 脈壓。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Rate–Volume–Pump · 三要素</div>
+  <h2>評估順序：心率 → 容積 → 幫浦</h2><div class="rule" style="margin-bottom:16px"></div>
+  <div class="cols c3" style="gap:18px">
+    <div class="card amber">
+      <h3>① Rate 心率</h3>
+      <ul class="dots sm sm2">
+        <li>過速 <b>≥ 150</b> 或過緩 <b>&lt; 50</b> 次/分</li>
+        <li>→ 依<b>心律不整流程</b>處理</li>
+        <li>先做 12 導程 ECG</li>
+      </ul>
+    </div>
+    <div class="card teal">
+      <h3>② Volume 容積</h3>
+      <ul class="dots sm sm2">
+        <li>不是心率問題 → 先想<b>容積不足</b></li>
+        <li>肺部<b>沒有囉音</b> → 輸液挑戰</li>
+        <li>出血 → 輸血、止血</li>
+      </ul>
+    </div>
+    <div class="card red">
+      <h3>③ Pump 幫浦</h3>
+      <ul class="dots sm sm2">
+        <li>輸液後血壓仍不升 → <b>幫浦</b>問題</li>
+        <li>依<b>收縮壓</b>選升壓劑或強心劑</li>
+        <li>找原因：AMI、瓣膜、心包</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout ok" style="margin-top:16px;font-size:19px"><span class="h">為什麼這個順序</span>心率問題最快矯正；容積不足最常見、可逆；幫浦問題要藥物或介入，最後處理。</div>
+  <div class="notes">開始前一樣先完成 ACLS 初步評估（ABCDE）：呼吸道、呼吸、給氧、監視器、靜脈管路。Tintinalli 的 RUSH 超音波（Rapid Ultrasound in Shock）也是同樣概念：Pump（心臟）、Tank（容積，IVC）、Pipes（主動脈、深部靜脈）。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Rate–Volume–Pump · 依收縮壓分流</div>
+  <h2>幫浦問題：依收縮壓決定用藥</h2><div class="rule" style="margin-bottom:16px"></div>
+  <table class="t18">
+    <tr><th style="width:24%">收縮壓（SBP）</th><th style="width:26%">臨床</th><th style="width:30%">首選</th><th>劑量</th></tr>
+    <tr class="hl"><td><b>&lt; 70 mmHg</b></td><td>有休克徵候</td><td><b>Norepinephrine</b>，盡速給；考慮多重升壓劑</td><td><span class="dose">0.5–30 µg/min</span> IV 滴注</td></tr>
+    <tr class="hl"><td><b>70–100 mmHg</b></td><td>休克徵候，<b>分佈型</b></td><td><b>Norepinephrine</b></td><td><span class="dose">0.5–30 µg/min</span> IV 滴注</td></tr>
+    <tr><td><b>70–100 mmHg</b></td><td>灌流不佳，<b>心因性</b></td><td><b>Dobutamine</b>（強心劑）</td><td><span class="dose">2–20 µg/kg/min</span> IV 滴注</td></tr>
+    <tr><td><b>&gt; 100 mmHg</b></td><td>無休克徵候，肺水腫</td><td><b>Nitroglycerin</b> IV</td><td><span class="dose">10–20 µg/min</span> 起，往上調</td></tr>
+  </table>
+  <p class="mini" style="margin-top:8px">出處 <span class="tag warn">補充</span> 依早期 AHA ACLS 低血壓／休克／肺水腫流程（2005）整理；SBP 70–100 有休克原為 dopamine，依 SOAP II 與 SSC 改為 norepinephrine。2025 AHA 已無此流程。</p>
+  <div class="callout" style="margin-top:10px;font-size:19px"><span class="h">補充 · 2025 ACC 心因性休克共識</span>Dobutamine 會擴張周邊血管，血壓可能<b>更低</b> → 低血壓的心因性休克先用 <b>norepinephrine</b>，灌流仍差再加 dobutamine。</div>
+  <div class="notes">Dobutamine 有 β2 作用，會讓周邊血管擴張；2025 ACC 心因性休克專家共識建議 norepinephrine 為第一線升壓劑，強心劑用於血壓已維持但灌流仍不足時。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Rate–Volume–Pump · 容積</div>
+  <h2>輸液挑戰：先確認肺部，再給、再評估</h2><div class="rule" style="margin-bottom:14px"></div>
+  <div class="steps" style="grid-template-columns:repeat(3,1fr)">
+    <div class="st t"><div class="when">給之前</div><h4>聽診肺部、超音波</h4><p><b>沒有囉音</b>、沒有輸液禁忌才給<br><span class="tag warn">補充</span> 看 B-lines、IVC</p></div>
+    <div class="st a"><div class="when">給</div><h4>晶體液</h4><p><span class="dose">250–500 mL</span> 快速輸注<br>生理食鹽水或<b>乳酸林格氏液（LR）</b></p></div>
+    <div class="st r"><div class="when">再評估</div><h4>有改善？</h4><p>血壓↑、意識改善 → 可再給<br>沒反應 → <b>幫浦問題</b>，用藥</p></div>
+  </div>
+  <div class="cols c2" style="gap:16px;margin-top:14px">
+    <div class="card navy" style="padding:12px 16px">
+      <h3 style="font-size:21px">被動抬腿測試 <span class="tag warn">補充 · Monnet 2015</span></h3>
+      <ul class="dots sm">
+        <li>從<b>半坐臥 45°</b> → 上身放平、雙腿抬高 <b>45°</b>（調整床，不要用手抬）</li>
+        <li><b>1 分鐘內</b>測心輸出量（超音波 VTI 等）</li>
+        <li>上升 <b>≥ 10%</b> → 對輸液有反應；只看血壓不準</li>
+      </ul>
+    </div>
+    <div>
+      <div class="callout ok" style="margin:0 0 12px;font-size:18px"><span class="h">不能給水的時候</span>明顯<b>急性肺水腫</b>或輸液禁忌 → 直接用藥。</div>
+      <div class="callout" style="margin:0;font-size:18px"><span class="h">補充 · SSC 2026</span>敗血症用<b>平衡晶體液</b>（如 LR）優於生理食鹽水。</div>
+    </div>
+  </div>
+  <div class="notes">補充：聽診對肺水腫不敏感，床邊超音波 B-lines 較敏感。平衡晶體液：乳酸林格氏液（Lactated Ringer's）、Plasma-Lyte 等，氯離子濃度較接近血漿；大量生理食鹽水會造成高氯性代謝性酸中毒。SSC 2026 建議平衡晶體液優於 0.9% 食鹽水（確定性中等）。被動抬腿測試五個原則（Monnet & Teboul, Crit Care 2015）：① 從半坐臥姿勢開始（不是平躺），連同上身放平才能動員腹部內臟的靜脈血；② 用心輸出量或每搏量評估，不能只看血壓；③ 用即時的方法（心臟超音波 VTI、脈搏輪廓分析，或呼吸器病人的 EtCO₂ 上升 ≥ 5%）在 1 分鐘內測量；④ 抬腿前、抬腿中、回到半坐臥後都要測；⑤ 用調整床的方式，避免疼痛、咳嗽、清醒造成交感刺激。腹內壓高時可能偽陰性。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Rate–Volume–Pump · 升壓劑與強心劑</div>
+  <h2>升壓劑與強心劑：作用、劑量、用在哪</h2><div class="rule" style="margin-bottom:14px"></div>
+  <table class="t17">
+    <tr><th style="width:17%">藥物</th><th style="width:15%">受體</th><th style="width:22%">劑量</th><th>用在哪／注意</th></tr>
+    <tr class="hl"><td><b>Norepinephrine</b></td><td>α1 &gt;&gt; β1</td><td><span class="dose">0.5–30 µg/min</span></td><td>多數休克的<b>第一線</b></td></tr>
+    <tr><td><b>Epinephrine</b></td><td>α + β</td><td><span class="dose">2–10 µg/min</span></td><td>第二線；心律不整、乳酸↑</td></tr>
+    <tr><td><b>Vasopressin</b></td><td>V1</td><td><span class="dose">0.03 U/min</span>（固定，不調整）</td><td>加在 norepinephrine 上；不會增加肺血管阻力</td></tr>
+    <tr><td><b>Dobutamine</b></td><td>β1 &gt; β2</td><td><span class="dose">2–20 µg/kg/min</span></td><td>強心；可能<b>降血壓</b>、心律不整</td></tr>
+    <tr><td><b>Dopamine</b></td><td>DA, β, α</td><td><span class="dose">2–20 µg/kg/min</span></td><td>不建議第一線（心律不整多）</td></tr>
+    <tr class="hl"><td><b>Milrinone</b></td><td>PDE3 抑制</td><td><span class="dose">0.375–0.75 µg/kg/min</span></td><td>強心＋擴肺血管 → <b>右心衰竭</b>、肺高壓；會降血壓，腎功能差減量</td></tr>
+  </table>
+  <div class="callout ok" style="margin-top:12px;font-size:18px"><span class="h">補充 · SSC / Tintinalli</span>升壓劑可以先從<b>周邊靜脈</b>開始，不必等中心靜脈導管。</div>
+  <div class="notes">Milrinone：不經 β 受體，增加心肌收縮力並擴張肺動脈與體循環血管，能降低肺血管阻力，常用於右心衰竭、肺高壓、心臟手術後；β 阻斷劑使用者也有效。缺點是低血壓（常需合併 norepinephrine 或 vasopressin）、心律不整，腎臟排除、腎功能差要減量。Vasopressin 不增加肺血管阻力，也是右心衰竭合併低血壓時的選擇（補充）。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Rate–Volume–Pump · 情境練習</div>
+  <h2>情境：量不到血壓的病人</h2><div class="rule"></div>
+  <div class="card navy" style="margin-bottom:16px"><p class="qa">72 歲女性，發燒兩天，今天叫不太醒。檢傷量不到血壓，可觸及脈搏。進急救室後 BP 60/40，HR 120（竇性），RR 28，SpO₂ 92%，四肢溫暖，肺部聽診清楚。</p></div>
+  <div class="cols c3" style="gap:18px">
+    <div class="card red reveal"><h3>Q1　第一個動作？</h3><p class="hint">▶ 點擊顯示</p>
+      <div class="ans">Primary CABD：評估呼吸道與呼吸、<b>給氧</b>、監視器、<b>兩條 IV</b>。</div></div>
+    <div class="card amber reveal"><h3>Q2　如何系統性評估？</h3><p class="hint">▶ 點擊顯示</p>
+      <div class="ans"><b>Rate</b>：HR 120 是代償 → <b>Volume</b>：肺部清楚、IVC 塌陷？→ <b>Pump</b>：心臟收縮。床邊 <b>RUSH</b>：Pump、Tank、Pipes。</div></div>
+    <div class="card teal reveal"><h3>Q3　怎麼處理？</h3><p class="hint">▶ 點擊顯示</p>
+      <div class="ans"><b>1 小時內抗生素</b>；輸液挑戰後補到 <b>30 mL/kg</b>（LR）；MAP 仍 &lt; 65 → <b>norepinephrine</b>；心功能差加 dobutamine。</div></div>
+  </div>
+  <div class="notes">Q2 的 RUSH（Rapid Ultrasound in Shock）：Pump（心臟收縮、心包積液、右心擴大）、Tank（IVC 大小與塌陷、肺部 B-lines、腹腔積液、氣胸）、Pipes（主動脈瘤或剝離、深部靜脈栓塞）。這位病人四肢溫暖、發燒 → 分佈型（敗血性）最可能。Q3：抽血培養與乳酸後 1 小時內給抗生素；SSC 2026 建議前 3 小時至少 30 mL/kg 晶體液（平衡晶體液優先），邊給邊評估；MAP 目標 65 mmHg；norepinephrine 可先從周邊開始；敗血性心肌病變、心輸出量低時加 dobutamine。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">急性肺水腫 · 診斷</div>
+  <h2>急性肺水腫：表現、診斷與原因</h2><div class="rule" style="margin-bottom:16px"></div>
+  <div class="cols c3" style="gap:18px">
+    <div class="card navy">
+      <h3>表現</h3>
+      <ul class="dots sm sm2">
+        <li>端坐呼吸、呼吸急促、發紺</li>
+        <li>咳<b>粉紅色泡沫痰</b></li>
+        <li>頸靜脈怒張、肺部囉音</li>
+        <li>不一定合併休克</li>
+      </ul>
+    </div>
+    <div class="card teal">
+      <h3>診斷</h3>
+      <ul class="dots sm sm2">
+        <li><b>胸部 X 光</b>：兩側由肺門向外的毛玻璃影</li>
+        <li><b>床邊超音波</b>：兩側多條 B-lines</li>
+        <li>聽診有時<b>不可靠</b></li>
+        <li><b>12 導程 ECG</b>：找 AMI</li>
+      </ul>
+    </div>
+    <div class="card red">
+      <h3>常見原因</h3>
+      <ul class="dots sm sm2">
+        <li><b>急性心肌梗塞</b>（心臟影像不大時更要想）</li>
+        <li>慢性心衰竭急性惡化</li>
+        <li>輸液過快過量</li>
+        <li>高血壓急症</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout red" style="margin-top:16px;font-size:19px"><span class="h">為什麼要想 AMI</span>心臟影像不大卻突然肺水腫 → 多為急性左心室功能下降；<b>緊急心導管</b>是這類病人最優先的處置。</div>
+  <div class="notes">胸部 X 光典型是兩側從中央向外放射的毛玻璃影（butterfly / bat-wing），偶爾單側。慢性心衰竭通常心臟影像變大；心臟大小正常卻急性肺水腫，要想到急性心肌梗塞、急性瓣膜病變（乳頭肌斷裂造成急性二尖瓣逆流）、高血壓急症。仔細追蹤心電圖變化。B-lines：肺部超音波上從胸膜線往下延伸、隨呼吸移動的垂直亮線，每個肋間 ≥ 3 條且兩側多區出現，提示肺間質水腫（補充）。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">急性肺水腫 · 第一線</div>
+  <h2>第一線治療：氧氣與正壓、硝化甘油、利尿劑</h2><div class="rule" style="margin-bottom:14px"></div>
+  <table class="t18">
+    <tr><th style="width:18%">處置</th><th style="width:44%">怎麼給</th><th>重點</th></tr>
+    <tr class="hl"><td><b>氧氣／正壓</b></td><td>SpO₂ &lt; 90% 給氧；呼吸窘迫 → <b>CPAP / BiPAP</b></td><td>正壓減少回心血量與左心室後負荷</td></tr>
+    <tr class="hl"><td><b>Nitroglycerin</b></td><td>SBP &gt; 100：<span class="dose">0.6 mg SL</span>，間隔 5–10 分鐘可再給一顆</td><td>擴張靜脈 → 回心血量↓；<b>最有效</b>的藥</td></tr>
+    <tr class="hl"><td><b>Furosemide</b></td><td><span class="dose">0.5–1 mg/kg IV</span> 或平時口服劑量 2 倍；20 分鐘無效加倍，總量 <b>≤ 2 mg/kg</b></td><td>靜脈擴張 5–10 分鐘；利尿 10 分鐘起、30 分鐘高峰</td></tr>
+  </table>
+  <div class="cols c2" style="gap:16px;margin-top:14px">
+    <div class="callout red" style="margin:0;font-size:18px"><span class="h">插管時機</span>FiO₂ 100% 下 PaO₂ &lt; 60 或 SaO₂ &lt; 90%；意識變差；呼吸肌疲乏；PaCO₂↑或酸血症 → <b>RSI</b>。</div>
+    <div class="callout ok" style="margin:0;font-size:18px"><span class="h">指引</span>明顯體液過多 → 盡快 <b>IV 環利尿劑</b> <span class="cor c1">1</span>（2022 AHA/ACC/HFSA）</div>
+  </div>
+  <div class="notes">2022 AHA/ACC/HFSA：明顯體液過多的住院心衰竭病人應盡快給 IV 環利尿劑（1，B-NR）；利尿不足時加大劑量或加第二種利尿劑（2a）。補充：DOSE 試驗，IV 劑量為口服劑量 2.5 倍的組別症狀緩解較好、腎功能暫時變化較多。台灣常見 NTG 舌下錠為 0.6 mg（美國為 0.4 mg）。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">急性肺水腫 · 血管擴張劑</div>
+  <h2>IV Nitroglycerin：高血壓合併肺水腫的首選</h2><div class="rule" style="margin-bottom:14px"></div>
+  <div class="cols c2" style="gap:20px">
+    <div class="card navy">
+      <h3>用法</h3>
+      <ul class="dots sm sm2">
+        <li><span class="dose">10–20 µg/min</span> 起，每 3–5 分鐘依血壓往上調</li>
+        <li>主要擴張<b>靜脈</b>，高劑量也擴張動脈</li>
+        <li>作用快、停藥後數分鐘消退</li>
+      </ul>
+    </div>
+    <div class="card teal">
+      <h3>換算範例 <span class="tag warn">補充</span></h3>
+      <ul class="dots sm sm2">
+        <li>預混 <b>50 mg / 250 mL</b>（200 µg/mL）：<b>10 µg/min = 3 mL/h</b></li>
+        <li>每 3–5 分鐘加 5–10 µg/min</li>
+        <li>舌下錠：一次一顆，最多三顆</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout red" style="margin-top:14px;font-size:19px"><span class="h">硝化甘油禁忌 <span class="tag warn">補充 · 2025 ACC/AHA ACS</span></span>SBP &lt; 90 或比平時低 ≥ 30 mmHg、<b>右心室梗塞</b>、24 小時內用 sildenafil／vardenafil（tadalafil 48 小時）。</div>
+  <div class="notes">指引：2022 AHA/ACC/HFSA，住院失代償心衰竭在沒有低血壓時，IV nitroglycerin 或 nitroprusside 可考慮作為利尿劑的輔助治療以緩解呼吸困難（「may be considered」，2b，B-NR）。換算：預混 200 µg/mL 時，10 µg/min = 3 mL/h、50 µg/min = 15 mL/h、100 µg/min = 30 mL/h。實際配法依各院藥局規範。PVC 管路會吸附 NTG，初期效果可能較弱。高血壓型急性肺水腫（SCAPE）臨床上常需要更高劑量（例如 100 µg/min 以上，美國部分醫院點滴表允許嚴重急性肺水腫以最高 400 µg/min 起始 30 分鐘），屬補充做法，需密切監測血壓。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">急性肺水腫 · 不再常規使用</div>
+  <h2>不再常規使用的藥：知道為什麼</h2><div class="rule" style="margin-bottom:16px"></div>
+  <table class="t18">
+    <tr><th style="width:20%">藥物</th><th style="width:38%">為什麼不再常規用</th><th>現在怎麼做</th></tr>
+    <tr><td><b>Morphine</b></td><td>呼吸抑制；觀察性研究與 MIMO 試驗：<b>不良事件較多</b></td><td>已從標準流程移除；極少數嚴重焦慮、疼痛才謹慎考慮</td></tr>
+    <tr><td><b>Dopamine</b></td><td>SOAP II：<b>心律不整</b>較多，心因性休克死亡率較高</td><td>改用 norepinephrine；僅低心輸出合併心搏過緩時考慮</td></tr>
+    <tr><td><b>Amrinone</b></td><td>已少用，被同類藥取代</td><td>需要 PDE3 抑制劑時用 <b>milrinone</b></td></tr>
+    <tr><td><b>Aminophylline</b></td><td>心律不整、增加心肌耗氧，無證據改善預後</td><td>心因性氣喘以擴血管、利尿、正壓為主 <span class="tag warn">補充</span></td></tr>
+  </table>
+  <div class="notes">補充證據：ADHERE 登錄研究（Peacock 2008）使用 morphine 者插管與死亡率較高（觀察性）；MIMO 試驗（Domínguez-Rodríguez 2019）急性肺水腫 midazolam vs morphine，morphine 組嚴重不良事件較多。SOAP II（De Backer, NEJM 2010）：dopamine vs norepinephrine 整體死亡率無差異，但 dopamine 心律不整 24% vs 12%，心因性休克次族群 dopamine 死亡率較高。Amrinone（inamrinone）在多國已停產，milrinone 為現行 PDE3 抑制劑。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">急性肺水腫 · 情境練習</div>
+  <h2>情境：坐著喘、咳粉紅色泡沫痰</h2><div class="rule"></div>
+  <div class="card navy" style="margin-bottom:16px"><p class="qa">68 歲男性，高血壓、糖尿病，凌晨突然喘醒，坐著才能呼吸，咳粉紅色泡沫痰。BP 200/110，HR 112，RR 34，SpO₂ 84%（室內空氣），兩側滿肺囉音，冒冷汗。</p></div>
+  <div class="cols c3" style="gap:18px">
+    <div class="card red reveal"><h3>Q1　第一個動作？</h3><p class="hint">▶ 點擊顯示</p>
+      <div class="ans">Primary CABD：<b>坐姿</b>、給氧 → 呼吸窘迫用 <b>CPAP / BiPAP</b>、監視器、IV、<b>12 導程 ECG</b>（排除 STEMI）。</div></div>
+    <div class="card amber reveal"><h3>Q2　給什麼藥？</h3><p class="hint">▶ 點擊顯示</p>
+      <div class="ans">SBP &gt; 100 → <b>NTG 0.6 mg SL</b>，接 <b>IV NTG 10–20 µg/min</b> 往上調；<b>Furosemide 0.5–1 mg/kg IV</b>。先確認沒吃 PDE5 抑制劑。</div></div>
+    <div class="card teal reveal"><h3>Q3　30 分鐘後 BP 82/60、四肢冰冷？</h3><p class="hint">▶ 點擊顯示</p>
+      <div class="ans"><b>停 NTG</b>；SBP 70–100 灌流差 → <b>norepinephrine</b> ± dobutamine；重做 ECG、<b>心臟超音波</b>找 AMI 或機械性併發症。</div></div>
+  </div>
+  <div class="notes">高血壓型急性肺水腫的主角是血管擴張劑與正壓，利尿劑次之（很多病人其實不是體液過多，而是體液重新分佈到肺）。Q3：血壓急降要想到用藥過量、右心室梗塞、AMI 合併機械性併發症（乳頭肌斷裂、心室中膈破裂）或心因性休克，馬上做心臟超音波，並聯絡心臟科。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">心因性休克 · 定義與原因</div>
+  <h2>心因性休克：心臟打不出去，器官灌流不足</h2><div class="rule" style="margin-bottom:16px"></div>
+  <div class="cols c2" style="gap:20px">
+    <div class="card navy">
+      <h3>臨床表現</h3>
+      <ul class="dots sm sm2">
+        <li>低心輸出：低血壓、脈搏弱、<b>四肢冰冷</b>、斑駁、意識變差、尿少</li>
+        <li>肺充血：喘、頸靜脈怒張、囉音</li>
+        <li>常見 SBP &lt; 90 mmHg 合併灌流不足</li>
+      </ul>
+    </div>
+    <div class="card red">
+      <h3>原因</h3>
+      <ul class="dots sm sm2">
+        <li><b>急性心肌梗塞</b>（最常見）</li>
+        <li>機械性併發症：乳頭肌斷裂、心室中膈破裂、游離壁破裂</li>
+        <li><b>右心室梗塞</b></li>
+        <li>心律不整、心肌炎、壓力性心肌病變、藥物</li>
+      </ul>
+    </div>
+  </div>
+  <div class="notes">心因性休克住院死亡率約 39–48%（Tintinalli 9e Ch12）。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">心因性休克 · 治療</div>
+  <h2>心因性休克治療：再灌流優先，常規 IABP 與 ECMO 無益</h2><div class="rule" style="margin-bottom:14px"></div>
+  <table class="t18">
+    <tr><th style="width:62%">建議</th><th style="width:14%">COR</th><th>來源</th></tr>
+    <tr class="hl"><td>AMI 合併心因性休克 → <b>緊急再灌流</b>（PCI 或 CABG）</td><td><span class="cor c1">1</span></td><td>2025 ACS</td></tr>
+    <tr class="hl"><td><b>強心劑</b>維持灌流與器官功能</td><td><span class="cor c1">1</span></td><td>2022 HF</td></tr>
+    <tr><td>選擇性 STEMI 合併嚴重或頑固性休克 → <b>微軸流幫浦</b>（Impella）</td><td><span class="cor c2a">2a</span></td><td>2025 ACS</td></tr>
+    <tr><td>藥物無法維持器官功能 → 暫時性<b>機械循環支持</b></td><td><span class="cor c2a">2a</span></td><td>2022 HF</td></tr>
+    <tr><td>由有經驗的<b>多專科團隊</b>處理</td><td><span class="cor c2a">2a</span></td><td>2022 HF</td></tr>
+    <tr><td><b>常規</b>放置 IABP</td><td><span class="cor c3">3</span> 無益</td><td>2025 ACS</td></tr>
+    <tr><td><b>常規</b>放置 VA-ECMO</td><td><span class="cor c3">3</span> 無益</td><td>2025 ACS</td></tr>
+  </table>
+  <div class="callout ok" style="margin-top:12px;font-size:18px"><span class="h">升壓劑</span><b>Norepinephrine</b> 為第一線 <span class="tag warn">補充 · 2025 ACC 共識</span>；初始處置無反應 → 轉到有機械循環支持能力的中心 <span class="cor c2b">2b</span></div>
+  <div class="notes">2025 ACC/AHA/ACEP/NAEMSP/SCAI ACS 指引：微軸流幫浦在選擇性 AMI 心因性休克升級為 2a（DanGer Shock 試驗：STEMI 心因性休克、排除昏迷的 OHCA，死亡率下降，但出血、肢體缺血、腎替代治療較多）；常規 IABP 降為 3：無益（IABP-SHOCK II 無死亡率差異）；常規 VA-ECMO 3：無益（ECLS-SHOCK 無死亡率差異、出血較多）。多條血管疾病合併休克：只打通罪犯血管（3：有害，CULPRIT-SHOCK，見第 8、9 章）。2022 AHA/ACC/HFSA：心因性休克 IV 強心劑 1（B-R）、暫時性 MCS 2a（B-NR）、多專科團隊 2a、肺動脈導管 2b、轉院 2b（C-LD）。2025 ACC 心因性休克專家共識：norepinephrine 為第一線升壓劑。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">心因性休克 · 右心室梗塞</div>
+  <h2>右心室梗塞：需要前負荷，不能用擴張血管的藥</h2><div class="rule" style="margin-bottom:16px"></div>
+  <div class="cols c3" style="gap:18px">
+    <div class="card navy">
+      <h3>什麼時候想到</h3>
+      <ul class="dots sm sm2">
+        <li><b>下壁</b> STEMI（II、III、aVF）</li>
+        <li>低血壓 + 頸靜脈怒張 + <b>肺部清楚</b></li>
+        <li>常合併心搏過緩、房室傳導阻滯</li>
+      </ul>
+    </div>
+    <div class="card teal">
+      <h3>怎麼確認</h3>
+      <ul class="dots sm sm2">
+        <li>右側導程 <b>V4R</b> ST 上升 ≥ 1 mm</li>
+        <li>超音波：右心室擴大、收縮差</li>
+      </ul>
+    </div>
+    <div class="card red">
+      <h3>怎麼處理</h3>
+      <ul class="dots sm sm2">
+        <li><b>避免</b> NTG、利尿劑、morphine</li>
+        <li>輸液 <span class="dose">250–500 mL</span> 後再評估</li>
+        <li>仍低血壓 → dobutamine ± norepinephrine</li>
+        <li>心搏過緩 → atropine、經皮心律調節</li>
+        <li><b>緊急再灌流</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="notes">右心室梗塞時右心室收縮差，左心室充填靠前負荷推動，任何降低前負荷的藥（硝化甘油、利尿劑、morphine）都可能造成血壓崩跌。輸液要分次給並再評估，過量會讓右心室擴張、把中膈推向左心室，反而降低左心室充填。房室同步很重要，高度房室傳導阻滯時考慮心律調節。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">心因性休克 · 情境練習</div>
+  <h2>情境：下壁 STEMI 合併低血壓</h2><div class="rule"></div>
+  <div class="card navy" style="margin-bottom:16px"><p class="qa">60 歲男性，胸痛 1 小時。BP 80/50，HR 52，SpO₂ 95%，頸靜脈怒張，肺部聽診清楚，皮膚濕冷。12 導程：II、III、aVF ST 上升，V4R ST 上升 1.5 mm。</p></div>
+  <div class="cols c3" style="gap:18px">
+    <div class="card red reveal"><h3>Q1　第一個動作？</h3><p class="hint">▶ 點擊顯示</p>
+      <div class="ans">Primary CABD：給氧（SpO₂ &lt; 90% 才需要）、監視器、IV、<b>貼上電擊／心律調節貼片</b>；<b>啟動心導管室</b>。</div></div>
+    <div class="card amber reveal"><h3>Q2　哪些藥不能給？給什麼？</h3><p class="hint">▶ 點擊顯示</p>
+      <div class="ans"><b>不給</b> NTG、利尿劑、morphine。肺部清楚 → <b>輸液 250–500 mL</b> 後再評估；心搏過緩有症狀 → atropine。</div></div>
+    <div class="card teal reveal"><h3>Q3　輸液後仍 78/48？</h3><p class="hint">▶ 點擊顯示</p>
+      <div class="ans"><b>Norepinephrine</b>、灌流仍差加 <b>dobutamine</b>；<b>緊急 PCI</b>；藥物無效 → 機械循環支持。</div></div>
+  </div>
+  <div class="notes">這題是 Rate–Volume–Pump 的混合題：心率 52 偏慢但不到 &lt; 50 的門檻，可能是低血壓的一部分（下壁梗塞常合併迷走神經興奮、房室傳導阻滯）；右心室梗塞需要前負荷，所以容積問題與幫浦問題同時存在。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">其他休克 · 敗血性休克</div>
+  <h2>敗血性休克：2026 Surviving Sepsis Campaign 重點 <span class="tag warn" style="font-size:16px;vertical-align:middle;margin-left:8px">補充</span></h2><div class="rule" style="margin-bottom:14px"></div>
+  <table class="t18">
+    <tr><th style="width:24%">項目</th><th style="width:48%">建議</th><th>強度／確定性</th></tr>
+    <tr class="hl"><td><b>抗生素</b></td><td>可能的敗血性休克：<b>1 小時內</b></td><td>建議／很低</td></tr>
+    <tr class="hl"><td><b>輸液量</b></td><td>前 3 小時至少 <b>30 mL/kg</b> 晶體液</td><td>建議考慮／低</td></tr>
+    <tr><td><b>輸液種類</b></td><td><b>平衡晶體液</b>優於 0.9% 食鹽水；不常規加白蛋白</td><td>建議考慮／中</td></tr>
+    <tr><td><b>還要不要給水</b></td><td>用<b>動態指標</b>（抬腿測試、試驗性輸液）</td><td>建議考慮／低</td></tr>
+    <tr class="hl"><td><b>MAP 目標</b></td><td><b>&gt; 65 mmHg</b>；≥ 65 歲可 60–65</td><td>建議考慮／中、低</td></tr>
+    <tr class="hl"><td><b>升壓劑</b></td><td><b>Norepinephrine</b> 第一線，優於 dopamine、epinephrine</td><td><b>強烈建議</b></td></tr>
+    <tr><td>仍不夠</td><td>加 <b>vasopressin</b> → 再加 epinephrine；心功能差加 dobutamine</td><td>建議考慮／很低</td></tr>
+    <tr><td><b>類固醇</b></td><td>需持續升壓劑者給 IV 類固醇</td><td>建議考慮／低</td></tr>
+  </table>
+  <div class="notes">依 2026 Surviving Sepsis Campaign 成人指引（Prescott H, Antonelli M, et al. Crit Care Med 2026）摘要。SSC 不用 COR，用強烈建議（recommend）與建議考慮（suggest）加證據確定性。2026 改變：平衡晶體液優於食鹽水的確定性升為中；改為建議單用晶體液、不常規加白蛋白（肝硬化或已大量輸液者可考慮）；新增 MAP &gt; 65 優於更高目標，≥ 65 歲建議 60–65；norepinephrine 優於 vasopressin 降為建議考慮，但優於 dopamine、epinephrine 仍是強烈建議；急性期後建議主動移除體液。BMI &gt; 30 用調整或理想體重算 30 mL/kg。Vasopressin 加入時機：2021 版建議 norepinephrine 0.25–0.5 µg/kg/min 時加入；2026 摘要未提門檻。類固醇常用 hydrocortisone 200 mg/天（50 mg q6h）。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">其他休克 · 依原因處理</div>
+  <h2>低血容、阻塞性、神經性：治療原因</h2><div class="rule" style="margin-bottom:16px"></div>
+  <table class="t18">
+    <tr><th style="width:20%">類型</th><th style="width:36%">線索</th><th>處置</th></tr>
+    <tr class="hl"><td><b>出血性</b></td><td>外傷、腸胃道出血、主動脈瘤、子宮外孕</td><td><b>止血</b>、輸血；避免大量晶體液 <span class="tag warn">補充</span></td></tr>
+    <tr><td><b>張力性氣胸</b></td><td>單側呼吸音消失、頸靜脈怒張、氣管偏移</td><td><b>立即減壓</b>，再放胸管</td></tr>
+    <tr><td><b>心包填塞</b></td><td>頸靜脈怒張、心音遙遠、超音波心包積液</td><td><b>心包膜穿刺</b></td></tr>
+    <tr><td><b>肺栓塞</b></td><td>右心室擴大、低血氧、深部靜脈栓塞</td><td>休克 → <b>全身溶栓</b>（alteplase 100 mg／2 h）</td></tr>
+    <tr><td><b>神經性</b></td><td>脊髓損傷；低血壓<b>合併心搏過緩</b>、四肢溫暖</td><td>輸液、升壓劑；心搏過緩 → atropine</td></tr>
+    <tr><td><b>過敏性</b></td><td>皮疹、喘鳴、接觸過敏原</td><td><b>Epinephrine 0.5 mg IM</b>（見特殊情況單元）</td></tr>
+  </table>
+  <div class="notes">阻塞性休克升壓劑只能暫時撐住，關鍵是解除阻塞（減壓、穿刺、溶栓）。出血性休克：先止血，以血品復甦（紅血球、血漿、血小板），大量晶體液會稀釋凝血因子、加重酸中毒與低體溫（補充，依 Tintinalli 9e Ch13 創傷性休克）。神經性休克：T6 以上脊髓損傷，交感神經失去作用，血管擴張且心跳不會代償變快；先排除出血再歸因於神經性。過敏性休克成人 epinephrine 0.5 mg IM（1 mg/mL），大腿前外側，5–15 分鐘可重複。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">其他休克 · 持續休克</div>
+  <h2>持續休克：回頭檢查設備與病人</h2><div class="rule" style="margin-bottom:16px"></div>
+  <div class="cols c2" style="gap:20px">
+    <div class="card navy">
+      <h3>設備與藥物</h3>
+      <ul class="dots sm sm2">
+        <li>動脈導管有沒有<b>阻尼</b>、脫落</li>
+        <li>升壓劑管路接對了嗎、<b>有沒有滲漏</b></li>
+        <li>幫浦有沒有在跑</li>
+        <li>藥物<b>濃度、劑量</b>算對了嗎</li>
+      </ul>
+    </div>
+    <div class="card red">
+      <h3>病人</h3>
+      <ul class="dots sm sm2">
+        <li>輸液夠了嗎</li>
+        <li>放中心靜脈導管後<b>氣胸</b>？</li>
+        <li><b>隱藏出血</b>：脾臟、主動脈瘤、子宮外孕</li>
+        <li><b>腎上腺功能不足</b>、藥物過敏</li>
+        <li>透析或癌症病人的<b>心包填塞</b></li>
+        <li>合併 AMI、主動脈剝離、肺栓塞</li>
+      </ul>
+    </div>
+  </div>
+  <div class="notes">依 Tintinalli 9e Table 12-5（Questions to answer if there is persistent shock or hypotension），補充。實務上升壓劑一直往上加、血壓卻不動，先排除「設備問題」再加藥；周邊給升壓劑時要定時看注射部位有無滲漏。腎上腺功能不足在休克病人可高達 30%（Tintinalli）；長期使用類固醇者要想到。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">總結 · 重點回顧</div>
+  <h2>重點回顧：急性肺水腫、低血壓與休克</h2><div class="rule" style="margin-bottom:16px"></div>
+  <div class="cols c3" style="gap:16px">
+    <div class="card navy"><h3>辨識</h3><p>看<b>灌流</b>：意識、皮膚、尿量、乳酸；血壓正常不代表沒有休克。</p></div>
+    <div class="card amber"><h3>順序</h3><p><b>Rate → Volume → Pump</b>；肺部清楚才輸液挑戰 250–500 mL。</p></div>
+    <div class="card red"><h3>升壓</h3><p>SBP &lt; 70 或分佈型 → <b>norepinephrine</b>；不用 dopamine 當第一線。</p></div>
+    <div class="card teal"><h3>肺水腫</h3><p><b>正壓</b> + <b>NTG</b>（SBP &gt; 100）+ <b>furosemide</b>；不常規用 morphine。</p></div>
+    <div class="card red"><h3>心因性休克</h3><p><b>緊急再灌流</b>；常規 IABP、ECMO 無益；右心室梗塞不用 NTG。</p></div>
+    <div class="card navy"><h3>持續休克</h3><p>先查<b>設備與藥物</b>，再找隱藏原因。</p></div>
+  </div>
+  <div class="notes">一句話總結：先問心率，再問容積，最後問幫浦；升壓劑爭取時間，治療原因才能逆轉休克。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">參考資料</div>
+  <h2>參考資料 <small>點擊「連結 ↗」開啟原文</small></h2><div class="rule" style="margin-bottom:18px"></div>
+  <ul class="refs"><li><span class="tag ok" style="vertical-align:1px;margin-right:8px">心衰竭</span>Heidenreich PA, Bozkurt B, Aguilar D, et al. 2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure. <i>Circulation</i> 2022;145:e895–e1032. <a href="https://doi.org/10.1161/CIR.0000000000001063" target="_blank">連結 ↗</a></li><li><span class="tag ok" style="vertical-align:1px;margin-right:8px">ACS</span>Rao SV, O'Donoghue ML, Ruel M, et al. 2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the Management of Patients With Acute Coronary Syndromes. <i>Circulation</i> 2025;151:e771–e862. <a href="https://doi.org/10.1161/CIR.0000000000001309" target="_blank">連結 ↗</a></li><li><span class="tag ok" style="vertical-align:1px;margin-right:8px">休克</span>2025 Concise Clinical Guidance: An ACC Expert Consensus Statement on the Evaluation and Management of Cardiogenic Shock. <i>J Am Coll Cardiol</i> 2025. <a href="https://www.acc.org/guidelines/guidelines/2025/03/17/19/42/cardiogenic-shock-concise-clinical-guidance" target="_blank">連結 ↗</a></li><li><span class="tag ok" style="vertical-align:1px;margin-right:8px">敗血症</span>Prescott HC, Antonelli M, Alhazzani W, et al. Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026. <i>Crit Care Med</i> 2026. <a href="https://doi.org/10.1097/CCM.0000000000007075" target="_blank">連結 ↗</a></li><li><span class="tag ok" style="vertical-align:1px;margin-right:8px">升壓劑</span>De Backer D, Biston P, Devriendt J, et al. Comparison of Dopamine and Norepinephrine in the Treatment of Shock. <i>N Engl J Med</i> 2010;362:779–789. <a href="https://doi.org/10.1056/NEJMoa0907118" target="_blank">連結 ↗</a></li><li><span class="tag ok" style="vertical-align:1px;margin-right:8px">肺栓塞</span>Creager MA, Barnes GD, Giri J, et al. 2026 AHA/ACC/Multisociety Guideline for the Evaluation and Management of Acute Pulmonary Embolism in Adults. <i>Circulation</i> 2026;153:e977–e1051. <a href="https://doi.org/10.1161/CIR.0000000000001415" target="_blank">連結 ↗</a></li><li><span class="tag ok" style="vertical-align:1px;margin-right:8px">輸液</span>Monnet X, Teboul JL. Passive leg raising: five rules, not a drop of fluid! <i>Crit Care</i> 2015;19:18. <a href="https://doi.org/10.1186/s13054-014-0708-5" target="_blank">連結 ↗</a></li><li><span class="tag ok" style="vertical-align:1px;margin-right:8px">教科書</span>Tintinalli's Emergency Medicine, 9th ed. Ch12 Approach to Nontraumatic Shock; Ch13 Approach to Traumatic Shock.</li></ul>
+  <div class="callout" style="margin-top:20px;font-size:18px;padding:10px 18px"><span class="h">使用聲明</span>內容依 2025 AHA 指引以自己的文字整理，心電圖為教學示意動畫。本投影片供教學使用，不能取代 AHA 官方課程；臨床處置請依病人狀況與院內規範。© 2026 懷顥，內容以 CC BY-NC-SA 4.0 授權。</div>
+</section>
+
+</div></div>
+
+<div id="bar"></div>
+<div id="help">← → 翻頁 · F 全螢幕 · N 備註 · P 列印</div>
+<div id="notes"></div>
+<nav id="mnav"><button id="mprev" aria-label="上一頁">‹</button><div class="mid"><span id="mpg"></span><button class="nb" id="mnotes">備註</button></div><button id="mnext" aria-label="下一頁">›</button></nav>
+<script src="../shared/deck.js"></script>
+<script src="../shared/ecg.js"></script>
+</body>
+</html>
