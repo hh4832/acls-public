@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>復甦後照護｜ACLS 教學投影片（依 2025 AHA 指引）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/deck.css">
+<style>
+/* ---------- chapter 12 components ---------- */
+.ecgbox{border-radius:12px;overflow:hidden;border:1px solid #1e2a40}
+.ecgbox canvas{display:block}
+.title .ekg-live{position:absolute;left:0;right:0;top:600px;opacity:.95}
+.title .ekg-live .ecgbox{border:0;border-radius:0}
+.toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.toc-item{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:16px;align-items:baseline;background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--navy);border-radius:14px;padding:14px 22px;color:var(--ink);text-decoration:none;transition:border-color .15s}
+.toc-item:hover{border-color:var(--red)}
+.toc-no{grid-row:1/3;font:700 36px var(--mono);color:var(--red);min-width:2.2ch}
+.toc-t{font-weight:900;font-size:24px;color:var(--navy)}
+.toc-d{color:var(--muted);font-size:17px;line-height:1.45;margin-top:4px}
+.t18 th,.t18 td{font-size:18px;line-height:1.42;padding:8px 12px}
+.t17 th,.t17 td{font-size:17px;line-height:1.38;padding:7px 11px}
+.t18 tr.hl td,.t17 tr.hl td{background:#fbecec}
+td .cor,th .cor{margin-left:2px;font-size:14px;padding:1px 7px}
+.li .cor{font-size:14px;padding:1px 7px}
+.card .cor{font-size:14px;padding:1px 7px;vertical-align:2px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.steps .st{background:var(--paper);border:1px solid var(--line);border-top:8px solid var(--navy);border-radius:14px;padding:14px 16px}
+.steps .st.r{border-top-color:var(--red)}.steps .st.t{border-top-color:var(--teal)}.steps .st.a{border-top-color:var(--amber)}
+.steps .st .when{font:700 26px var(--mono);color:var(--red);line-height:1.1}
+.steps .st.t .when{color:var(--teal)}.steps .st.a .when{color:var(--amber)}
+.steps .st h4{font-size:22px;color:var(--navy);margin:6px 0 4px}
+.steps .st p{font-size:18px;line-height:1.45}
+.k3e{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.k3e .cell{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.k3e .cell h4{font-size:21px;color:var(--navy);margin:8px 0 2px}
+.k3e .cell p{font-size:17px;line-height:1.42}
+.qa{font-size:21px;line-height:1.5}
+.ans{margin-top:10px;font-size:20px;line-height:1.5}
+.card .sm2 li{font-size:19px;line-height:1.42;margin:3px 0}
+.tag.tin{background:#e4eaf6;color:var(--navy)}
+.mini{font-size:17px!important;line-height:1.45!important;color:var(--muted)}
+body.m .toc,body.m .steps,body.m .k3e{grid-template-columns:1fr}
+body.m .title .ekg-live{position:relative;top:auto;margin-top:30px}
+.ksl{list-style:none;counter-reset:k;margin:0;padding:0}
+.ksl li{counter-increment:k;position:relative;padding:9px 14px 9px 60px;margin:0 0 9px;background:var(--paper);border:1px solid var(--line);border-radius:12px;font-size:21px;line-height:1.45}
+.ksl li:before{content:counter(k);position:absolute;left:14px;top:9px;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font:700 18px var(--mono);display:flex;align-items:center;justify-content:center}
+.ksl li.r:before{background:var(--red)}.ksl li.t:before{background:var(--teal)}
+.ksl.sm li{font-size:19px;padding:7px 12px 7px 54px;margin-bottom:7px}.ksl.sm li:before{width:28px;height:28px;font-size:16px;top:7px;left:12px}
+a.ofc{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
+</style>
+
+</head>
+<body>
+<div id="stage"><div id="deck">
+
+<!-- ============ TITLE ============ -->
+<section class="slide title">
+  <div class="ekg-live"><div class="ecgbox"><canvas class="ecg" data-r="nsr" data-h="150" data-sec="6" data-hr="88" data-lead=" " data-autoplay></canvas></div></div>
+  <div class="inner">
+    <div class="kicker">ACLS · 復甦後照護</div>
+    <h1>復甦後照護<br><span style="font-size:58px;font-weight:500;color:#c8d3ea">Post–Cardiac Arrest Care</span></h1>
+    <p class="sub">ROSC 不是終點，而是開始</p>
+    <p class="sub" style="margin-top:28px;font-size:30px;color:#fff;font-weight:700">講師：台北市立聯合醫院陽明院區　急診主治醫師 懷顥</p>
+    <p class="sub" style="font-size:18px;color:#c8d3ea;margin-top:6px">個人教學資料，不代表任職機構立場</p>
+  </div>
+  <div class="meta">依 2025 AHA CPR &amp; ECC 指引<br>操作：← → 翻頁 · F 全螢幕 · N 講者備註 · E 播放 / 暫停心電圖</div>
+  <div class="notes">開場：ROSC 不是終點，而是開始。這個單元依 2025 AHA Part 11，重點是 ROSC 後的五件事：穩定、心臟、腦、預後、之後的復原。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Contents · 目錄</div><h2>學習目標與目錄</h2><div class="rule"></div>
+  <div class="cols c2" style="gap:24px;align-items:start">
+    <div><div class="card navy"><h3>學完這個單元，你能</h3><ul class="dots sm"><li>說出 ROSC 後的<b>氧合、通氣與血壓</b>目標</li><li>知道哪些病人需要<b>緊急冠狀動脈攝影</b></li><li>對不能遵從指令的病人做<b>體溫控制</b></li><li>說出<b>預後評估</b>的原則：多模式、≥ 72 小時</li><li>重視病人、家屬與<b>施救者的復原</b></li></ul></div>
+      <p style="margin-top:16px;font-size:19px;line-height:1.9" class="muted">建議等級：<span class="cor c1">1</span> 建議　<span class="cor c2a">2a</span> 合理<br><span class="cor c2b">2b</span> 可考慮　<span class="cor c3">3</span> 無益／有害<br>點選右側章節可直接跳頁</p></div>
+    <div class="toc" style="grid-template-columns:1fr"><a class="toc-item" data-key="總論 · 心臟停止後症候群" href="#"><span class="toc-no"></span><span class="toc-t">總論</span><span class="toc-d">心臟停止後症候群 → 照護流程</span></a><a class="toc-item" data-key="初步穩定 · 氧合與通氣" href="#"><span class="toc-no"></span><span class="toc-t">初步穩定</span><span class="toc-d">氧合與通氣 → 血壓 → 早期診斷</span></a><a class="toc-item" data-key="心臟 · 冠狀動脈攝影" href="#"><span class="toc-no"></span><span class="toc-t">心臟與腦</span><span class="toc-d">緊急攝影 → 情境 → 體溫控制 → 重症照護</span></a><a class="toc-item" data-key="預後 · 原則" href="#"><span class="toc-no"></span><span class="toc-t">預後與復原</span><span class="toc-d">預後原則 → 陷阱 → 情境 → 復原</span></a><a class="toc-item" data-key="總結 · 重點回顧" href="#"><span class="toc-no"></span><span class="toc-t">總結</span><span class="toc-d">ROSC 後的五件事</span></a></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">總論 · 心臟停止後症候群</div>
+  <h2>心臟停止後症候群：四個問題同時發生</h2><div class="rule" style="margin-bottom:18px"></div>
+  <div class="cols c4" style="gap:16px">
+    <div class="card navy"><h3 style="font-size:22px">① 腦部損傷</h3><p style="font-size:19px">缺氧缺血性腦病變；昏迷、癲癇、肌陣攣</p></div>
+    <div class="card red"><h3 style="font-size:22px">② 心肌功能障礙</h3><p style="font-size:19px">心輸出量下降、低血壓、心律不整</p></div>
+    <div class="card amber"><h3 style="font-size:22px">③ 缺血再灌流</h3><p style="font-size:19px">全身發炎反應 → 血管擴張、類敗血症</p></div>
+    <div class="card teal"><h3 style="font-size:22px">④ 原本的病因</h3><p style="font-size:19px">心肌梗塞、肺栓塞、出血、中毒…（5H5T）</p></div>
+  </div>
+  <div class="cols c2" style="gap:20px;margin-top:20px">
+    <div class="callout red" style="margin:0"><span class="h">為什麼重要</span>ROSC 後大部分死亡發生在 <b>24 小時內</b>；OHCA 死亡與殘障最主要的原因是腦部損傷。</div>
+    <div class="callout ok" style="margin:0"><span class="h">怎麼做</span>建立完整、結構化的<b>多專科</b>復甦後照護 <span class="cor c1">1</span>，同時找原因（5H5T）。</div>
+  </div>
+  <p class="mini" style="margin-top:12px">四個組成依 ILCOR 2008 心臟停止後症候群共識 </p>
+  <div class="notes">心臟停止後症候群（PCAS）的四個組成：腦部損傷、心肌功能障礙、全身缺血再灌流反應、持續存在的原始病因（Neumar 2008 ILCOR 共識）。結構化、多專科的復甦後照護是 Class 1。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">總論 · 照護流程</div>
+  <h2>復甦後照護：重點步驟</h2><div class="rule" style="margin-bottom:14px"></div>
+  <div class="cols" style="grid-template-columns:1.45fr 1fr;gap:26px;align-items:start"><div><ol class="ksl"><li><b>初步穩定</b>：確認呼吸道（波形 ETCO₂）；SpO₂ <b>90–98%</b>、PaCO₂ <b>35–45</b>；MAP <b>≥ 65</b></li><li><b>早期檢查</b>：12 導程 ECG；考慮頭部 CT、心臟超音波</li><li class="r"><b>心臟</b>：ST 上升、心因性休克、反覆 VT/VF、持續缺血 → <b>緊急冠狀動脈攝影</b></li><li class="t"><b>腦</b>：不能遵從指令 → <b>體溫控制</b>、EEG、重症照護</li><li><b>預後</b>：多模式評估，<b>≥ 72 小時</b>後再下結論</li></ol></div><div><div class="callout ok"><span class="h">關鍵分流</span>停掉鎮靜與肌肉鬆弛劑後，<b>能不能遵從指令？</b>不能或不確定 → 啟動體溫控制與預後評估流程</div><div class="callout" style="margin-top:14px;font-size:19px"><span class="h">官方流程圖</span><a class="ofc" href="https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/PCAC-Algorithm-ACLS-PCAC-250527.pdf" target="_blank" rel="noopener">Adult Post–Cardiac Arrest Care（PDF） ↗</a></div></div></div>
+  <div class="notes">分流的關鍵問題是「能不能遵從指令」。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">初步穩定 · 氧合與通氣</div>
+  <h2>氧合與通氣：不要太多，也不要太少</h2><div class="rule" style="margin-bottom:16px"></div>
+  <table class="t18">
+    <tr><th style="width:42%">目標</th><th style="width:10%">COR</th><th>為什麼</th></tr>
+    <tr><td>確認高級呼吸道位置：<b>波形 ETCO₂</b>、胸部 X 光調深度</td><td>—</td><td>ROSC 後搬動、翻身最容易滑脫</td></tr>
+    <tr class="hl"><td>能可靠測量前：<b>FiO₂ 100%</b></td><td><span class="cor c1">1</span></td><td>ROSC 後低血氧預後較差</td></tr>
+    <tr class="hl"><td>能測量後：<b>SpO₂ 90–98%</b>（PaO₂ 60–105 mmHg）</td><td><span class="cor c2a">2a</span></td><td>高血氧 → 活性氧物質 → 加重缺血組織損傷</td></tr>
+    <tr class="hl"><td>昏迷病人：<b>PaCO₂ 35–45 mmHg</b></td><td><span class="cor c1">1</span></td><td>過度換氣 → 腦血管收縮、腦血流↓；換氣不足 → 腦血容量↑、顱內壓↑</td></tr>
+    <tr><td>用<b>動脈血氣</b>確認 PaCO₂</td><td><span class="cor c2b">2b</span></td><td>ROSC 後 ETCO₂ 常<b>低估</b> PaCO₂</td></tr>
+    <tr><td>膚色較深者 SpO₂ 可能不準</td><td><span class="cor c2b">2b</span></td><td>可能掩蓋低血氧</td></tr>
+  </table>
+  <div class="callout" style="margin-top:14px;font-size:19px"><span class="h">實務</span>剛 ROSC 時大家緊張，Ambu 常擠太快 → 過度換氣。鎮靜、肌肉鬆弛劑用<b>最低劑量</b>，以免影響神經學評估；體溫控制造成明顯發抖時才加量。</div>
+  <div class="notes">2025 Part 11：能可靠測量前用 100% 氧氣 1（B-R）；SpO₂ 90–98%（PaO₂ 60–105）2a（B-R）；昏迷病人 PaCO₂ 35–45 1（B-R）；機械通氣病人抽動脈血氣評估 PaCO₂ 2b（B-NR）；膚色較深者脈搏血氧可能不準 2b（C-LD）。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">初步穩定 · 血壓</div>
+  <h2>血壓：MAP 至少 65，避免任何低血壓</h2><div class="rule" style="margin-bottom:18px"></div>
+  <div class="cols c2" style="gap:22px">
+    <div class="card navy">
+      <h3>建議</h3>
+      <ul class="dots sm sm2">
+        <li>維持 <b>MAP ≥ 65 mmHg</b>，立即矯正低血壓 <span class="cor c1">1</span></li>
+        <li>工具：<b>晶體輸液、升壓劑、強心劑</b></li>
+        <li>哪一種升壓劑較好：<b>證據不足</b> <span class="cor c2b">2b</span></li>
+        <li>更高 MAP（≥ 71 或 77）：4 個 RCT 都<b>沒有好處</b></li>
+      </ul>
+    </div>
+    <div class="card red">
+      <h3>休克會隨時間改變</h3>
+      <ul class="dots sm sm2">
+        <li>ROSC 後約 <b>2/3–3/4</b> 會低血壓、需要升壓劑</li>
+        <li><b>早期</b>：心肌功能障礙 → <b>心因性</b>、低心輸出量</li>
+        <li><b>後期</b>：發炎反應 → <b>血管擴張型</b></li>
+        <li>床邊超音波看心臟收縮與容積，決定給輸液、升壓劑或強心劑</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout" style="margin-top:18px;font-size:19px"><span class="h">實證</span>BOX 試驗：MAP 77 vs 63 mmHg，死亡與神經學預後沒有差別。</div>
+  <div class="notes">2025 Part 11：維持 MAP 至少 65 mmHg 以避免低血壓 1（B-R）；沒有足夠證據推薦特定升壓藥 2b。四個比較 MAP ≤ 70 與 ≥ 71 的 RCT 都沒有看到較高目標的好處，最大的是 BOX 試驗（Kjaergaard 2022 NEJM，MAP 77 vs 63）。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">初步穩定 · 早期診斷</div>
+  <h2>早期診斷檢查：找原因，也找急救造成的傷害</h2><div class="rule" style="margin-bottom:18px"></div>
+  <div class="cols c3" style="gap:18px">
+    <div class="card red">
+      <h3>12 導程 ECG <span class="cor c1">1</span></h3>
+      <ul class="dots sm sm2">
+        <li>ROSC 後<b>所有</b>成人儘快做</li>
+        <li>STEMI、心律不整、缺血</li>
+        <li>可電擊心律者 ROSC 後 ECG 多為 STEMI</li>
+      </ul>
+    </div>
+    <div class="card navy">
+      <h3>頭到骨盆 CT <span class="cor c2b">2b</span></h3>
+      <ul class="dots sm sm2">
+        <li>原因：顱內出血、肺栓塞、心包填塞、主動脈剝離、氣胸</li>
+        <li>併發症：骨折、吸入性肺炎、肺挫傷、出血</li>
+        <li>風險：<b>轉送不穩</b>、管路脫落、顯影劑腎病變</li>
+      </ul>
+    </div>
+    <div class="card teal">
+      <h3>心臟超音波／POCUS <span class="cor c2b">2b</span></h3>
+      <ul class="dots sm sm2">
+        <li>心包積液、填塞</li>
+        <li>右心室擴大 → 肺栓塞</li>
+        <li>局部壁運動異常 → 心肌梗塞</li>
+        <li>主動脈剝離、心肌病變、低血容</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout ok" style="margin-top:18px;font-size:19px"><span class="h">同時要有</span>病史與用藥史、血液常規、生化、動脈血氣、胸部 X 光</div>
+  <div class="notes">2025 Part 11：ROSC 後所有成人儘快做 12 導程 ECG 1（B-NR）；頭到骨盆 CT 2b；心臟超音波或 POCUS 2b。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">心臟 · 冠狀動脈攝影</div>
+  <h2>冠狀動脈攝影：緊急導管的標準，與 STEMI、不穩定 NSTE-ACS 相同</h2><div class="rule" style="margin-bottom:16px"></div>
+  <table class="t18">
+    <tr><th style="width:52%">情境（懷疑心因性）</th><th style="width:28%">要不要「緊急」攝影？</th><th>COR（緊急攝影）</th></tr>
+    <tr class="hl"><td><b>持續 ST 上升</b>（不論是否昏迷）</td><td><b>要</b></td><td><span class="cor c1">1</span></td></tr>
+    <tr class="hl"><td>沒有 ST 上升，但有<b>心因性休克、反覆 VT/VF、持續缺血</b></td><td><b>要</b></td><td><span class="cor c2a">2a</span></td></tr>
+    <tr><td>昏迷，<b>沒有</b> ST 上升、休克、電氣不穩定、持續缺血</td><td><b>不需要</b> → 延後或選擇性</td><td><span class="cor c3">3</span> 無益</td></tr>
+  </table>
+  <table class="t18" style="margin-top:12px">
+    <tr><th style="width:52%">其他時機</th><th style="width:28%">做法</th><th>COR</th></tr>
+    <tr><td>存活者出院前（尤其可電擊心律、不明原因左心室功能差、明顯缺血）</td><td>出院前攝影</td><td><span class="cor c1">1</span></td></tr>
+    <tr><td>合併心因性休克的多條血管疾病 <span class="tag warn">2025 ACC/AHA ACS</span></td><td>只打通罪犯血管；<b>不要</b>同時打通非罪犯</td><td><span class="cor c3">3</span> 有害（指同時打通非罪犯）</td></tr>
+  </table>
+  <div class="callout ok" style="margin-top:14px;font-size:19px"><span class="h">為什麼</span>推定心因性 OHCA 中多達 <b>2/3</b> 有冠狀動脈疾病；要不要緊急導管，跟一般 ACS 一樣看 <b>ECG</b> 和<b>血行動力／電氣是否穩定</b>。</div>
+  <div class="notes">2025 Part 11：持續 ST 上升的疑似心因性心臟停止，不論是否昏迷，緊急冠狀動脈攝影 1（B-NR）；沒有 ST 上升但有心因性休克、反覆心室心律不整或持續缺血 2a；出院前攝影 1（B-NR）；昏迷且無上述特徵者，緊急攝影不優於延後或選擇性策略 3：無益（B-R，COACT、TOMAHAWK 等試驗）——COR 3 指的是「做緊急攝影」，延後或選擇性才是建議做法。補充（非 Part 11）：2025 ACC/AHA/ACEP/NAEMSP/SCAI ACS 指引，AMI 合併心因性休克時，primary PCI 當下常規打通非罪犯血管 3：有害（B-R，CULPRIT-SHOCK：死亡或腎衰竭增加）；只打通罪犯血管，非罪犯血管之後再分次處理。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">心臟 · 情境練習</div>
+  <h2>情境：救回來的 VF</h2><div class="rule"></div>
+  <div class="card navy" style="margin-bottom:16px"><p class="qa">55 歲男性，在家倒下，家人 CPR，到院 VF，電擊 3 次後 ROSC。插管中，GCS E1VTM2。HR 110，BP 78/50，SpO₂ 100%（FiO₂ 100%）。12 導程：V1–V4 ST 上升。</p></div>
+  <div class="cols c3" style="gap:18px">
+    <div class="card red reveal"><h3>Q1　先穩定什麼？</h3><p class="hint">▶ 點擊顯示</p>
+      <div class="ans"><b>FiO₂ 往下調</b>到 SpO₂ 90–98%；PaCO₂ 35–45（別擠太快）；輸液 + 升壓劑讓 <b>MAP ≥ 65</b>。</div></div>
+    <div class="card amber reveal"><h3>Q2　昏迷要不要做導管？</h3><p class="hint">▶ 點擊顯示</p>
+      <div class="ans"><b>要</b>：持續 ST 上升 → <b>緊急冠狀動脈攝影</b> <span class="cor c1">1</span>，不論是否昏迷。</div></div>
+    <div class="card teal reveal"><h3>Q3　導管後呢？</h3><p class="hint">▶ 點擊顯示</p>
+      <div class="ans">不能遵從指令 → <b>體溫控制 32–37.5 °C ≥ 36 小時</b>、EEG；預後評估等到回到常溫後 ≥ 72 小時。</div></div>
+  </div>
+  <div class="notes">這題串起初步穩定、冠狀動脈攝影、體溫控制。常見錯誤：ROSC 後 FiO₂ 一直開 100%（SpO₂ 100% 代表 PaO₂ 可能很高）；或因為病人昏迷就不敢叫心導管。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">腦部 · 體溫控制</div>
+  <h2>體溫控制：不能遵從指令，就要有計畫地控溫</h2><div class="rule" style="margin-bottom:16px"></div>
+  <table class="t18">
+    <tr><th style="width:56%">建議</th><th style="width:10%">COR</th><th>重點</th></tr>
+    <tr class="hl"><td>ROSC 後<b>不能遵從指令</b>的成人：有計畫的體溫控制</td><td><span class="cor c1">1</span></td><td>不論 OHCA / IHCA、不論初始心律</td></tr>
+    <tr class="hl"><td>目標 <b>32–37.5 °C</b></td><td><span class="cor c1">1</span></td><td>低溫或常溫都可以，重點是<b>不要發燒</b></td></tr>
+    <tr class="hl"><td>達標後至少維持 <b>36 小時</b></td><td><span class="cor c2a">2a</span></td><td></td></tr>
+    <tr><td>回溫不要快於 <b>0.5 °C/h</b></td><td><span class="cor c2b">2b</span></td><td>含自發性低體溫</td></tr>
+    <tr><td>到院前用<b>冰冷輸液以外</b>的方法降溫（如鼻腔降溫）</td><td><span class="cor c2b">2b</span></td><td>效益不明</td></tr>
+    <tr><td>到院前<b>快速輸注冰冷輸液</b></td><td><span class="cor c3">3</span> 無益</td><td>不建議常規使用；大型試驗無益、可能有害</td></tr>
+  </table>
+  <div class="callout ok" style="margin-top:14px;font-size:19px"><span class="h">核心體溫</span>食道、膀胱或肛溫，要<b>連續</b>監測；耳溫、額溫不準。</div>
+  <div class="notes">2025 Part 11：不能遵從指令者有計畫的體溫控制 1（B-R）；32–37.5 °C 1（B-R）；至少 36 小時 2a（B-R）；回溫不快於 0.5 °C/h 2b（B-R）。到院前（2025 Part 11 原文）：冰冷輸液以外的到院前降溫方法，效益不明 2b（B-R；鼻腔降溫試驗 90 天良好存活無差異）；到院前常規快速輸注冰冷輸液 3：無益（B-R；大型試驗無益且有可能有害的訊號）。名稱從 TTM（targeted temperature management）改成 temperature control，強調整段主動管理期間，包括低溫期之後的預防發燒。TTM2 試驗（33 vs ≤ 37.5 °C）與 CAPITAL CHILL（31 vs 34 °C）都沒有看到較低溫度的好處。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">重症照護 · 一般照護</div>
+  <h2>其他重症照護：多數「常規給」都沒有證據</h2><div class="rule" style="margin-bottom:16px"></div>
+  <table class="t18">
+    <tr><th style="width:30%">項目</th><th style="width:40%">建議</th><th style="width:10%">COR</th><th>說明</th></tr>
+    <tr class="hl"><td><b>血糖</b></td><td>避免 &lt; 70 與 &gt; 180 mg/dL</td><td><span class="cor c2b">2b</span></td><td>高血糖者神經學預後較差</td></tr>
+    <tr><td><b>預防性抗生素</b></td><td>常規使用效益不明</td><td><span class="cor c2b">2b</span></td><td>早期肺炎↓，存活與神經學無差</td></tr>
+    <tr><td><b>類固醇</b>（合併休克）</td><td>常規使用效益不明</td><td><span class="cor c2b">2b</span></td><td>相對腎上腺功能不足常見</td></tr>
+    <tr><td><b>神經保護劑</b></td><td>效果不確定</td><td><span class="cor c2b">2b</span></td><td>鎂、nimodipine、吸入性氣體（氫氣、一氧化氮、氙氣）、CoQ10、thiamine…</td></tr>
+    <tr><td><b>鎮靜、神經肌肉阻斷劑</b></td><td>最低劑量</td><td>—</td><td>避免影響神經學評估</td></tr>
+  </table>
+  <div class="notes">2025 Part 11：血糖避免 &lt; 70 與 &gt; 180 mg/dL 2b（B-NR）；常規預防性抗生素 2b（B-R，2020 ILCOR 回顧 2 個 RCT：早期肺炎減少但存活與神經學無差）；休克時常規類固醇 2b（B-R）；神經保護劑 2b。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">預後 · 原則</div>
+  <h2>預後評估原則：多模式、夠晚、講清楚</h2><div class="rule" style="margin-bottom:18px"></div>
+  <div class="cols c2" style="gap:22px">
+    <div class="card navy">
+      <h3>四個原則</h3>
+      <ul class="dots sm sm2">
+        <li><b>多模式</b>評估，不用單一檢查決定 <span class="cor c1">1</span></li>
+        <li>等干擾因子（鎮靜藥物等）排除後再判斷 <span class="cor c1">1</span></li>
+        <li>恢復<b>常溫</b>、停鎮靜後至少 <b>72 小時</b>再整合判讀 <span class="cor c2a">2a</span></li>
+        <li>早期、定期、透明地與家屬討論<b>時程與不確定性</b> <span class="cor c1">1</span></li>
+      </ul>
+    </div>
+    <div class="card teal">
+      <h3>什麼叫「好的預後」</h3>
+      <ul class="dots sm sm2">
+        <li>能<b>獨立生活</b></li>
+        <li><b>CPC 1–2</b>（Cerebral Performance Category，腦功能分級）</li>
+        <li><b>mRS 0–3</b>（modified Rankin Scale，改良 Rankin 量表）</li>
+        <li>結果不一致或不確定 → <b>繼續觀察</b>也是選項</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout red" style="margin-top:14px;font-size:18px"><span class="h">自我實現的預言 <span class="tag warn">補充 · Elmer 2016</span></span>72 小時內因「預後看起來很差」撤除維生治療的 OHCA 病人，若繼續治療，估計 <b>16%</b> 可功能良好存活（mRS ≤ 3）。</div>
+  <div class="cols c2" style="gap:16px;margin-top:12px">
+    <table class="t17">
+      <tr><th style="width:16%">CPC</th><th>腦功能分級</th></tr>
+      <tr class="hl"><td><b>1</b></td><td>功能良好：清醒，可工作，輕微缺損</td></tr>
+      <tr class="hl"><td><b>2</b></td><td>中度障礙：清醒，生活自理，可在庇護環境工作</td></tr>
+      <tr><td><b>3</b></td><td>重度障礙：清醒，日常生活需他人協助</td></tr>
+      <tr><td><b>4</b></td><td>昏迷或植物狀態</td></tr>
+      <tr><td><b>5</b></td><td>腦死或死亡</td></tr>
+    </table>
+    <table class="t17">
+      <tr><th style="width:16%">mRS</th><th>改良 Rankin 量表</th></tr>
+      <tr class="hl"><td><b>0–1</b></td><td>無症狀，或有症狀但能做所有原本的事</td></tr>
+      <tr class="hl"><td><b>2</b></td><td>輕度障礙：無法做所有原本的事，但生活自理</td></tr>
+      <tr class="hl"><td><b>3</b></td><td>中度障礙：需部分協助，但能<b>自己走路</b></td></tr>
+      <tr><td><b>4</b></td><td>中重度：需協助才能走路與照顧身體</td></tr>
+      <tr><td><b>5–6</b></td><td>臥床、需持續照護；6 = 死亡</td></tr>
+    </table>
+  </div>
+  <div class="notes">2025 Part 11 一般建議：多模式評估 1；給予足夠時間排除干擾因子 1；早期、定期、透明的多專科討論 1；恢復常溫且停用鎮靜後至少 72 小時整合判讀 2a。CPC 原為 Glasgow-Pittsburgh Cerebral Performance Category；mRS 0 無症狀、1 有症狀但無明顯障礙、2 輕度、3 中度（需部分協助但可自行行走）、4 中重度、5 重度（臥床、失禁、需持續照護）、6 死亡。補充：Elmer J, et al. Resuscitation 2016;102:127–135（ROC 試驗次分析，4265 名 OHCA）——院內死亡者有三分之一是 72 小時內因預後判斷撤除維生治療（WLST-N<72）；傾向分數配對推估，這些病人若不撤除，26% 可存活、16% 功能良好存活；外推美國每年約 2300 人死亡與之相關，其中約 1500 人可能恢復功能。這是觀察性研究的推估，不是隨機試驗，但為「不要太早下結論」提供了數據。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">預後 · 常見陷阱</div>
+  <h2>預後陷阱：這些不能拿來下結論</h2><div class="rule" style="margin-bottom:18px"></div>
+  <table class="t18">
+    <tr><th style="width:62%">發現</th><th style="width:12%">COR</th><th>意思</th></tr>
+    <tr><td><b>保留</b>瞳孔對光反射、角膜反射</td><td><span class="cor c3">3</span></td><td>不能用來支持<b>良好</b>預後</td></tr>
+    <tr><td>≥ 72 h EEG <b>無反應</b></td><td><span class="cor c3">3</span></td><td>不代表預後差</td></tr>
+    <tr><td>有沒有癲癇</td><td><span class="cor c2b">2b</span></td><td>本身不能判斷預後</td></tr>
+    <tr><td>週期性節律放電</td><td><span class="cor c2b">2b</span></td><td>用處未定</td></tr>
+    <tr><td>上肢無反應或伸展反應</td><td><span class="cor c2b">2b</span></td><td>當不良指標的可靠性不確定</td></tr>
+    <tr><td>72 h 內未分型肌陣攣</td><td><span class="cor c2b">2b</span></td><td>當不良指標的可靠性不確定</td></tr>
+  </table>
+  <div class="callout red" style="margin-top:16px;font-size:19px"><span class="h">最常見的錯誤</span>ROSC 後第 1–2 天、還在鎮靜或低溫中，就因為「瞳孔放大、沒反應」跟家屬說預後很差。</div>
+  <div class="notes">2025 Part 11：保留瞳孔或角膜反射不能支持良好預後 3：無益；72 小時後 EEG 無反應不代表預後差 3；癲癇有無不能判斷預後 2b；週期性節律放電用處未定 2b；上肢無反應或伸展反應的可靠性不確定 2b；72 小時內未分型肌陣攣不確定 2b。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">預後 · 情境練習</div>
+  <h2>情境：家屬問「他會醒來嗎？」</h2><div class="rule"></div>
+  <div class="card navy" style="margin-bottom:16px"><p class="qa">ROSC 後第 2 天，病人在 ICU 體溫控制中（36 °C），仍在鎮靜。瞳孔對光反射遲鈍，對疼痛無反應。家屬問：「醫生，他是不是腦死了？要不要放棄？」</p></div>
+  <div class="cols c2" style="gap:22px">
+    <div class="card red reveal"><h3>Q1　現在可以判斷預後嗎？</h3><p class="hint">▶ 點擊顯示</p>
+      <div class="ans"><b>還不行</b>：仍在鎮靜與體溫控制中。要等回到常溫、停鎮靜後 <b>≥ 72 小時</b>，用<b>多模式</b>判斷。</div></div>
+    <div class="card amber reveal"><h3>Q2　現在可以做什麼？</h3><p class="hint">▶ 點擊顯示</p>
+      <div class="ans">說明<b>時程與不確定性</b>；可先抽 <b>NSE</b>、做 <b>EEG</b>；≥ 48 h 可做 SSEP；第 2–7 天考慮 MRI。定期再和家屬討論。</div></div>
+  </div>
+  <div class="notes">這題重點是「不要太早下結論」。家屬溝通要早、定期、透明，講清楚預期時程和不確定性（Class 1）。即使最後預後不良，也要在撤除維生治療前考慮器官捐贈（下一節）。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">復原與存活</div>
+  <h2>復原：病人、家屬，還有救人的人</h2><div class="rule" style="margin-bottom:18px"></div>
+  <div class="cols c2" style="gap:22px">
+    <div class="card navy">
+      <h3>病人與照護者（出院前）</h3>
+      <ul class="dots sm sm2">
+        <li><b>情緒困擾</b>的結構化評估與轉介 <span class="cor c1">1</span></li>
+        <li>認知、身體、神經、心肺功能的<b>多模式復健</b>評估與治療 <span class="cor c1">1</span></li>
+        <li>多專科<b>出院計畫</b>：治療、復健、回到日常生活與工作的期待 <span class="cor c1">1</span></li>
+      </ul>
+    </div>
+    <div class="card teal">
+      <h3>施救者與醫護人員</h3>
+      <ul class="dots sm sm2">
+        <li>民眾、救護技術員、院內醫護都可能有心理壓力</li>
+        <li>事後<b>回饋與檢討</b>（debriefing）、轉介情緒支持 <span class="cor c2b">2b</span></li>
+        <li>處理醫護人員<b>職業倦怠</b> <span class="cor c2b">2b</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout ok" style="margin-top:18px;font-size:19px"><span class="h">實務</span>急救結束後花 5 分鐘做 debriefing：哪裡做得好、哪裡可以更好、大家還好嗎？</div>
+  <div class="notes">2025 Part 11 復原：情緒困擾的結構化評估與轉介 1；多模式復健評估 1；多專科出院計畫 1；處理醫護人員倦怠 2b；對參與急救者的回饋與情緒支持轉介 2b。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">總結 · 重點回顧</div>
+  <h2>重點回顧：ROSC 後的五件事</h2><div class="rule" style="margin-bottom:18px"></div>
+  <div class="cols c3" style="gap:18px">
+    <div class="card navy"><h3>穩定</h3><p>SpO₂ <b>90–98%</b>、PaCO₂ <b>35–45</b>、MAP <b>≥ 65</b>；12 導程 ECG。</p></div>
+    <div class="card red"><h3>心臟</h3><p><b>ST 上升 → 緊急導管</b>，不論昏迷；沒 ST 上升看休克、心律、缺血。</p></div>
+    <div class="card teal"><h3>腦</h3><p>不能遵從指令 → <b>32–37.5 °C、≥ 36 小時</b>；EEG 找癲癇，不做預防性用藥。</p></div>
+    <div class="card amber"><h3>預後</h3><p><b>多模式、≥ 72 小時</b>（常溫、停鎮靜後）；不要太早下結論。</p></div>
+    <div class="card navy"><h3>之後</h3><p>器官捐贈、復健、出院計畫、團隊 debriefing。</p></div>
+    <div class="card red"><h3>一句話</h3><p>ROSC <b>不是終點，而是開始</b>。</p></div>
+  </div>
+  <div class="notes">收尾：對應課程中「ACS & Post-resuscitation Care」分站，學員常卡在 ROSC 後不知道下一步，用這五件事當口訣。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">參考資料</div>
+  <h2>參考資料 <small>點擊「連結 ↗」開啟原文</small></h2><div class="rule" style="margin-bottom:18px"></div>
+  <ul class="refs"><li><span class="tag ok" style="vertical-align:1px;margin-right:8px">指引</span>Part 11: Post–Cardiac Arrest Care: 2025 American Heart Association Guidelines for CPR and ECC. <i>Circulation</i> 2025;152(suppl 2). <a href="https://doi.org/10.1161/CIR.0000000000001375" target="_blank">連結 ↗</a></li><li><span class="tag ok" style="vertical-align:1px;margin-right:8px">指引</span>Part 9: Adult Advanced Life Support. 2025 AHA Guidelines for CPR and ECC. <i>Circulation</i> 2025;152(16 Suppl 2). <a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support" target="_blank" rel="noopener">連結 ↗</a></li></ul>
+  <div class="callout" style="margin-top:20px;font-size:18px;padding:10px 18px"><span class="h">使用聲明</span>重點步驟依 2025 AHA 指引以自己的文字整理，官方流程圖請見各頁連結；心電圖為教學示意動畫。本投影片供教學使用，不能取代 AHA 官方課程；臨床處置請依病人狀況與院內規範。© 2026 懷顥，內容以 CC BY-NC-SA 4.0 授權。</div>
+</section>
+
+</div></div>
+
+<div id="bar"></div>
+<div id="help">← → 翻頁 · F 全螢幕 · N 備註 · P 列印</div>
+<div id="notes"></div>
+<nav id="mnav"><button id="mprev" aria-label="上一頁">‹</button><div class="mid"><span id="mpg"></span><button class="nb" id="mnotes">備註</button></div><button id="mnext" aria-label="下一頁">›</button></nav>
+<script src="../shared/deck.js"></script>
+<script src="../shared/ecg.js"></script>
+</body>
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>團隊動力學與 Megacode｜ACLS 教學投影片（依 2025 AHA 指引）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/deck.css">
+<style>
+/* ---------- chapter 12 components ---------- */
+.ecgbox{border-radius:12px;overflow:hidden;border:1px solid #1e2a40}
+.ecgbox canvas{display:block}
+.title .ekg-live{position:absolute;left:0;right:0;top:600px;opacity:.95}
+.title .ekg-live .ecgbox{border:0;border-radius:0}
+.toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.toc-item{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:16px;align-items:baseline;background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--navy);border-radius:14px;padding:14px 22px;color:var(--ink);text-decoration:none;transition:border-color .15s}
+.toc-item:hover{border-color:var(--red)}
+.toc-no{grid-row:1/3;font:700 36px var(--mono);color:var(--red);min-width:2.2ch}
+.toc-t{font-weight:900;font-size:24px;color:var(--navy)}
+.toc-d{color:var(--muted);font-size:17px;line-height:1.45;margin-top:4px}
+.t18 th,.t18 td{font-size:18px;line-height:1.42;padding:8px 12px}
+.t17 th,.t17 td{font-size:17px;line-height:1.38;padding:7px 11px}
+.t18 tr.hl td,.t17 tr.hl td{background:#fbecec}
+td .cor,th .cor{margin-left:2px;font-size:14px;padding:1px 7px}
+.li .cor{font-size:14px;padding:1px 7px}
+.card .cor{font-size:14px;padding:1px 7px;vertical-align:2px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.steps .st{background:var(--paper);border:1px solid var(--line);border-top:8px solid var(--navy);border-radius:14px;padding:14px 16px}
+.steps .st.r{border-top-color:var(--red)}.steps .st.t{border-top-color:var(--teal)}.steps .st.a{border-top-color:var(--amber)}
+.steps .st .when{font:700 26px var(--mono);color:var(--red);line-height:1.1}
+.steps .st.t .when{color:var(--teal)}.steps .st.a .when{color:var(--amber)}
+.steps .st h4{font-size:22px;color:var(--navy);margin:6px 0 4px}
+.steps .st p{font-size:18px;line-height:1.45}
+.k3e{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.k3e .cell{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.k3e .cell h4{font-size:21px;color:var(--navy);margin:8px 0 2px}
+.k3e .cell p{font-size:17px;line-height:1.42}
+.qa{font-size:21px;line-height:1.5}
+.ans{margin-top:10px;font-size:20px;line-height:1.5}
+.card .sm2 li{font-size:19px;line-height:1.42;margin:3px 0}
+.tag.tin{background:#e4eaf6;color:var(--navy)}
+.mini{font-size:17px!important;line-height:1.45!important;color:var(--muted)}
+body.m .toc,body.m .steps,body.m .k3e{grid-template-columns:1fr}
+body.m .title .ekg-live{position:relative;top:auto;margin-top:30px}
+.mcw .mc-stgs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:10px}
+.mcw .mc-stg{position:relative;min-height:400px;border-radius:14px;border:1px solid var(--line);background:var(--paper);overflow:hidden}
+.mcw .mc-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--navy);color:#fff;cursor:pointer;z-index:2;transition:opacity .25s}
+.mcw .mc-cover b{font-size:26px;color:#fff}.mcw .mc-cover span{font-size:16px;opacity:.7}
+.mcw .mc-stg.open .mc-cover{opacity:0;pointer-events:none}
+.mcw .mc-body{padding:12px 12px 8px}.mcw h4{margin:0 0 8px;font-size:20px;color:var(--navy)}
+.mcw .mc-sc{font-size:17px;line-height:1.45;margin:0 0 8px}
+.mcw .mc-rhy{display:block;width:100%;margin:0 0 10px;padding:8px 6px;border-radius:10px;border:2px dashed var(--red);background:#fff5f6;color:var(--red);font:700 19px 'Noto Sans TC',sans-serif;cursor:pointer}
+.mcw .mc-rhy em{display:none;font-style:normal}
+.mcw .mc-rhy.on{border-style:solid;background:#fff;color:var(--muted);border-color:var(--line);font-size:0}.mcw .mc-rhy.on em{display:inline;font-size:17px}
+.mcw .mc-tasks{list-style:none;margin:0;padding:0}
+.mcw .mc-tasks li{display:block;font-size:16px;line-height:1.35;padding:5px 6px 5px 28px;margin-bottom:5px;border-radius:8px;background:#f3f1ec;position:relative}
+.mcw .mc-tasks li.mc-tk{cursor:pointer}.mcw .mc-tasks li.mc-tk:before{content:"☐";position:absolute;left:8px;top:5px;font-size:17px}
+.mcw .mc-tasks li.mc-tk.done{background:#e3f4ea;color:#2f6b46}.mcw .mc-tasks li.mc-tk.done:before{content:"☑"}
+.mcw .mc-q{min-height:96px}
+.mcw .mc-showa{display:block;width:100%;margin:4px 0 8px;padding:6px;border-radius:10px;border:2px dashed var(--navy);background:#eef1f5;color:var(--navy);font:700 17px 'Noto Sans TC',sans-serif;cursor:pointer}
+.mcw .mc-a{display:none}.mcw .mc-stg.ans .mc-a{display:block}.mcw .mc-stg.ans .mc-showa{display:none}
+.mcw .mc-pulse{border-color:var(--navy);color:var(--navy);background:#eef1f5}
+.mcw .mc-pulse.on{background:var(--navy);color:#fff;border-color:var(--navy)}.mcw .mc-pulse.on em{font-size:18px}
+body.m .mcw > .ecgbox{position:sticky;top:0;z-index:3}body.m .mcw .mc-stgs{grid-template-columns:1fr}body.m .mcw .mc-stg{min-height:0}body.m .mcw .mc-stg:not(.open){height:90px}body.m .mcw .mc-q{min-height:0}
+@media (max-width:900px){.mcw .mc-stgs{grid-template-columns:1fr}.mcw .mc-stg{min-height:0}.mcw .mc-stg:not(.open){height:90px}.mcw .mc-q{min-height:0}}
+.mcw{position:relative}.mcw .mc-reset{position:absolute;right:0;top:-62px;padding:8px 18px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);font:700 18px 'Noto Sans TC',sans-serif;cursor:pointer}
+.mcw .mc-reset:hover{background:var(--navy);color:#fff}body.m .mcw .mc-reset{position:static;display:block;margin:0 0 8px auto}
+.mcw .mc-stgs.n5{grid-template-columns:repeat(5,1fr);gap:10px}
+.mcw .mc-stgs.n6{grid-template-columns:repeat(6,1fr);gap:10px}
+body.m .mcw .mc-stgs.n5,body.m .mcw .mc-stgs.n6{grid-template-columns:1fr}
+@media (max-width:900px){.mcw .mc-stgs.n5,.mcw .mc-stgs.n6{grid-template-columns:1fr}}
+
+.gas>div{display:grid;grid-template-columns:44px 1fr;column-gap:12px;margin:10px 0}
+.gas .L{grid-row:span 2;font:900 30px var(--mono);color:#fff;background:var(--teal);border-radius:10px;display:flex;align-items:center;justify-content:center;height:44px}
+.gas b{font-size:20px;color:var(--navy)}
+.gas p{margin:2px 0 0;font-size:18px;line-height:1.45}
+.script li{font-size:20px}
+.pos{display:grid;grid-template-columns:1fr 1.3fr 1fr;grid-template-rows:auto 1fr auto;gap:12px;align-items:stretch}
+.pos .p{border-radius:12px;padding:12px;text-align:center;font-weight:700;font-size:20px;color:#fff;display:flex;flex-direction:column;justify-content:center}
+.pos .p small{display:block;font-weight:500;font-size:16px;opacity:.9}
+.pos .bed{border:3px dashed var(--line);border-radius:60px 60px 16px 16px;background:var(--paper);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:22px;min-height:230px}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.roles .card{padding:14px 18px}.roles .card h3{font-size:23px;margin-bottom:4px}.roles .card p{font-size:19px;line-height:1.45;margin:0}
+</style>
+
+</head>
+<body>
+<div id="stage"><div id="deck">
+
+<!-- ============ TITLE ============ -->
+<section class="slide title">
+  <div class="ekg-live"><div class="ecgbox"><canvas class="ecg" data-r="vf_coarse" data-h="150" data-sec="6" data-hr="---" data-lead=" " data-autoplay></canvas></div></div>
+  <div class="inner">
+    <div class="kicker">ACLS · 團隊動力學</div>
+    <h1>團隊動力學與 Megacode<br><span style="font-size:58px;font-weight:500;color:#c8d3ea">Team Dynamics &amp; Non-technical Skills</span></h1>
+    <p class="sub">專家組成的團隊，不等於專家團隊</p>
+    <p class="sub" style="margin-top:28px;font-size:30px;color:#fff;font-weight:700">講師：台北市立聯合醫院陽明院區　急診主治醫師 懷顥</p>
+    <p class="sub" style="font-size:18px;color:#c8d3ea;margin-top:6px">個人教學資料，不代表任職機構立場</p>
+  </div>
+  <div class="meta">依 2025 AHA CPR &amp; ECC 指引<br>操作：← → 翻頁 · F 全螢幕 · N 講者備註 · E 播放 / 暫停心電圖</div>
+  <div class="notes">開場：Megacode 考的不只是流程，而是組長能不能讓一群人變成一個團隊。這個單元講角色、站位、非技術性技能 10 項、組長的台詞，最後用兩個案例練習。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Contents · 目錄</div><h2>學習目標與目錄</h2><div class="rule"></div>
+  <div class="cols c2" style="gap:24px;align-items:start">
+    <div><div class="card navy"><h3>學完這個單元，你能</h3><ul class="dots sm"><li>說出急救團隊的<b>六個角色</b>與<b>站位</b></li><li>維持 <b>CCF ≥ 60%</b>、減少壓胸中斷</li><li>運用<b>非技術性技能</b>：領導、團隊合作、任務管理</li><li>使用<b>閉環溝通</b>，組長給清楚指令</li><li>帶一場 <b>Megacode</b>，結束後做 <b>GAS</b> 檢討</li></ul></div>
+      <p style="margin-top:16px;font-size:19px;line-height:1.9" class="muted">建議等級：<span class="cor c1">1</span> 建議　<span class="cor c2a">2a</span> 合理<br><span class="cor c2b">2b</span> 可考慮　<span class="cor c3">3</span> 無益／有害<br>點選右側章節可直接跳頁</p></div>
+    <div class="toc" style="grid-template-columns:1fr"><a class="toc-item" data-key="急救團隊 · 專家團隊" href="#"><span class="toc-no"></span><span class="toc-t">急救團隊</span><span class="toc-d">專家團隊 → 角色 → 站位 → 壓胸分率</span></a><a class="toc-item" data-key="非技術性技能 · 領導" href="#"><span class="toc-no"></span><span class="toc-t">非技術性技能</span><span class="toc-d">領導 → 團隊合作 → 任務管理 → 閉環溝通 → 因地制宜</span></a><a class="toc-item" data-key="Megacode · 組長" href="#"><span class="toc-no"></span><span class="toc-t">Megacode</span><span class="toc-d">組長的第一分鐘 → 通過與 GAS 檢討</span></a><a class="toc-item" data-key="練習時間 · Case 1" href="#"><span class="toc-no"></span><span class="toc-t">練習時間</span><span class="toc-d">Case 1 → Case 2</span></a><a class="toc-item" data-key="總結 · 重點回顧" href="#"><span class="toc-no"></span><span class="toc-t">總結</span><span class="toc-d">非技術性技能 10 項</span></a></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">急救團隊 · 專家團隊</div>
+  <h2>專家組成的團隊 ≠ 專家團隊</h2><div class="rule" style="margin-bottom:18px"></div>
+  <div class="cols c2" style="gap:20px">
+    <div class="card amber" style="text-align:center;padding:34px 20px"><h3 style="font-size:30px">專家組成的團隊</h3><p style="color:var(--muted)">A team of experts</p><p style="font-size:24px;margin-top:14px">每個人都很厲害，但<b>各做各的</b></p></div>
+    <div class="card teal" style="text-align:center;padding:34px 20px"><h3 style="font-size:30px">專家團隊</h3><p style="color:var(--muted)">An expert team</p><p style="font-size:24px;margin-top:14px"><b>分工、溝通、互相補位</b></p></div>
+  </div>
+  <div class="callout ok" style="margin-top:18px;font-size:20px"><span class="h">非技術性技能</span>領導、團隊合作、任務管理 —— 決定一群專家能不能變成專家團隊。</div>
+  <div class="notes">左邊英雄們互相打架（a team of experts），右邊一起並肩作戰（an expert team）。重點是：技術再好，沒有領導與溝通，團隊表現仍然會失敗。2025 AHA Part 12 也強調團隊與領導力訓練是高級救命術課程的一部分。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">急救團隊 · 角色分工</div>
+  <h2>六個角色：每個人都知道自己要做什麼</h2><div class="rule" style="margin-bottom:12px"></div>
+  <div class="roles">
+    <div class="card red"><h3>組長</h3><p>分派角色、決定處置、負責<b>沒被分派</b>的工作</p></div>
+    <div class="card teal"><h3>壓胸</h3><p>每 <b>2 分鐘</b>換人；疲勞可提早換</p></div>
+    <div class="card navy"><h3>呼吸道</h3><p>打開呼吸道、BVM、進階呼吸道與 ETCO₂</p></div>
+    <div class="card amber"><h3>監視器／去顫</h3><p>貼片、分析心律、電擊；可兼 <b>CPR 教練</b></p></div>
+    <div class="card navy"><h3>IV／IO 給藥</h3><p>建立管路、依指令給藥並<b>回報</b></p></div>
+    <div class="card amber"><h3>記錄計時</h3><p>記錄時間、心律、處置；提醒給藥與換手</p></div>
+  </div>
+  <div class="callout red" style="margin-top:16px;font-size:19px"><span class="h">搶救三角區域</span>組長、壓胸、呼吸道圍住病人；除非為了自身安全，任何成員都不應離開。</div>
+  <div class="notes">依 AHA ACLS 高效能團隊的六個角色：胸外按壓、AED 監測／去顫、呼吸道、團隊領導者、IV／IO／給藥、計時／紀錄員。人手不足時一人多角，組長要明確說出誰兼什麼。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">急救團隊 · 站位</div>
+  <h2>站位：A 呼吸道、C 循環、S 支援、L 領導</h2><div class="rule" style="margin-bottom:10px"></div>
+  <div class="cols c2" style="gap:24px;align-items:center">
+    <div class="pos">
+      <div></div><div class="p" style="background:var(--navy)">A1　A2<small>呼吸道・頭側</small></div><div></div>
+      <div class="p" style="background:var(--red)">C1<br>C2<small>循環・壓胸／去顫</small></div><div class="bed">病人</div><div class="p" style="background:var(--teal)">S1<br>S2<small>支援・給藥／計時</small></div>
+      <div></div><div class="p" style="background:var(--amber)">L<small>組長・床尾</small></div><div></div>
+    </div>
+    <table class="t18">
+      <tr><th style="width:22%">位置</th><th>角色</th></tr>
+      <tr><td><b>A1、A2</b></td><td><b>Airway</b>：頭側，呼吸道與通氣</td></tr>
+      <tr><td><b>C1、C2</b></td><td><b>Circulation</b>：病人一側，輪流壓胸、去顫</td></tr>
+      <tr><td><b>S1、S2</b></td><td><b>Support</b>：另一側，給藥、計時、急救車</td></tr>
+      <tr class="hl"><td><b>L</b></td><td><b>Leadership</b>：床尾，看得到全場</td></tr>
+    </table>
+  </div>
+  <div class="notes">站位的原則：壓胸兩人在同一側方便換手；組長站床尾，看得到監視器、病人與所有成員，不要自己動手做（校長不兼撞鐘）。實際站位依急救室空間調整。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">急救團隊 · 站位與任務</div>
+  <h2>每個位置的任務：說得出來，才做得到</h2><div class="rule" style="margin-bottom:10px"></div>
+  <div>
+    <div>
+      <table class="t18">
+        <tr><th style="width:20%">位置</th><th>任務與提醒</th></tr>
+        <tr><td><b>C</b></td><td>Q-CPR、DEFIB；<b>每 2 分鐘輪替</b></td></tr>
+        <tr class="hl"><td><b>A</b></td><td>ETT、<b>EtCO₂</b>；放好呼吸道後每 6 秒 1 次通氣</td></tr>
+        <tr><td><b>S</b></td><td>計時、針藥記時、急救車；epinephrine <b>每 3–5 分鐘</b>（課程常用 4 分鐘）</td></tr>
+        <tr class="hl"><td><b>L</b></td><td>判讀、決策；床邊超音波不能延長中斷</td></tr>
+      </table>
+      <div class="callout ok" style="margin-top:12px;font-size:18px"><span class="h">高壓電不停</span>充電時<b>繼續壓胸</b>，只有放電那一刻離手。</div>
+    </div>
+  </div>
+  <div class="notes">原投影片的標示：A 位置 ETT、EtCO₂；C 位置 Q-CPR、q2m rotate、DEFIB、高壓電不停；S 位置 TIMER、針藥記時、CART、q4m Epi；L 位置 ECHO。2025 AHA：epinephrine 1 mg 每 3–5 分鐘；有進階呼吸道時每 6 秒 1 次通氣（每分鐘 10 次）、持續壓胸；床邊超音波為 2b，且不能增加壓胸中斷時間。EtCO₂ 用來監測 CPR 品質與偵測 ROSC。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">高效能團隊 · 壓胸分率</div>
+  <h2>高效能團隊：壓胸分率與減少中斷</h2><div class="rule" style="margin-bottom:18px"></div>
+  <div class="cols" style="grid-template-columns:1fr 1.6fr;gap:24px;align-items:stretch">
+    <div class="card red"><div class="stat">≥ 60 %</div><p style="font-size:20px;line-height:1.5;margin:6px 0 0">壓胸分率 CCF 至少 60%，<b>最好 ≥ 80%</b>：急救時間中真正在壓胸的比例</p><p class="muted" style="font-size:17px;margin-top:10px">四大重點：時間 · 品質 · 協調 · 執行</p></div>
+    <table class="tight">
+      <tr><th style="width:24%">會停壓胸的時機</th><th>怎麼縮短</th></tr>
+      <tr><td><b>去顫電擊</b></td><td>暫停前<b>先充電</b>；暫停後 10 秒內電完，馬上接著壓</td></tr>
+      <tr><td><b>心律分析 / 摸脈搏</b></td><td>同一次暫停完成，&lt; 10 秒</td></tr>
+      <tr><td><b>換手</b></td><td>每 2 分鐘，跟心律分析一起換</td></tr>
+      <tr><td><b>插管</b></td><td>熟手執行，暫停 &lt; 10 秒；失敗回甦醒球</td></tr>
+    </table>
+  </div>
+  <div class="callout" style="margin-top:20px"><span class="h">CPR 教練</span>站在壓胸者對面、看回饋裝置，唸出速率深度，喊暫停與開始；可由電擊者兼任，2025 也可由一人專責。</div>
+  <div class="notes">五個中斷時機（插管、心律分析、檢查脈搏、換手、電擊）合併成四列：心律分析與摸脈搏同一次暫停完成。CPR 教練 2020 年新增，2025 更強調。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">非技術性技能 · 領導</div>
+  <h2>領導（Leadership）：給清楚指令，看得到全場</h2><div class="rule" style="margin-bottom:18px"></div>
+  <div class="cols c2" style="gap:22px">
+    <div class="card red"><h3>1. 清楚指令</h3><ul class="dots sm2"><li><b>叫名字</b>再給指示</li><li>清楚分派工作</li><li>一次一個指令</li></ul></div>
+    <div class="card navy"><h3>2. 綜觀全場</h3><ul class="dots sm2"><li>掌握整個急救步驟</li><li><b>校長不兼撞鐘</b>：組長不自己動手</li><li>有空檔就想下一步、想原因</li></ul></div>
+  </div>
+  <div class="callout ok" style="margin-top:18px;font-size:20px"><span class="h">例句</span>「<b>小華</b>，你負責壓胸，兩分鐘後跟<b>小美</b>換手。」</div>
+  <div class="notes">組長最常見的錯誤：自己去插管或壓胸，結果沒人看全場、沒人計時。另一個常見錯誤是對空氣下指令（「給一支 epi」），沒有指定人，結果沒人做或兩個人都做。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">非技術性技能 · 團隊合作</div>
+  <h2>團隊合作（Teamwork）：六件事</h2><div class="rule" style="margin-bottom:14px"></div>
+  <table class="t18">
+    <tr><th style="width:22%">項目</th><th>例子</th></tr>
+    <tr><td><b>3. 有效溝通</b></td><td>大聲說出發現；善用肢體語言</td></tr>
+    <tr class="hl"><td><b>4. 無縫接軌</b></td><td>檢查節律 → 充電（<b>回復壓胸</b>）→ 電擊（<b>回復壓胸</b>）</td></tr>
+    <tr><td><b>5. 沈著冷靜</b></td><td>工作換手時、意見不同時</td></tr>
+    <tr><td><b>6. 掌握狀況</b></td><td>節律改變時、病人惡化時</td></tr>
+    <tr><td><b>7. 重新評估</b></td><td>節律改變時、心跳回復時、中止急救時</td></tr>
+    <tr class="hl"><td><b>8. 預作準備</b></td><td>呼吸道器材、該電擊的時間、該給藥的時間</td></tr>
+  </table>
+  <div class="notes">「無縫接軌」的重點是壓胸中斷越短越好：檢查節律不超過 10 秒，充電時回復壓胸，電擊後立刻回復壓胸，不要先檢查脈搏。「意見不同時」：任何成員發現錯誤都應該說出來，組長要接受、確認後再決定，這也是 AHA 強調的建設性介入（constructive intervention）。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">非技術性技能 · 任務管理</div>
+  <h2>任務管理（Task Management）：次序分明，遵循指引</h2><div class="rule" style="margin-bottom:18px"></div>
+  <div class="card navy" style="margin-bottom:18px">
+    <h3>9. 次序分明</h3>
+    <div class="steps" style="margin-top:10px">
+      <div class="st r"><div class="when">1</div><h4>不中斷壓胸</h4><p>品質與中斷時間</p></div>
+      <div class="st a"><div class="when">2</div><h4>去顫</h4><p>可電擊心律儘早電擊</p></div>
+      <div class="st t"><div class="when">3</div><h4>呼吸道</h4><p>BVM 有效就不急著插管</p></div>
+      <div class="st r"><div class="when">4</div><h4>給藥</h4><p>Epinephrine、抗心律不整藥</p></div>
+    </div>
+  </div>
+  <div class="card teal"><h3>10. 遵循指引</h3><p>沒有不符合 ACLS 急救指引的作為。</p></div>
+  <div class="notes">次序的意思不是做完一件才做下一件，而是資源有限時的優先順序：人手不夠時，壓胸和電擊優先於插管和給藥。2025 AHA：BVM 或進階呼吸道都可以，依施救者技術選擇；插管不能造成長時間壓胸中斷。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">非技術性技能 · 閉環溝通</div>
+  <h2>閉環溝通：說出來、覆誦、確認</h2><div class="rule" style="margin-bottom:18px"></div>
+  <div class="steps">
+    <div class="st r"><div class="when">① 發送者</div><h4>啟動訊息</h4><p>組長：「<b>小明學姊</b>，epinephrine 1 mg IV，4 分鐘一支。」</p></div>
+    <div class="st a"><div class="when">② 接收者</div><h4>接收並覆誦</h4><p>小明：「epinephrine 1 mg IV，4 分鐘一支。」</p></div>
+    <div class="st t"><div class="when">③ 發送者</div><h4>確認已接收</h4><p>組長：「正確。」</p></div>
+  </div>
+  <div class="callout ok" style="margin-top:18px;font-size:20px"><span class="h">做完也要回報</span>小明：「epinephrine 1 mg <b>給了</b>。」→ 紀錄員記時間。</div>
+  <div class="notes">閉環溝通（closed-loop communication）避免指令沒聽到、聽錯或重複給藥。覆誦時聽到錯誤（例如劑量不對）要當場更正。執行完回報「給了」，紀錄員才能正確提醒下一次。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">非技術性技能 · 因地制宜</div>
+  <h2>因地制宜：同樣的流程，不同的場地</h2><div class="rule" style="margin-bottom:16px"></div>
+  <div class="cols c3" style="gap:16px">
+    <div><div class="card amber"><h3>到院前</h3><ul class="dots sm"><li>人少、空間小，一人多角</li><li>機械式 CPR、轉送時機</li></ul></div></div>
+    <div><div class="card teal"><h3>病房</h3><ul class="dots sm"><li>第一時間只有護理師</li><li>急救小組到場要<b>交班</b></li></ul></div></div>
+    <div><div class="card navy"><h3>加護病房</h3><ul class="dots sm"><li>已有動脈導管、呼吸器</li><li>可用動脈壓看 CPR 品質</li></ul></div></div>
+  </div>
+  <div class="notes">重點是角色和溝通原則不變，但人力、空間、監測工具不同，組長要依場地重新分工。急救小組到病房時，原本的護理師要用簡短方式交班：何時發現、做了什麼、給了什麼藥。加護病房的病人原因常已知，專注可逆原因。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Megacode · 組長</div>
+  <h2>組長的第一分鐘：開口要說什麼</h2><div class="rule" style="margin-bottom:18px"></div>
+  <div class="cols c2" style="gap:24px;align-items:stretch">
+    <div class="card navy"><h3>範例台詞</h3><ul class="dots sm script">
+      <li>「<b>我是組長。</b>」</li>
+      <li>「小明壓胸，小華呼吸道，小美貼片電擊兼 CPR 教練，阿德打 IV 給藥，小芳記錄計時。」</li>
+      <li>「先確認反應、呼吸、脈搏。」</li>
+      <li>每 2 分鐘：「<b>停止壓胸，分析心律，換手。</b>」</li>
+      <li>卡住時：「大家想想 <b>5H5T</b>，還有什麼沒處理？」</li></ul></div>
+    <div class="card red"><h3>考試最常卡在這裡</h3><ul class="dots sm">
+      <li>心律改變<b>沒摸脈搏</b>就換流程</li>
+      <li>沒先做 BLS 就急著給藥、插管</li>
+      <li><b>只用嘴巴說</b>，沒有動手做</li>
+      <li>沒督導組員：壓胸品質、給藥時間沒追</li>
+      <li>救不回來沒回頭找可逆原因、沒確認管路</li></ul></div>
+  </div>
+  <div class="callout" style="margin-top:20px"><span class="h">組長四件事</span>做決策下指令、督導組員、判斷要不要繼續、解決過程中的問題。把安妮當真的病人。</div>
+  <div class="notes">台詞是示範，名字換成組員自己的名字。開口先講「我是組長」並一次分完角色，後面每個指令都用迴路式溝通。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Megacode · 通過</div>
+  <h2>通過 Megacode：兩個原則，結束後 GAS 檢討</h2><div class="rule" style="margin-bottom:18px"></div>
+  <div class="cols c46" style="gap:24px;align-items:stretch">
+    <div><div class="card red"><h3>兩個原則</h3><ul class="dots sm"><li>眼睛看<b>監視器</b>：心律改變 → <b>先摸脈搏</b>，再認心律，走對應流程</li><li>眼睛看<b>組員</b>：是否做了該做的事</li></ul></div>
+      <div class="card navy" style="margin-top:16px"><h3>記錄計時</h3><p>記下時間、心律、生命徵象與每一個處置：電擊要寫焦耳數與同步或去顫；給藥要寫藥名、劑量、途徑。</p></div></div>
+    <div class="card teal"><h3>結束後：GAS 事後檢討</h3>
+      <div class="gas"><div><span class="L">G</span><b>Gather 蒐集</b><p>發生了什麼？先讓組長、組員自己講</p></div>
+      <div><span class="L">A</span><b>Analyze 分析</b><p>哪些做得好、哪裡可以更好？對照流程與紀錄</p></div>
+      <div><span class="L">S</span><b>Summarize 總結</b><p>每個人帶走一兩個下次要做到的重點</p></div></div></div>
+  </div>
+  <div class="notes">最重要的是流程要記得很熟。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">練習時間 · Case 1</div>
+  <h2>Case 1：56 歲女性，路倒無反應</h2><div class="rule" style="margin-bottom:12px"></div>
+  <div class="mcw">
+  <button type="button" class="mc-reset">↺ 重新開始</button>
+  <div class="ecgbox"><canvas class="ecg mc-ecg" data-r="asystole" data-hr="---" data-h="130" data-sec="7"></canvas></div>
+  <div class="mc-stgs n5">
+    <div class="mc-stg"><div class="mc-cover"><b>① 到院</b><span>點擊掀開</span></div><div class="mc-body"><h4>① 到院</h4><div class="mc-q"><p class="mc-sc">56 歲女性，路倒送到急診時<b>已無反應</b>。</p><button type="button" class="mc-rhy mc-pulse">呼吸、脈搏？<em>無呼吸、摸不到脈搏</em></button></div><button type="button" class="mc-showa">建議動作 ▼</button><div class="mc-a"><ul class="mc-tasks"><li class="mc-tk"><b>Primary CABD</b>：叫叫、壓胸、打開呼吸道、BVM</li><li class="mc-tk">組長站床尾、<b>分派角色</b></li><li class="mc-tk">接監視器／去顫器</li></ul></div></div></div>
+    <div class="mc-stg"><div class="mc-cover"><b>② 第一次心律</b><span>點擊掀開</span></div><div class="mc-body"><h4>② 第一次心律</h4><div class="mc-q"><button type="button" class="mc-rhy" data-r="vf_fine" data-hr="---">心律？<em>↑ 看監視器判讀</em></button></div><button type="button" class="mc-showa">建議動作 ▼</button><div class="mc-a"><ul class="mc-tasks"><li class="mc-tk">判讀：<b>細的 VF</b> → 電擊</li><li class="mc-tk">充電時<b>繼續壓胸</b>，"clear" 後電擊</li><li class="mc-tk">電擊完<b>立刻</b>壓胸 2 分鐘，不先摸脈搏</li></ul></div></div></div>
+    <div class="mc-stg"><div class="mc-cover"><b>③ 第二次心律</b><span>點擊掀開</span></div><div class="mc-body"><h4>③ 第二次心律</h4><div class="mc-q"><button type="button" class="mc-rhy" data-r="vt" data-hr="---">心律？<em>↑ 看監視器判讀</em></button></div><button type="button" class="mc-showa">建議動作 ▼</button><div class="mc-a"><ul class="mc-tasks"><li class="mc-tk">判讀：<b>無脈搏 VT</b> → 再電擊，立刻 CPR</li><li class="mc-tk">建立 IV／IO、<b>插管</b>（不中斷壓胸）</li><li class="mc-tk"><b>epinephrine 1 mg</b> IV，每 3–5 分鐘</li></ul></div></div></div>
+    <div class="mc-stg"><div class="mc-cover"><b>④ 第三次心律</b><span>點擊掀開</span></div><div class="mc-body"><h4>④ 第三次心律</h4><div class="mc-q"><button type="button" class="mc-rhy" data-r="vf_coarse" data-hr="---">心律？<em>↑ 看監視器判讀</em></button></div><button type="button" class="mc-showa">建議動作 ▼</button><div class="mc-a"><ul class="mc-tasks"><li class="mc-tk">判讀：<b>VF</b> → 電擊，立刻 CPR</li><li class="mc-tk"><b>amiodarone 300 mg IVP</b></li><li class="mc-tk">找 <b>5H5T</b></li><li style="background:none;padding:0;margin:2px 0 6px"><button type="button" class="mc-rhy mc-pulse">病史 ›<em>倒下前表示胸痛</em></button></li><li class="mc-tk">懷疑冠狀動脈栓塞（Thrombosis）</li><li class="mc-tk">頑固性 VF → 會診 <b>CVS</b>，考慮 <b>ECMO</b></li></ul></div></div></div>
+    <div class="mc-stg"><div class="mc-cover"><b>⑤ 第四次 check pulse</b><span>點擊掀開</span></div><div class="mc-body"><h4>⑤ 第四次 check pulse</h4><div class="mc-q"><button type="button" class="mc-rhy" data-r="avb3w" data-hr="35">心律？<em>↑ 看監視器判讀</em></button><button type="button" class="mc-rhy mc-pulse">脈搏、血壓？<em>有脈搏；HR 35，BP 70/50</em></button></div><button type="button" class="mc-showa">建議動作 ▼</button><div class="mc-a"><ul class="mc-tasks"><li class="mc-tk"><b>ROSC</b>；判讀：<b>三度房室阻斷</b></li><li class="mc-tk"><b>atropine 1 mg</b>，同時準備 <b>TCP</b></li><li class="mc-tk">或 <b>epinephrine 2–10 µg/min</b>／<b>dopamine 5–20 µg/kg/min</b></li><li style="background:none;padding:0;margin:2px 0 6px"><button type="button" class="mc-rhy mc-pulse">12 導程 ›<em>ST 上升（STEMI）</em></button></li><li class="mc-tk"><b>緊急心導管</b>、會診 <b>CV</b></li><li class="mc-tk">復甦後照護</li></ul></div></div></div>
+  </div>
+  </div>
+  <div class="notes">一張一張掀開：先按「心律？」看監視器，再按臨床資料，讓組長說出這一階段要做什麼，再按「建議動作」對答案；完成的項目可以點一下打勾。觀察重點：Primary CABD 與分派角色；電擊後立刻壓胸、不先摸脈搏；第二次電擊後 epinephrine、第三次電擊後 amiodarone 300 mg；插管不中斷壓胸。找原因要問病史：倒下前胸痛 → 冠心症；頑固性 VF 及早會診心臟外科評估 ECMO（ECPR，2025 AHA 2a，限有經驗的團隊與適當病人）。ROSC 後 12 導程有 STE → 緊急心導管（1）。ROSC 後寬 QRS 三度房室阻斷 atropine 可能無效，應同時準備 TCP 或 epinephrine／dopamine 點滴。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">練習時間 · Case 2</div>
+  <h2>Case 2：66 歲慢性腎病男性，病房突然意識不清</h2><div class="rule" style="margin-bottom:12px"></div>
+  <div class="mcw">
+  <button type="button" class="mc-reset">↺ 重新開始</button>
+  <div class="ecgbox"><canvas class="ecg mc-ecg" data-r="asystole" data-hr="---" data-h="120" data-sec="7"></canvas></div>
+  <div class="mc-stgs n6">
+    <div class="mc-stg"><div class="mc-cover"><b>① 病房發現</b><span>點擊掀開</span></div><div class="mc-body"><h4>① 病房發現</h4><div class="mc-q"><p class="mc-sc">66 歲男性，<b>慢性腎病</b>，在病房突然意識不清。</p><button type="button" class="mc-rhy mc-pulse">呼吸、脈搏？<em>喘息樣呼吸、摸不到脈搏</em></button></div><button type="button" class="mc-showa">建議動作 ▼</button><div class="mc-a"><ul class="mc-tasks"><li class="mc-tk"><b>叫叫 CAB（Primary CABD）</b></li><li class="mc-tk">喘息樣呼吸 = 無正常呼吸 → CPR</li><li class="mc-tk">接 AED／去顫器；急救小組到場<b>交班</b></li></ul></div></div></div>
+    <div class="mc-stg"><div class="mc-cover"><b>② 第一次心律</b><span>點擊掀開</span></div><div class="mc-body"><h4>② 第一次心律</h4><div class="mc-q"><button type="button" class="mc-rhy" data-r="vf_coarse" data-hr="---">心律？<em>↑ 看監視器判讀</em></button></div><button type="button" class="mc-showa">建議動作 ▼</button><div class="mc-a"><ul class="mc-tasks"><li class="mc-tk">判讀：<b>VF</b> → 電擊</li><li class="mc-tk">充電時<b>繼續壓胸</b>，"clear" 後電擊</li><li class="mc-tk">電擊完<b>立刻</b>壓胸 2 分鐘，不先摸脈搏</li></ul></div></div></div>
+    <div class="mc-stg"><div class="mc-cover"><b>③ 第二次心律</b><span>點擊掀開</span></div><div class="mc-body"><h4>③ 第二次心律</h4><div class="mc-q"><button type="button" class="mc-rhy" data-r="asystole" data-hr="---">心律？<em>↑ 看監視器判讀</em></button></div><button type="button" class="mc-showa">建議動作 ▼</button><div class="mc-a"><ul class="mc-tasks"><li class="mc-tk">判讀：<b>asystole</b>（確認導線、增益）</li><li class="mc-tk">不電擊；CPR</li><li class="mc-tk"><b>IV epinephrine 1 mg</b>，每 3–5 分鐘</li><li class="mc-tk"><b>插管</b>，放好後每 6 秒 1 口</li></ul></div></div></div>
+    <div class="mc-stg"><div class="mc-cover"><b>④ 第三次心律</b><span>點擊掀開</span></div><div class="mc-body"><h4>④ 第三次心律</h4><div class="mc-q"><button type="button" class="mc-rhy" data-r="sb_bbb" data-hr="60">心律？<em>↑ 看監視器判讀</em></button><button type="button" class="mc-rhy mc-pulse">脈搏？<em>摸不到脈搏</em></button></div><button type="button" class="mc-showa">建議動作 ▼</button><div class="mc-a"><ul class="mc-tasks"><li class="mc-tk">判讀：<b>寬 QRS 竇性心律</b>，無脈搏 → <b>PEA</b></li><li class="mc-tk"><b>繼續壓胸</b>、epinephrine</li><li class="mc-tk">找 <b>5H5T</b></li><li style="background:none;padding:0;margin:2px 0 6px"><button type="button" class="mc-rhy mc-pulse">Lab ›<em>K 7.0</em></button></li><li class="mc-tk"><b>10% CaCl₂ 5–10 mL</b>；RI 10 U + D50、NaHCO₃</li></ul></div></div></div>
+    <div class="mc-stg"><div class="mc-cover"><b>⑤ 下一輪</b><span>點擊掀開</span></div><div class="mc-body"><h4>⑤ 下一輪</h4><div class="mc-q"><button type="button" class="mc-rhy" data-r="vt" data-hr="180">心律？<em>↑ 看監視器判讀</em></button><button type="button" class="mc-rhy mc-pulse">脈搏、血壓？<em>有脈搏；BP 80/50、意識差</em></button></div><button type="button" class="mc-showa">建議動作 ▼</button><div class="mc-a"><ul class="mc-tasks"><li class="mc-tk">判讀：<b>VT 有脈搏</b>、不穩定</li><li class="mc-tk"><b>同步整流</b></li><li style="background:none;padding:0;margin:2px 0 6px"><button type="button" class="mc-rhy" data-r="sb_bbb" data-hr="70">電完的心律？<em>↑ 看監視器判讀</em></button></li><li class="mc-tk">判讀：<b>寬 QRS 竇性心律</b></li><li style="background:none;padding:0;margin:2px 0 6px"><button type="button" class="mc-rhy mc-pulse">脈搏？<em>有脈搏 → ROSC</em></button></li></ul></div></div></div>
+    <div class="mc-stg"><div class="mc-cover"><b>⑥ 復甦後照護</b><span>點擊掀開</span></div><div class="mc-body"><h4>⑥ 復甦後照護</h4><div class="mc-q"><p class="mc-sc">ROSC 後，病人仍昏迷、插管中。</p></div><button type="button" class="mc-showa">建議動作 ▼</button><div class="mc-a"><ul class="mc-tasks"><li class="mc-tk">目標：SpO₂ <b>90–98%</b>、PaCO₂ <b>35–45</b>、<b>MAP ≥ 65</b></li><li class="mc-tk">體溫控制、避免發燒；血糖監測</li><li class="mc-tk">檢查：12 導程、ABG／<b>K</b>、CXR、心臟超音波</li><li class="mc-tk">聯絡<b>緊急透析</b>；昏迷 → 考慮頭部 CT</li></ul></div></div></div>
+  </div>
+  </div>
+  <div class="notes">觀察重點：病房到急救小組的交班；VF 電擊後立刻 CPR；asystole 給 epinephrine、插管；PEA 時從慢性腎病想到高血鉀並給鈣；有脈搏不穩定 VT 用同步整流。2025 AHA Part 10：高血鉀心跳停止時靜脈鈣 2b、NaHCO₃ 2b、胰島素＋葡萄糖 2b，任何治療都不能打斷高品質 CPR。CaCl₂ 走大條或中心靜脈；洗腎病人打胰島素後低血糖常見，要每小時驗血糖。復甦後照護依 2025 AHA Part 11。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">總結 · 重點回顧</div>
+  <h2>重點回顧：非技術性技能 10 項</h2><div class="rule" style="margin-bottom:16px"></div>
+  <div class="cols c3" style="gap:16px">
+    <div class="card red"><h3>領導</h3><p>1 清楚指令（叫名字）<br>2 綜觀全場（校長不兼撞鐘）</p></div>
+    <div class="card teal"><h3>團隊合作</h3><p>3 有效溝通　4 無縫接軌<br>5 沈著冷靜　6 掌握狀況<br>7 重新評估　8 預作準備</p></div>
+    <div class="card navy"><h3>任務管理</h3><p>9 次序分明：壓胸 → 去顫 → 呼吸道 → 給藥<br>10 遵循指引</p></div>
+  </div>
+  <div class="callout ok" style="margin-top:18px;font-size:20px"><span class="h">一句話</span>說出來、覆誦、確認 —— 讓一群專家變成專家團隊。</div>
+  <div class="notes">練習結束後做簡短 debriefing：先請組長自評，再請團隊成員說一件做得好、一件可以更好的事，最後講師用 10 項技能總結。2025 AHA Part 12 支持急救後的事後檢討（debriefing）作為團隊學習。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">參考資料</div>
+  <h2>參考資料 <small>點擊「連結 ↗」開啟原文</small></h2><div class="rule" style="margin-bottom:18px"></div>
+  <ul class="refs"><li><span class="tag ok" style="vertical-align:1px;margin-right:8px">指引</span>Part 9: Adult Advanced Life Support. 2025 AHA Guidelines for CPR and ECC. <i>Circulation</i> 2025;152(suppl 2). <a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support" target="_blank" rel="noopener">連結 ↗</a></li><li><span class="tag ok" style="vertical-align:1px;margin-right:8px">指引</span>Part 10: Special Circumstances of Resuscitation. 2025 AHA Guidelines for CPR and ECC. <a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-and-pediatric-special-circumstances-of-resuscitation" target="_blank" rel="noopener">連結 ↗</a></li></ul>
+  <div class="callout" style="margin-top:20px;font-size:18px;padding:10px 18px"><span class="h">使用聲明</span>重點步驟依 2025 AHA 指引以自己的文字整理，官方流程圖請見各頁連結；心電圖為教學示意動畫。本投影片供教學使用，不能取代 AHA 官方課程；臨床處置請依病人狀況與院內規範。© 2026 懷顥，內容以 CC BY-NC-SA 4.0 授權。</div>
+</section>
+
+</div></div>
+
+<div id="bar"></div>
+<div id="help">← → 翻頁 · F 全螢幕 · N 備註 · E 播放心電圖 · P 列印</div>
+<div id="notes"></div>
+<nav id="mnav"><button id="mprev" aria-label="上一頁">‹</button><div class="mid"><span id="mpg"></span><button class="nb" id="mnotes">備註</button></div><button id="mnext" aria-label="下一頁">›</button></nav>
+<script>
+(function(){document.querySelectorAll(".mcw").forEach(w=>{const c=w.querySelector(".mc-ecg");
+  w.addEventListener("click",e=>{e.stopPropagation();
+    if(e.target.closest(".mc-reset")){w.querySelectorAll(".mc-stg").forEach(x=>x.classList.remove("open","ans"));w.querySelectorAll(".mc-rhy").forEach(x=>x.classList.remove("on"));w.querySelectorAll(".mc-tk").forEach(x=>x.classList.remove("done"));if(window.ECG&&ECG.reset)ECG.reset(c,"asystole");return}
+    const cv=e.target.closest(".mc-cover");if(cv){cv.parentNode.classList.add("open");return}
+    const b=e.target.closest(".mc-rhy");if(b){b.classList.add("on");if(b.classList.contains("mc-pulse"))return;if(window.ECG){ECG.set(c,b.dataset.r,b.dataset.hr);ECG.play(c,true)}return}
+    const sa=e.target.closest(".mc-showa");if(sa){sa.closest(".mc-stg").classList.add("ans");return}
+    const t=e.target.closest("li.mc-tk");if(t)t.classList.toggle("done")});});
+})();
+</script>
+<script src="../shared/deck.js"></script>
+<script src="../shared/ecg.js"></script>
+</body>
+</html>

@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>急性冠心症｜ACLS 教學投影片（依 2025 AHA 指引）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/deck.css">
+<style>
+.amtl .when{font:700 18px var(--mono);color:var(--red);margin-bottom:4px}
+.amtl .card.teal .when{color:var(--teal)}.amtl .card.amber .when{color:var(--amber)}
+.amtl h3{margin-top:0}
+.tight .c{text-align:center}
+.mech td{font-size:19px;line-height:1.45;vertical-align:top}
+.mech tr.hl td{background:#fbecec}
+.evos{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.evo{padding:14px 12px 16px !important}
+.evo .evh{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:21px;color:var(--navy);margin-bottom:6px}
+.evo .evh .no{font:700 15px var(--mono);color:#fff;background:var(--navy);border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center}
+.evo .evh .t{font:600 16px var(--mono);color:var(--red);width:100%}
+.evo svg{width:100%;height:auto;display:block;border-radius:6px}
+.evo p{font-size:18px;line-height:1.5;margin:10px 0 0;color:var(--ink)}
+body.m .evos{grid-template-columns:repeat(2,1fr)}
+.ex{font-size:16.5px!important;line-height:1.5;margin-top:10px!important;background:#f3f1ea;border-radius:8px;padding:6px 10px;color:var(--ink)}
+.fmc p{font-size:19px;line-height:1.55;margin:6px 0 0}
+.fmc h3{font-size:22px}
+.ddx td{font-size:18px;line-height:1.45;vertical-align:top}
+.ddx th{font-size:18px}
+.ddx tr.hl td{background:#fbecec}
+.when{font:700 17px var(--mono);color:var(--red);margin-bottom:4px}
+.card.amber .when{color:var(--amber)}.card.navy .when{color:var(--navy)}
+.toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.toc-item{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:16px;align-items:baseline;background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--navy);border-radius:14px;padding:18px 22px;color:var(--ink);text-decoration:none;transition:border-color .15s}
+.toc-item:hover{border-color:var(--red)}
+.toc-no{grid-row:1/3;font:700 38px var(--mono);color:var(--red);min-width:2.2ch}
+.toc-t{font-weight:900;font-size:25px;color:var(--navy)}
+.toc-d{color:var(--muted);font-size:18px;line-height:1.45;margin-top:4px}
+body.m .toc{grid-template-columns:1fr}
+.ksl{list-style:none;counter-reset:k;margin:0;padding:0}
+.ksl li{counter-increment:k;position:relative;padding:9px 14px 9px 60px;margin:0 0 9px;background:var(--paper);border:1px solid var(--line);border-radius:12px;font-size:21px;line-height:1.45}
+.ksl li:before{content:counter(k);position:absolute;left:14px;top:9px;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font:700 18px var(--mono);display:flex;align-items:center;justify-content:center}
+.ksl li.r:before{background:var(--red)}.ksl li.t:before{background:var(--teal)}
+.ksl.sm li{font-size:19px;padding:7px 12px 7px 54px;margin-bottom:7px}.ksl.sm li:before{width:28px;height:28px;font-size:16px;top:7px;left:12px}
+a.ofc{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<div id="stage"><div id="deck">
+
+<!-- ============ 1. TITLE ============ -->
+<section class="slide title">
+  <svg class="ekg-band" viewBox="0 0 1600 140" preserveAspectRatio="none"><path fill="none" stroke="#ff4d67" stroke-width="4" stroke-linejoin="round" d="M0 90 H240 l14 -8 14 8 H300 l8 14 14 -96 12 112 10 -30 H380 q8 -50 26 -50 h70 q22 0 34 50 H700 l14 -8 14 8 H760 l8 14 14 -96 12 112 10 -30 H840 q8 -50 26 -50 h70 q22 0 34 50 H1160 l14 -8 14 8 H1220 l8 14 14 -96 12 112 10 -30 H1300 q8 -50 26 -50 h70 q22 0 34 50 H1600"/></svg>
+  <div class="inner">
+    <div class="kicker">ACLS · 急性冠心症</div>
+    <h1>急性冠心症<br><span style="font-size:58px;font-weight:500;color:#c8d3ea">Acute Coronary Syndromes</span></h1>
+    <p class="sub">從症狀辨識、心電圖、院前到院內再灌流<br>依 2025 ACC/AHA/ACEP/NAEMSP/SCAI ACS 指引逐項核對</p>
+    <p class="sub" style="margin-top:28px;font-size:30px;color:#fff;font-weight:700">講師：台北市立聯合醫院陽明院區　急診主治醫師 懷顥</p>
+    <p class="sub" style="font-size:18px;color:#c8d3ea;margin-top:6px">個人教學資料，不代表任職機構立場</p>
+  </div>
+  <div class="meta">依 2025 AHA CPR &amp; ECC 指引<br>操作：← → 翻頁 · F 全螢幕 · N 講者備註 · E 播放 / 暫停心電圖</div>
+  <div class="notes">開場：ACLS 處理 ACS 的核心是「快」：10 分鐘內 12 導程 ECG、認出 STEMI、預先通報、盡快再灌流。這個單元依 2025 ACC/AHA ACS 指引，只講 ACLS 需要的部分；進階心電圖與長期用藥不在範圍。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Contents · 目錄</div><h2>學習目標與目錄</h2><div class="rule"></div>
+  <div class="cols c2" style="gap:24px;align-items:start">
+    <div><div class="card navy"><h3>學完這個單元，你能</h3><ul class="dots sm"><li>辨識 ACS 的<b>典型與非典型</b>症狀</li><li>在 <b>10 分鐘內</b>取得並判讀 12 導程 ECG、認出 STEMI</li><li>給予院前與急診的<b>初步藥物</b>，知道禁忌</li><li>說出 STEMI <b>再灌流的時間目標</b>與策略</li><li>對 NSTE-ACS 做<b>動態評估</b></li></ul></div>
+      <p style="margin-top:16px;font-size:19px;line-height:1.9" class="muted">建議等級：<span class="cor c1">1</span> 建議　<span class="cor c2a">2a</span> 合理<br><span class="cor c2b">2b</span> 可考慮　<span class="cor c3">3</span> 無益／有害<br>點選右側章節可直接跳頁</p></div>
+    <div class="toc" style="grid-template-columns:1fr"><a class="toc-item" data-key="辨識 · 病理機轉" href="#"><span class="toc-no"></span><span class="toc-t">辨識</span><span class="toc-d">病理 → 症狀 → 分類</span></a><a class="toc-item" data-key="心電圖 · 判讀基礎" href="#"><span class="toc-no"></span><span class="toc-t">心電圖</span><span class="toc-d">J 點 → STEMI 門檻 → 時間演變</span></a><a class="toc-item" data-key="院前 · EMS" href="#"><span class="toc-no"></span><span class="toc-t">院前與急診</span><span class="toc-d">EMS → 轉送 → 初步給藥 → 前 10 分鐘</span></a><a class="toc-item" data-key="STEMI 再灌流 · 時間目標" href="#"><span class="toc-no"></span><span class="toc-t">再灌流與 NSTE-ACS</span><span class="toc-d">時間目標 → 策略 → 溶栓 → NSTE-ACS</span></a><a class="toc-item" data-key="藥物 · 口服抗血小板劑量" href="#"><span class="toc-no"></span><span class="toc-t">藥物與情境練習</span><span class="toc-d">抗血小板 → 情境練習 → 重點回顧</span></a></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">辨識 · 病理機轉</div>
+  <h2>ACS 是一條連續光譜，不是單一疾病</h2><div class="rule"></div>
+  <div class="cols c64">
+    <div>
+      <ul class="dots">
+        <li>核心機轉：<b>不穩定斑塊破裂 / 糜爛</b> → 血小板聚集、血栓 → 心肌灌流驟降或中斷</li>
+        <li>心肌缺血過久即進入不可逆壞死 → 治療目標：<span class="hl">最短時間恢復血流</span></li>
+        <li>2025 指引把 UA → NSTEMI → STEMI 視為連續光譜，強調「病人動態變化」與「系統反應能力」</li>
+        <li>照護目標：減少梗塞範圍、保護左心室功能、預防 MACE、處理致命併發症</li>
+      </ul>
+    </div>
+    <div class="card red" style="align-self:start">
+      <h3>照護鏈的四個瓶頸</h3>
+      <ul class="dots sm">
+        <li>症狀辨識是否正確</li>
+        <li>ECG 是否夠快、判讀是否正確</li>
+        <li>再灌流策略與藥物時機</li>
+        <li>跨團隊合作效率（EMS ↔ ED ↔ Cath lab）</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout ok" style="margin-top:28px"><span class="h">2025 指引</span>2025 ACC/AHA/ACEP/NAEMSP/SCAI 指引（2025-02-27 發表）整合並取代 2013 STEMI、2014 NSTE-ACS、2015 primary PCI focused update 等舊版指引。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">辨識 · 症狀</div>
+  <h2>症狀：胸痛最常見，但不是唯一</h2><div class="rule"></div>
+  <div class="cols c2">
+    <div class="card navy">
+      <h3>典型缺血性胸痛</h3>
+      <ul class="dots sm">
+        <li>壓迫、緊縮、沉重感；胸骨後或左胸</li>
+        <li>放射至頸部、下顎、肩膀、手臂、上腹、肩胛間</li>
+        <li>常於<b>休息時</b>出現，伴冷汗、噁心、嘔吐、頭暈、呼吸急促或瀕死感</li>
+        <li>通常<b>不隨深呼吸或姿勢改變</b>而緩解</li>
+      </ul>
+    </div>
+    <div class="card amber">
+      <h3>非典型表現的高風險族群</h3>
+      <ul class="dots sm">
+        <li><b>年長者、女性、糖尿病</b>病人</li>
+        <li>極度疲倦、虛弱、氣促、胃部不適、說不出的不舒服</li>
+        <li>無痛性心肌梗塞（silent MI）：只有冷汗、虛弱或呼吸困難</li>
+        <li>老年人可能只表現意識改變、跌倒或功能下降</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout red" style="margin-top:26px"><span class="h">RED FLAGS</span>休息時發作、逐漸頻繁或加劇、伴呼吸困難／冷汗／噁心 → <b>高度懷疑心肌缺血</b>，立即走 10 分鐘 ECG 流程。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">辨識 · 分類</div>
+  <h2>ACS 分類：症狀 × 心電圖 × 心肌酵素</h2><div class="rule" style="margin-bottom:20px"></div>
+  <table>
+    <tr><th style="width:18%"></th><th style="width:27%">不穩定型心絞痛 UA</th><th style="width:27%">NSTEMI</th><th style="width:28%;background:var(--red)">STEMI</th></tr>
+    <tr><td><b>血管攝影</b></td><td colspan="2">部分阻塞性血栓（partial occlusion）</td><td>完全阻塞性血栓（complete occlusion）</td></tr>
+    <tr><td><b>心電圖</b></td><td colspan="2">
+      <svg viewBox="0 0 260 70" width="200" height="54" style="vertical-align:middle"><path fill="none" stroke="#14284b" stroke-width="3" d="M0 40 H40 l6 -6 6 6 H70 l5 8 8 -44 8 50 6 2 h30 q12 0 20 -6 q10 6 20 0 H260"/></svg>
+      <svg viewBox="0 0 260 70" width="200" height="54" style="vertical-align:middle"><path fill="none" stroke="#14284b" stroke-width="3" d="M0 40 H40 l6 -6 6 6 H70 l5 8 8 -44 8 50 6 -10 h30 q14 0 22 14 q10 -12 22 -14 H260"/></svg><br>
+      ST 段壓低、T 波倒置，或正常 / 非特異性變化</td>
+      <td><svg viewBox="0 0 260 70" width="200" height="54" style="vertical-align:middle"><path fill="none" stroke="#b3122e" stroke-width="3" d="M0 50 H40 l6 -6 6 6 H70 l5 8 8 -46 8 22 q16 -22 40 -18 q20 6 26 34 H260"/></svg><br>
+      ≥ 2 個相鄰導程 ST 段上升</td></tr>
+    <tr><td><b>心肌生物標記</b></td><td>cTn <b>陰性</b></td><td>cTn <b>陽性</b>（上升 / 下降）</td><td>cTn 陽性<br><span class="muted" style="font-size:18px">極早期可能尚未升高 — 不要等抽血結果</span></td></tr>
+    <tr><td><b>治療重點</b></td><td colspan="2">風險分層 → 決定侵入性治療時機</td><td><b class="red">立即再灌流</b>（primary PCI 首選）</td></tr>
+  </table>
+  <div class="callout ok" style="margin-top:20px"><span class="h">核實</span>hs-cTn 普及後，過去許多 UA 會被重新歸為 NSTEMI，UA 這個診斷所佔比例明顯縮小。NSTE-ACS 的短期死亡風險不一定低於 STEMI。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">心電圖 · 判讀基礎</div>
+  <h2>判讀 ST 段：先找基準線，再看 J 點</h2><div class="rule"></div>
+  <div class="cols c46">
+    <div class="card">
+      <svg viewBox="0 0 520 300" width="100%">
+        <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#f3c9cf" stroke-width="1"/></pattern></defs>
+        <rect width="520" height="300" fill="url(#grid)"/>
+        <line x1="0" y1="210" x2="520" y2="210" stroke="#14284b" stroke-dasharray="6 6" stroke-width="2"/>
+        <defs><marker id="arw" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0f6e6e"/></marker></defs>
+        <path fill="none" stroke="#b3122e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" d="M10 210 H64 q14 -24 28 0 H126 l8 12 l14 -150 l14 172 l16 -84 C 205 150 245 124 285 124 C 318 124 336 168 352 210 H520"/>
+        <circle cx="178" cy="160" r="9" fill="none" stroke="#14284b" stroke-width="3"/>
+        <text x="190" y="196" font-size="20" font-weight="700" fill="#14284b">J 點</text>
+        <line x1="250" y1="207" x2="250" y2="134" stroke="#0f6e6e" stroke-width="3" marker-start="url(#arw)" marker-end="url(#arw)"/>
+        <text x="260" y="186" font-size="18" font-weight="700" fill="#0f6e6e">ST 上升</text>
+        <text x="370" y="200" font-size="17" fill="#5d6678">T 波回到基準線</text>
+        <text x="200" y="240" font-size="18" fill="#14284b">PR / TP 基準線（等電位線）</text>
+        <text x="10" y="284" font-size="18" font-weight="700" fill="#0f6e6e">J 點相對基準線上移，超過門檻 = ST 上升</text>
+      </svg>
+    </div>
+    <div>
+      <ul class="dots sm">
+        <li>以 <b>QRS 起始點（PR 段）</b>作為等電位參考</li>
+        <li>J 點向上 → ST 上升；向下 → ST 下降</li>
+        <li><b>≥ 2 個解剖相鄰導程</b>同方向變化才具臨床意義</li>
+      </ul>
+      <table class="tight" style="margin-top:14px">
+        <tr><th>區域</th><th>導程</th></tr>
+        <tr><td>前壁 / 前中隔</td><td class="mono">V1–V6</td></tr>
+        <tr><td>下壁</td><td class="mono">II、III、aVF</td></tr>
+        <tr><td>側壁</td><td class="mono">I、aVL（V5–V6）</td></tr>
+        <tr><td>右心室</td><td class="mono">V3R、V4R</td></tr>
+        <tr><td>後壁</td><td class="mono">V7–V9</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">心電圖 · STEMI 門檻</div>
+  <h2>ST 上升門檻：依性別與年齡調整</h2><div class="rule"></div>
+  <div class="cols c2" style="align-items:start">
+    <table>
+      <tr><th>導程</th><th>族群</th><th>門檻（新發）</th></tr>
+      <tr><td rowspan="3"><b>V2–V3</b></td><td>男性 ≥ 40 歲</td><td class="dose">≥ 2 mm</td></tr>
+      <tr><td>男性 &lt; 40 歲</td><td class="dose">≥ 2.5 mm</td></tr>
+      <tr><td>女性（任何年齡）</td><td class="dose">≥ 1.5 mm</td></tr>
+      <tr><td><b>其餘導程</b></td><td>所有人</td><td class="dose">≥ 1 mm</td></tr>
+      <tr><td><b>V7–V9</b></td><td>後壁導程</td><td class="dose">≥ 0.5 mm</td></tr>
+      <tr><td><b>V3R–V4R</b></td><td>右心室</td><td class="dose">≥ 0.5 mm</td></tr>
+    </table>
+    <div>
+      <ul class="dots sm">
+        <li>連續相鄰導程 ST 上升 → 冠狀動脈急性完全阻塞、全層缺血</li>
+        <li>治療團隊應<b>立即啟動 STEMI 流程</b>，不必等 cTn</li>
+        <li>可疑時：每 15–30 分鐘重複 ECG，抓動態變化</li>
+      </ul>
+      <div class="callout" style="margin-top:20px"><span class="h">補充</span>後壁 V7–V9 與右側導程 V3R–V4R 的 <b>≥ 0.5 mm</b> 門檻依 Fourth UDMI 補充，教學時常被問到。</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">心電圖 · 時間演變</div>
+  <h2>STEMI 隨時間演變：同一個病人，不同時間點長得不一樣</h2><div class="rule" style="margin-bottom:16px"></div>
+  <div class="evos">
+    <div class="card evo"><div class="evh"><span class="no">1</span><b>正常</b><span class="t">對照</span></div><svg viewBox="0 0 220 150" style="aspect-ratio:220/170" preserveAspectRatio="none"><defs><pattern id="g0" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#f3c9cf" stroke-width=".6"/></pattern></defs><rect width="220" height="150" fill="url(#g0)"/><line x1="0" y1="95" x2="220" y2="95" stroke="#9aa3b2" stroke-dasharray="4 4" stroke-width="1"/><path d="M0 95H28Q34 86 40 95H56L60 101L66 40L72 106L76 95H96Q111 72 126 95H220" fill="none" stroke="#b3122e" stroke-width="3" stroke-linejoin="round"/></svg><p>T 波小於 R 波，ST 在基準線</p></div>
+    <div class="card evo"><div class="evh"><span class="no">2</span><b>超急性 T 波</b><span class="t">數分鐘</span></div><svg viewBox="0 0 220 150" style="aspect-ratio:220/170" preserveAspectRatio="none"><defs><pattern id="g1" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#f3c9cf" stroke-width=".6"/></pattern></defs><rect width="220" height="150" fill="url(#g1)"/><line x1="0" y1="95" x2="220" y2="95" stroke="#9aa3b2" stroke-dasharray="4 4" stroke-width="1"/><path d="M0 95H28Q34 86 40 95H56L60 101L66 52L72 104L75 92Q84 84 96 52Q106 14 116 22Q126 34 136 95H220" fill="none" stroke="#b3122e" stroke-width="3" stroke-linejoin="round"/></svg><p>T 波<b>又大又寬</b>、底部寬、對稱，比 QRS 還「膨」；可能是唯一變化</p></div>
+    <div class="card evo"><div class="evh"><span class="no">3</span><b>ST 上升</b><span class="t">數分鐘–數小時</span></div><svg viewBox="0 0 220 150" style="aspect-ratio:220/170" preserveAspectRatio="none"><defs><pattern id="g2" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#f3c9cf" stroke-width=".6"/></pattern></defs><rect width="220" height="150" fill="url(#g2)"/><line x1="0" y1="95" x2="220" y2="95" stroke="#9aa3b2" stroke-dasharray="4 4" stroke-width="1"/><path d="M0 95H28Q34 86 40 95H56L60 101L66 40L72 78Q92 52 112 58Q124 64 132 95H220" fill="none" stroke="#b3122e" stroke-width="3" stroke-linejoin="round"/></svg><p>J 點上升，ST 凸起與 T 融合</p></div>
+    <div class="card evo"><div class="evh"><span class="no">4</span><b>Q 波出現</b><span class="t">數小時</span></div><svg viewBox="0 0 220 150" style="aspect-ratio:220/170" preserveAspectRatio="none"><defs><pattern id="g3" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#f3c9cf" stroke-width=".6"/></pattern></defs><rect width="220" height="150" fill="url(#g3)"/><line x1="0" y1="95" x2="220" y2="95" stroke="#9aa3b2" stroke-dasharray="4 4" stroke-width="1"/><path d="M0 95H28Q34 86 40 95H56L60 122L66 62L70 76Q92 56 110 62Q122 68 130 95H220" fill="none" stroke="#b3122e" stroke-width="3" stroke-linejoin="round"/></svg><p>R 波變小、病理性 Q 波，ST 仍上升</p></div>
+    <div class="card evo"><div class="evh"><span class="no">5</span><b>T 波倒置</b><span class="t">數小時–數天</span></div><svg viewBox="0 0 220 150" style="aspect-ratio:220/170" preserveAspectRatio="none"><defs><pattern id="g4" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#f3c9cf" stroke-width=".6"/></pattern></defs><rect width="220" height="150" fill="url(#g4)"/><line x1="0" y1="95" x2="220" y2="95" stroke="#9aa3b2" stroke-dasharray="4 4" stroke-width="1"/><path d="M0 95H28Q34 86 40 95H56L60 122L66 62L72 95H94Q110 122 126 95H220" fill="none" stroke="#b3122e" stroke-width="3" stroke-linejoin="round"/></svg><p>ST 回落、T 倒置</p></div>
+    <div class="card evo"><div class="evh"><span class="no">6</span><b>陳舊 MI</b><span class="t">數週後</span></div><svg viewBox="0 0 220 150" style="aspect-ratio:220/170" preserveAspectRatio="none"><defs><pattern id="g5" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#f3c9cf" stroke-width=".6"/></pattern></defs><rect width="220" height="150" fill="url(#g5)"/><line x1="0" y1="95" x2="220" y2="95" stroke="#9aa3b2" stroke-dasharray="4 4" stroke-width="1"/><path d="M0 95H28Q34 86 40 95H56L60 122L66 62L72 95H96Q110 82 124 95H220" fill="none" stroke="#b3122e" stroke-width="3" stroke-linejoin="round"/></svg><p>Q 波留下，ST 回基線，T 可恢復</p></div>
+  </div>
+  <div class="cols c3" style="gap:18px;margin-top:24px">
+    <div class="callout red" style="margin:0"><span class="h">太早</span>只有超急性 T 波、ST 還沒達門檻 → <b>每 15–30 分鐘重做 ECG</b>，跟前一張比。</div>
+    <div class="callout" style="margin:0"><span class="h">有 Q 波 ≠ 太晚</span>再灌流時機看<b>症狀開始時間</b>與是否仍在缺血，不是看有沒有 Q 波。</div>
+    <div class="callout ok" style="margin:0"><span class="h">再灌流之後</span>ST 快速回落、T 波倒置是再灌流的徵象；ST 數週仍上升 → 想<b>左心室室壁瘤</b>。</div>
+  </div>
+  <div class="notes">這是典型、未經再灌流時的演變順序，時間是大致範圍；早期再灌流會讓 ST 很快回落、可以不出現 Q 波。Fourth UDMI（Thygesen 2018）指出：超急性 T 波可能先於 ST 上升出現，所以早期 ECG 不典型時要連續追蹤；Q 波代表較大範圍的梗塞，但 ST 仍上升、症狀仍在時，依 2025 ACS 指引仍以症狀開始時間決定再灌流（≤ 12 小時；12–24 小時仍有缺血證據也考慮）。再灌流後 T 波倒置（類似 Wellens 型態）多代表再灌流成功；ST 上升持續數週合併 Q 波要想到左心室室壁瘤，避免誤判成新的 STEMI。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">院前 · EMS</div>
+  <h2>院前階段是再灌流流程的起點</h2><div class="rule"></div>
+  <div class="cols c3" style="gap:22px">
+    <div class="card red"><div class="stat">10<small> 分鐘</small></div><h3 style="margin-top:12px">院前 12 導程 ECG</h3><p>首次醫療接觸（FMC）後 10 分鐘內取得並判讀 <span class="cor c1">Class 1</span>；非診斷性時連續追蹤</p></div>
+    <div class="card red"><div class="stat">直入<small> 導管室</small></div><h3 style="margin-top:12px">預先通報 Prehospital notification</h3><p>EMS 直接通知目的醫院啟動 STEMI 程序與導管團隊 <span class="cor c1">Class 1</span>；可省下約 20 分鐘</p></div>
+    <div class="card red"><div class="stat">7.5<small> %</small></div><h3 style="margin-top:12px">每延遲 30 分鐘</h3><p>primary PCI 每延遲 30 分鐘，1 年死亡率相對增加約 7.5%</p></div>
+  </div>
+  <ul class="dots sm" style="margin-top:28px">
+    <li>STEMI 病人應由 EMS 直接送往<b>具 primary PCI 能力的醫院</b>，FMC-to-device 目標 <span class="num">≤ 90 分鐘</span> <span class="cor c1">Class 1</span></li>
+    <li>院前每個環節（ECG、生命徵象、給氧、初步給藥、監測、選擇醫院）都影響能否在黃金時間內得到 definitive reperfusion</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="kicker">院前 · 轉送策略</div>
+  <h2>EMS 對 STEMI 的照護與轉送：重點步驟</h2><div class="rule" style="margin-bottom:14px"></div>
+  <div class="cols" style="grid-template-columns:1.45fr 1fr;gap:26px;align-items:start"><div><ol class="ksl"><li>疑似 ACS → <b>撥 119</b></li><li>EMS <b>10 分鐘內</b>取得並判讀 12 導程 ECG</li><li class="r">STEMI → <b>預先通報</b>，直接送 PCI 中心：FMC-to-device <b>≤ 90 分</b></li><li>先到非 PCI 醫院、預期 <b>≤ 120 分</b>可完成 → 轉院 PCI（DIDO ≤ 30 分）</li><li class="t">預期 <b>&gt; 120 分</b> → 無禁忌就<b>溶栓</b>（door-to-needle ≤ 30 分），再立即轉 PCI 中心</li></ol></div><div><div class="card navy"><h3>溶栓之後</h3><ul class="dots sm"><li>成功：<b>2–24 h</b> 內攝影</li><li>失敗：立即 <b>rescue PCI</b></li></ul></div><div class="callout" style="margin-top:14px;font-size:19px"><span class="h">出處</span><a class="ofc" href="https://doi.org/10.1016/j.jacc.2024.11.009" target="_blank" rel="noopener">2025 ACC/AHA ACS 指引 ↗</a></div></div></div>
+  <div class="notes">院前的重點：EMS 10 分鐘內做出並判讀 ECG，STEMI 就預先通報、直接送 PCI 中心。到了非 PCI 醫院，預期 120 分鐘內可以完成 PCI 就轉院；做不到就溶栓後立即轉送。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">院前 · 初步給藥</div>
+  <h2>院前與急診的初步給藥</h2><div class="rule"></div>
+  <table>
+    <tr><th style="width:17%">藥物</th><th style="width:30%">劑量</th><th>要點</th></tr>
+    <tr><td><b>Aspirin</b></td><td class="dose">162–325 mg 嚼服<br><span style="font-size:17px;color:#5d6678">非腸溶錠；維持 75–100 mg/天</span></td><td>懷疑 ACS 立即給予，除非絕對禁忌 <span class="cor c1">Class 1 · A</span>；EMS 能給就盡早給</td></tr>
+    <tr><td><b>氧氣</b></td><td class="dose">SpO₂ &lt; 90% 才給</td><td>目標 SpO₂ ≥ 90% <span class="cor c1">Class 1</span>；SpO₂ ≥ 90% 時例行給氧 <span class="cor c3">3：無益</span></td></tr>
+    <tr><td><b>Nitroglycerin</b></td><td class="dose">0.3–0.4 mg SL q5 min，最多 3 次</td><td>SBP ≥ 90 mmHg 才給；<b>避免</b>：疑右心室梗塞、低血壓、近期用 PDE-5 抑制劑</td></tr>
+  </table>
+  <div class="cols c2" style="margin-top:22px;gap:20px">
+    <div class="callout ok"><span class="h">Aspirin</span>Aspirin 162–325 mg 負荷、低劑量維持，與 ticagrelor 併用時維持劑量 ≤ 100 mg/天。</div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">急診 · 初步評估</div>
+  <h2>疑似 ACS 的初步評估與分流：重點步驟</h2><div class="rule" style="margin-bottom:14px"></div>
+  <div class="cols" style="grid-template-columns:1.45fr 1fr;gap:26px;align-items:start"><div><ol class="ksl"><li>醫療接觸 <b>10 分鐘內</b>取得並判讀 12 導程 ECG</li><li class="r"><b>ST 上升</b> → 啟動 STEMI 再灌流流程</li><li>ST 下降、T 倒置、正常或非特異 → <b>NSTE-ACS</b> 路徑，立即驗 <b>hs-cTn</b></li><li class="t"><b>0/1 h 或 0/2 h</b> 重抽 hs-cTn：rule-in → 依風險決定侵入時機；rule-out → 觀察、非侵入評估</li></ol></div><div><div class="callout amber"><span class="h">ECG 非診斷性</span>每 <b>15–30 分</b>重做；V1–V3 ST 下降加做 <b>V7–V9</b></div><div class="callout" style="margin-top:14px;font-size:19px"><span class="h">出處</span><a class="ofc" href="https://doi.org/10.1016/j.jacc.2024.11.009" target="_blank" rel="noopener">2025 ACC/AHA ACS 指引 ↗</a></div></div></div>
+  <div class="notes">急診的分流靠第一張 ECG：ST 上升走再灌流，其餘走 NSTE-ACS 路徑，用連續 hs-cTn 與連續 ECG 判斷。傳統 cTn 則需 3–6 小時重抽。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">急診 · 前 10 分鐘</div>
+  <h2>急診前 10 分鐘：同步進行，不要排隊</h2><div class="rule"></div>
+  <div class="cols c2">
+    <div>
+      <ul class="dots sm">
+        <li>同時：12 導程 ECG、抽血、生命徵象、建立靜脈路徑</li>
+        <li>到院 10 分鐘內完成並判讀 ECG <span class="cor c1">Class 1</span></li>
+        <li>盡快檢測 cTn，<b>首選 hs-cTn</b> <span class="cor c1">Class 1</span></li>
+        <li>初始非診斷性時重複抽血：hs-cTn <span class="num">1–2 h</span>；傳統 cTn <span class="num">3–6 h</span></li>
+        <li>用院內的臨床決策路徑（0/1 h 或 0/2 h 演算法）rule-in / rule-out</li>
+      </ul>
+    </div>
+    <div class="card amber">
+      <h3>Troponin 上升 ≠ ACS</h3>
+      <p>可能代表急性生理壓力、器官衰竭、感染引起的 <b>Type 2 MI</b> 或非缺血性心肌損傷 → 解讀必須回到症狀、ECG 與臨床脈絡。</p>
+      <h3 style="margin-top:16px">不能漏掉的鑑別診斷</h3>
+      <p><b>主動脈剝離、肺栓塞</b>：治療方向與 ACS 完全不同。低血壓、無脈電氣活動、劇烈撕裂痛、偏側神經學症狀 → 擴大檢查。</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">急診 · 抗缺血與止痛</div>
+  <h2>症狀緩解用藥：改善不適，但不改變死亡率</h2><div class="rule"></div>
+  <table class="tight">
+    <tr><th style="width:20%">藥物</th><th style="width:28%">劑量</th><th>注意事項</th></tr>
+    <tr><td><b>NTG 舌下</b></td><td class="dose">0.3–0.4 mg q5 min ×3</td><td>SBP ≥ 90 mmHg；疑 RV 梗塞或低血壓避免</td></tr>
+    <tr><td><b>NTG 靜脈</b></td><td class="dose">10 mcg/min 起，逐步調升</td><td>持續胸痛、高血壓、急性肺水腫時使用</td></tr>
+    <tr><td><b>Morphine</b></td><td class="dose">2–4 mg IV，q5–15 min</td><td>最大抗缺血治療仍劇痛時才用；<b>可能延遲口服 P2Y12 吸收</b></td></tr>
+    <tr><td><b>Fentanyl</b></td><td class="dose">25–50 mcg IV</td><td>同上；可重複</td></tr>
+    <tr><td><b>NSAIDs</b></td><td class="dose">避免</td><td>非 aspirin 的 NSAIDs 增加 MACE</td></tr>
+  </table>
+  <div class="cols c2" style="margin-top:20px;gap:20px">
+    <div class="callout red"><span class="h">PDE-5 抑制劑後不可給硝酸鹽</span>avanafil <b>12 h</b>｜sildenafil、vardenafil <b>24 h</b>｜tadalafil <b>48 h</b></div>
+    <div class="callout"><span class="h">教學重點</span>2025 指引再次強調：硝酸鹽是<b>緩解症狀</b>的藥，不是改變病程的藥。止痛後症狀仍持續 → 考慮緊急冠狀動脈攝影。</div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">STEMI 再灌流 · 時間目標</div>
+  <h2>要背的時間數字</h2><div class="rule"></div>
+  <div class="cols c4" style="gap:18px">
+    <div class="card red"><div class="stat">10′</div><h3 style="margin-top:10px;font-size:23px">FMC → ECG</h3><p>取得並判讀第一張 12 導程</p></div>
+    <div class="card red"><div class="stat">≤90′</div><h3 style="margin-top:10px;font-size:23px">FMC → device</h3><p>直接送達 PCI 醫院 <span class="cor c1">Class 1</span></p></div>
+    <div class="card red"><div class="stat">≤120′</div><h3 style="margin-top:10px;font-size:23px">FMC → device</h3><p>需轉院 <span class="cor c1">Class 1</span><br><span style="font-size:18px">= DIDO ≤ 30 + D2B ≤ 90</span></p><p class="ex">例：小醫院不能 PCI、醫學中心就在旁邊 → <b>不溶栓</b>；給 DAPT + heparin，30 分鐘內轉出，到對方醫院 D2B ≤ 90</p></div>
+    <div class="card navy"><div class="stat" style="color:var(--navy)">≤30′</div><h3 style="margin-top:10px;font-size:23px">Door → needle</h3><p>決定溶栓後的給藥時間</p><p class="ex">溶栓條件：症狀 <b>&lt; 12 h</b>、預期 <b>120 分鐘內無法 PCI</b>、無禁忌症 <span class="cor c1">1</span></p></div>
+  </div>
+  <div class="cols c2 fmc" style="gap:18px;margin-top:22px;align-items:stretch">
+    <div class="card navy"><h3>FMC 從哪裡起算？<span class="tag new" style="margin-left:8px">NEW 2025</span></h3><p><b>能取得並判讀 12 導程</b>的醫療人員第一次評估病人的時間。救護車能做 12 導程 → 約等於 EMS 接觸病人；自行到院 → 從急診評估起算。</p><p class="muted" style="font-size:16px;margin-top:6px">舊定義（美國 NCDR 仍沿用）：EMS 到達病人身邊</p></div>
+    <div class="card amber"><h3>台灣品質指標</h3><p><b>STEMI 到急診 90 分鐘內</b>施予 primary PCI 的比率（TCPI AMI-07）：不論救護車送來或自行就醫，<b>一律從到達急診</b>算到打通血管。</p><p class="muted" style="font-size:16px;margin-top:6px">同指標組：AMI-01 到急診 10 分鐘內完成 ECG</p></div>
+  </div>
+  <div class="notes">FMC 定義：2025 ACC/AHA ACS 指引把首次醫療接觸改為「能取得並判讀心電圖的醫療人員第一次評估病人」的時間；舊定義（2013 STEMI 指引、ACC NCDR Chest Pain–MI Registry 仍沿用）為 EMS 最早到達病人身邊。台灣品質指標：台灣臨床成效指標（TCPI）AMI-07「STEMI 到急診 90 分鐘內施予直接經皮冠狀動脈介入術比率」、AMI-01「到急診 10 分鐘內完成 ECG」，都從到達急診起算。Primary PCI 仍是 STEMI 首選：更完整清除阻塞、改善血流並處理併發症。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">STEMI 再灌流 · 策略</div>
+  <h2>STEMI 再灌流：重點步驟</h2><div class="rule" style="margin-bottom:14px"></div>
+  <div class="cols" style="grid-template-columns:1.45fr 1fr;gap:26px;align-items:start"><div><ol class="ksl"><li>確診 STEMI、症狀 <b>&lt; 12 h</b></li><li class="r">預期 <b>120 分鐘內</b>可完成 PCI → <b>Primary PCI</b>（直接送達 ≤ 90 分；轉院 ≤ 120 分）</li><li class="t">做不到 → 無禁忌<b>立即溶栓</b>（door-to-needle ≤ 30 分）</li><li class="t">溶栓後<b>立即轉送</b>：成功 2–24 h 攝影；失敗 <b>rescue PCI</b> <span class="cor c1">1</span></li></ol></div><div><div class="callout red"><span class="h">心因性休克／不穩定</span>不論發作時間，<b>緊急罪犯血管再灌流</b>（PCI 或 CABG） <span class="cor c1">1</span></div><div class="callout" style="margin-top:14px;font-size:19px"><span class="h">出處</span><a class="ofc" href="https://doi.org/10.1016/j.jacc.2024.11.009" target="_blank" rel="noopener">2025 ACC/AHA ACS 指引 ↗</a></div></div></div>
+  <div class="notes">再灌流策略只問一件事：能不能在 120 分鐘內完成 PCI。能就 primary PCI，不能就溶栓後立即轉送（藥物-侵入性策略）。心因性休克不論發作時間都要緊急再灌流。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">STEMI 再灌流 · 溶栓與藥物侵入策略</div>
+  <h2>溶栓之後：一定要接著轉送</h2><div class="rule"></div>
+  <div class="cols c2">
+    <div>
+      <ul class="dots sm">
+        <li>溶栓後<b>立即轉送</b> PCI 中心 <span class="cor c1">Class 1</span></li>
+        <li>成功者：<b>2–24 h</b> 內常規冠狀動脈攝影並視需要 PCI <span class="cor c1">Class 1</span></li>
+        <li>疑似溶栓失敗：<b>立即</b>攝影與 rescue PCI <span class="cor c1">Class 1</span></li>
+      </ul>
+      <div class="card amber" style="margin-top:18px">
+        <h3>溶栓失敗的判斷（給藥後 60–90 分鐘）</h3>
+        <ul class="dots sm">
+          <li>持續缺血症狀</li>
+          <li>ST 上升回落 <b>&lt; 50%</b>（前壁；下壁導程參考 &lt; 70%）</li>
+          <li>血流動力學或電氣不穩定</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <table class="tight">
+        <tr><th colspan="2">Tenecteplase（單次靜脈推注，依體重）</th></tr>
+        <tr><td>&lt; 60 kg</td><td class="dose">30 mg</td></tr>
+        <tr><td>60–69 kg</td><td class="dose">35 mg</td></tr>
+        <tr><td>70–79 kg</td><td class="dose">40 mg</td></tr>
+        <tr><td>80–89 kg</td><td class="dose">45 mg</td></tr>
+        <tr><td>≥ 90 kg</td><td class="dose">50 mg</td></tr>
+      </table>
+      <table class="tight" style="margin-top:12px">
+        <tr><th colspan="2">Alteplase（加速型，90 分鐘；總量 ≤ 100 mg）</th></tr>
+        <tr><td>推注</td><td class="dose">15 mg（1–2 分鐘）</td></tr>
+        <tr><td>前 30 分鐘</td><td class="dose">0.75 mg/kg（≤ 50 mg）</td></tr>
+        <tr><td>後 60 分鐘</td><td class="dose">0.5 mg/kg（≤ 35 mg）</td></tr>
+      </table>
+      <div class="callout" style="margin-top:14px;font-size:19px"><span class="h">注意</span>劑量依 2025 ACC/AHA ACS 指引與藥品仿單；體重 &gt; 67 kg 的 alteplase 即 15 + 50 + 35 mg。溶栓禁忌症依各院 checklist。合併藥物：aspirin + clopidogrel + 抗凝。</div>
+    </div>
+  </div>
+  <div class="notes">Alteplase「加速型」（accelerated／front-loaded）：相對於舊的 3 小時給法（第 1 小時 60 mg、之後每小時 20 mg），同樣最多 100 mg 縮短到 90 分鐘給完，而且前重後輕，前 30 分鐘就給了約 2/3。目的是讓濃度早點衝高、血管早點打通；GUSTO-I（1993）用的就是這個給法，比 streptokinase 少約 1% 死亡率，之後成為 STEMI 標準給法。注意中風（0.9 mg/kg）與肺栓塞（100 mg／2 小時）是不同給法。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">NSTE-ACS · 動態評估</div>
+  <h2>NSTE-ACS：不是靜態分類，是動態評估</h2><div class="rule"></div>
+  <div class="cols c2">
+    <div>
+      <ul class="dots sm">
+        <li>包含 <b>NSTEMI</b> 與 <b>UA</b>：冠狀動脈部分阻塞或間歇性血栓</li>
+        <li>ECG 常不典型：ST 下降、T 倒置，甚至完全正常</li>
+        <li>部分病人的短期死亡率與長期心血管事件風險<b>不亞於 STEMI</b></li>
+        <li>診斷基於症狀 + ECG + 心肌生物標記；高風險表現：休息胸痛、頻率增加、持續時間延長、血壓變化、冷汗、呼吸困難、ECG 動態變化</li>
+      </ul>
+    </div>
+    <div class="card red">
+      <h3>Dynamic ischemia</h3>
+      <p>急診留觀期間出現：</p>
+      <ul class="dots sm">
+        <li>症狀波動</li>
+        <li>ECG 改變</li>
+        <li>hs-cTn 持續上升</li>
+      </ul>
+      <p style="margin-top:10px">即使最初評估為中風險，也要<b>重新分類為高風險</b>並啟動侵入性治療流程。</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">NSTE-ACS · 侵入時機</div>
+  <h2>NSTE-ACS 侵入性策略介入時機</h2><div class="rule" style="margin-bottom:20px"></div>
+  <div class="cols c4" style="gap:16px">
+    <div class="card" style="border-top:8px solid var(--c3)">
+      <h3 style="font-size:23px">不穩定 / 極高風險</h3>
+      <p class="muted" style="font-size:18px">Very high risk</p>
+      <p style="font-size:19px;margin-top:8px">心因性休克、急性肺水腫等心衰竭、頑固性心絞痛、持續性 VT/VF 或其他電氣 / 血流動力學不穩定</p>
+      <div style="margin-top:14px;padding:12px;background:var(--red-soft);border-radius:10px"><b class="red">立即侵入性策略</b><br><span class="dose mono">&lt; 2 h</span> <span class="cor c1">Class 1</span></div>
+    </div>
+    <div class="card" style="border-top:8px solid var(--c2b)">
+      <h3 style="font-size:23px">高風險</h3>
+      <p class="muted" style="font-size:18px">High risk</p>
+      <p style="font-size:19px;margin-top:8px">GRACE &gt; 140、治療下 cTn 仍陡升、持續動態 ST 變化</p>
+      <div style="margin-top:14px;padding:12px;background:#fff0e3;border-radius:10px"><b>常規侵入性</b> <span class="cor c1">Class 1</span><br>早期攝影 <span class="dose mono">&lt; 24 h</span> <span class="cor c2a">2a</span></div>
+    </div>
+    <div class="card" style="border-top:8px solid var(--c2a)">
+      <h3 style="font-size:23px">中風險</h3>
+      <p class="muted" style="font-size:18px">Intermediate risk</p>
+      <p style="font-size:19px;margin-top:8px">GRACE 109–140、無持續缺血、cTn 穩定或下降</p>
+      <div style="margin-top:14px;padding:12px;background:var(--amber-soft);border-radius:10px"><b>常規侵入性</b> <span class="cor c1">Class 1</span><br>出院前攝影 <span class="dose mono">&lt; 72 h</span> <span class="cor c2a">2a</span></div>
+    </div>
+    <div class="card" style="border-top:8px solid var(--c1)">
+      <h3 style="font-size:23px">較低風險</h3>
+      <p class="muted" style="font-size:18px">Lower risk</p>
+      <p style="font-size:19px;margin-top:8px">GRACE &lt; 109、TIMI &lt; 2、無持續缺血、無動態 ST 變化</p>
+      <div style="margin-top:14px;padding:12px;background:#e8f3e9;border-radius:10px"><b>常規或選擇性侵入性</b> <span class="cor c1">Class 1</span><br>可先做非侵入性風險評估</div>
+    </div>
+  </div>
+  <div class="callout ok" style="margin-top:22px"><span class="h">建議等級</span>「&lt; 24 h」與「&lt; 72 h」為 2a，「要不要做侵入性」本身為 Class 1。<br><b>風險分數</b>：GRACE（<a href="https://doi.org/10.1001/archinte.163.19.2345" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline dotted;text-underline-offset:3px">原文 ↗</a>・<a href="https://www.mdcalc.com/calc/1099/grace-acs-risk-mortality-calculator" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline dotted;text-underline-offset:3px">計算器 ↗</a>）｜TIMI（<a href="https://doi.org/10.1001/jama.284.7.835" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline dotted;text-underline-offset:3px">原文 ↗</a>・<a href="https://www.mdcalc.com/calc/111/timi-risk-score-ua-nstemi" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline dotted;text-underline-offset:3px">計算器 ↗</a>）</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">藥物 · 口服抗血小板劑量</div>
+  <h2>口服抗血小板劑量速查</h2><div class="rule"></div>
+  <table>
+    <tr><th style="width:17%">藥物</th><th style="width:22%">負荷劑量</th><th style="width:22%">維持劑量</th><th>特殊族群 / 注意</th></tr>
+    <tr><td><b>Aspirin</b></td><td class="dose">162–325 mg</td><td class="dose">75–100 mg QD</td><td>併用 ticagrelor 時 ≤ 100 mg/天</td></tr>
+    <tr><td><b>Ticagrelor</b></td><td class="dose">180 mg</td><td class="dose">90 mg BID</td><td>可逆性；呼吸困難、心搏過緩副作用</td></tr>
+    <tr><td><b>Prasugrel</b></td><td class="dose">60 mg</td><td class="dose">10 mg QD</td><td>&lt; 60 kg：5 mg；≥ 75 歲一般不建議（仿單）；<b class="red">曾中風 / TIA 禁用</b></td></tr>
+    <tr><td><b>Clopidogrel</b></td><td class="dose">600 mg（PCI）<br>300 mg（溶栓 ≤ 75 歲）</td><td class="dose">75 mg QD</td><td>溶栓且 &gt; 75 歲：75 mg 不給負荷；CYP2C19 前驅藥</td></tr>
+    <tr><td><b>Cangrelor</b> IV</td><td class="dose">30 mcg/kg</td><td class="dose">4 mcg/kg/min</td><td>PCI 時未曾用 P2Y12 者 <span class="cor c2b">2b</span></td></tr>
+  </table>
+  <div class="callout ok" style="margin-top:20px"><span class="h">補充</span>GP IIb/IIIa 抑制劑：大量血栓 / no-reflow 時合理 <span class="cor c2a">2a</span>，例行使用 <span class="cor c3">3 Harm</span>。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">情境練習 · 點擊顯示答案</div>
+  <h2>情境練習</h2><div class="rule"></div>
+  <div class="cols c2" style="gap:24px">
+    <div class="card red reveal">
+      <h3>Case 1</h3>
+      <p style="font-size:22px">58 歲男性胸痛 40 分鐘，ECG II、III、aVF ST 上升 3 mm，BP 84/50，頸靜脈怒張，肺音清。</p>
+      <p style="font-size:21px;margin-top:10px"><b>Q：</b>下一步要加做什麼？可以給 NTG 嗎？</p>
+      <p class="hint">▶ 點擊顯示</p>
+      <div class="ans" style="margin-top:10px;font-size:21px;line-height:1.5"><b class="red">A：</b>加做右側導程 V3R / V4R 評估 RV 梗塞；<b>不要給 NTG / 嗎啡</b>，低血壓先給輸液；aspirin 162–325 mg，啟動 STEMI 流程（FMC-to-device ≤ 90 分）。</div>
+    </div>
+    <div class="card navy reveal">
+      <h3>Case 2</h3>
+      <p style="font-size:22px">轉診醫院距 PCI 中心車程 150 分鐘。67 歲 STEMI，症狀 2 小時，無溶栓禁忌。</p>
+      <p style="font-size:21px;margin-top:10px"><b>Q：</b>再灌流策略？P2Y12 要給什麼、多少？</p>
+      <p class="hint">▶ 點擊顯示</p>
+      <div class="ans" style="margin-top:10px;font-size:21px;line-height:1.5"><b class="red">A：</b>預期 &gt; 120 分 → <b>溶栓</b>，door-to-needle ≤ 30 分；clopidogrel <b>300 mg</b>（≤ 75 歲）+ aspirin + enoxaparin（30 mg IV → 1 mg/kg SC）。溶栓後立即轉送，2–24 h 內攝影；60–90 分 ST 回落 &lt; 50% → rescue PCI。</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">情境練習 · 點擊顯示答案</div>
+  <h2>情境練習（續）</h2><div class="rule"></div>
+  <div class="cols c2" style="gap:24px">
+    <div class="card teal reveal">
+      <h3>Case 3</h3>
+      <p style="font-size:22px">OHCA，初始節律 asystole，CPR + epinephrine 後 ROSC，GCS 3。ROSC 後 ECG 無 ST 上升，MAP 72 不需升壓劑，無心律不整。</p>
+      <p style="font-size:21px;margin-top:10px"><b>Q：</b>需要立即冠狀動脈攝影嗎？</p>
+      <p class="hint">▶ 點擊顯示</p>
+      <div class="ans" style="margin-top:10px;font-size:21px;line-height:1.5"><b class="red">A：</b>昏迷、無 STEMI、電氣與血流動力學穩定 → 立即攝影 <b>Class 3：無益</b>。重點放在 MAP ≥ 65、氧合 / 換氣、溫度控制 32–37.5 °C、找其他病因（可考慮全身 CT）。</div>
+    </div>
+    <div class="card amber reveal">
+      <h3>Case 4</h3>
+      <p style="font-size:22px">62 歲男性，休息時胸悶 30 分鐘，冒冷汗。第一張 ECG <b>正常</b>，第一套 hs-cTn 在正常範圍。</p>
+      <p style="font-size:21px;margin-top:10px"><b>Q：</b>可以讓他回家嗎？</p>
+      <p class="hint">▶ 點擊顯示</p>
+      <div class="ans" style="margin-top:10px;font-size:21px;line-height:1.5"><b class="red">A：</b><b>還不行。</b>非診斷性 ECG 每 15–30 分重做（V1–V3 ST↓ 加做 V7–V9）；hs-cTn 1–2 h 重抽（0/1 h 或 0/2 h）。留觀中症狀、ECG 或 hs-cTn 出現<b>動態變化</b> → 升為高風險，走侵入性策略。</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">重點回顧</div>
+  <h2>重點回顧</h2><div class="rule" style="margin-bottom:16px"></div>
+  <div class="cols c4" style="gap:14px"><div class="card navy" style="padding:12px 18px"><h3 style="font-size:21px;margin-bottom:4px"><span class="mono" style="color:var(--red);margin-right:8px">01</span>辨識</h3><ul class="dots sm"><li style="font-size:17.5px;line-height:1.42;margin:3px 0">年長、女性、糖尿病常<b>非典型</b>表現 → 低門檻做 ECG</li><li style="font-size:17.5px;line-height:1.42;margin:3px 0">hs-cTn 上升 ≠ ACS：先分 <b>Type 1</b>（斑塊）或 <b>Type 2</b>（供需失衡）</li></ul></div><div class="card navy" style="padding:12px 18px"><h3 style="font-size:21px;margin-bottom:4px"><span class="mono" style="color:var(--red);margin-right:8px">02</span>ECG</h3><ul class="dots sm"><li style="font-size:17.5px;line-height:1.42;margin:3px 0">J 點上移、≥ 2 相鄰導程；V2–V3 門檻依性別年齡（男 ≥ 40 歲 2 mm、&lt; 40 歲 2.5 mm、女 1.5 mm）</li><li style="font-size:17.5px;line-height:1.42;margin:3px 0">超急性 T 波可早於 ST 上升；可疑時<b>每 15–30 分</b>重做 ECG</li></ul></div><div class="card red" style="padding:12px 18px"><h3 style="font-size:21px;margin-bottom:4px"><span class="mono" style="color:var(--red);margin-right:8px">03</span>院前</h3><ul class="dots sm"><li style="font-size:17.5px;line-height:1.42;margin:3px 0">FMC <b>10 分鐘內</b> 12 導程 ECG，<b>預先通報</b>、直入導管室</li><li style="font-size:17.5px;line-height:1.42;margin:3px 0">Aspirin <b>162–325 mg</b> 嚼服；SpO₂ <b>&lt; 90%</b> 才給氧</li></ul></div><div class="card red" style="padding:12px 18px"><h3 style="font-size:21px;margin-bottom:4px"><span class="mono" style="color:var(--red);margin-right:8px">04</span>急診</h3><ul class="dots sm"><li style="font-size:17.5px;line-height:1.42;margin:3px 0">到院 10 分鐘內 ECG；hs-cTn <b>1–2 h</b> 重抽，非診斷性 ECG 每 15–30 分重做</li><li style="font-size:17.5px;line-height:1.42;margin:3px 0">NTG 避開 RV 梗塞、SBP &lt; 90、PDE-5；別漏主動脈剝離、肺栓塞</li></ul></div><div class="card red" style="padding:12px 18px"><h3 style="font-size:21px;margin-bottom:4px"><span class="mono" style="color:var(--red);margin-right:8px">05</span>STEMI 再灌流</h3><ul class="dots sm"><li style="font-size:17.5px;line-height:1.42;margin:3px 0">直送 PCI 中心：FMC-to-device <b>≤ 90 分</b>；需轉院：<b>≤ 120 分</b>（DIDO ≤ 30 + D2B ≤ 90）</li><li style="font-size:17.5px;line-height:1.42;margin:3px 0">做不到才溶栓（症狀 &lt; 12 h，D2N <b>≤ 30 分</b>）→ 立即轉送，<b>2–24 h</b> 攝影；失敗 → rescue PCI</li></ul></div><div class="card teal" style="padding:12px 18px"><h3 style="font-size:21px;margin-bottom:4px"><span class="mono" style="color:var(--red);margin-right:8px">06</span>NSTE-ACS</h3><ul class="dots sm"><li style="font-size:17.5px;line-height:1.42;margin:3px 0">極高風險 <b>&lt; 2 h</b>｜高風險（GRACE &gt; 140）<b>&lt; 24 h</b>｜中風險 <b>&lt; 72 h</b></li><li style="font-size:17.5px;line-height:1.42;margin:3px 0">留觀中出現動態缺血（症狀、ECG、hs-cTn）→ 立即升級為高風險</li></ul></div><div class="card teal" style="padding:12px 18px"><h3 style="font-size:21px;margin-bottom:4px"><span class="mono" style="color:var(--red);margin-right:8px">07</span>藥物</h3><ul class="dots sm"><li style="font-size:17.5px;line-height:1.42;margin:3px 0">PCI 首選 ticagrelor 180 / prasugrel 60（中風 / TIA 禁 prasugrel）；溶栓配 clopidogrel 300（&gt; 75 歲 75 不負荷）</li><li style="font-size:17.5px;line-height:1.42;margin:3px 0">硝酸鹽、嗎啡只緩解症狀，不改變死亡率；避免非 aspirin 的 NSAIDs</li></ul></div><div class="card amber" style="padding:12px 18px"><h3 style="font-size:21px;margin-bottom:4px"><span class="mono" style="color:var(--red);margin-right:8px">08</span>休克與心跳停止</h3><ul class="dots sm"><li style="font-size:17.5px;line-height:1.42;margin:3px 0">心因性休克：罪犯血管<b>緊急再灌流</b>、norepinephrine 首選</li><li style="font-size:17.5px;line-height:1.42;margin:3px 0">ROSC：有 STEMI → 緊急 PCI；昏迷、穩定、無 STEMI → 不需立即攝影</li></ul></div></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">參考資料</div>
+  <h2>參考資料 <small>點擊「連結 ↗」開啟原文</small></h2><div class="rule" style="margin-bottom:18px"></div>
+  <ul class="refs"><li><span class="tag ok" style="vertical-align:1px;margin-right:8px">指引</span>Rao SV, et al. 2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the Management of Patients With Acute Coronary Syndromes. <i>Circulation</i> 2025;151(13). <a href="https://doi.org/10.1161/CIR.0000000000001309" target="_blank" rel="noopener">連結 ↗</a></li><li><span class="tag ok" style="vertical-align:1px;margin-right:8px">指引</span>Kumbhani DJ, et al. 2025 Acute Coronary Syndromes Guideline-at-a-Glance. <i>J Am Coll Cardiol</i> 2025;85:2128–2134. <a href="https://doi.org/10.1016/j.jacc.2025.01.018" target="_blank" rel="noopener">連結 ↗</a></li><li><span class="tag ok" style="vertical-align:1px;margin-right:8px">指引</span>Part 11: Post-Cardiac Arrest Care. 2025 AHA Guidelines for CPR and ECC. <i>Circulation</i> 2025;152(16 Suppl 2):S673–S718. <a href="https://doi.org/10.1161/CIR.0000000000001375" target="_blank" rel="noopener">連結 ↗</a></li><li><span class="tag ok" style="vertical-align:1px;margin-right:8px">指引</span>Part 9: Adult Advanced Life Support. 2025 AHA Guidelines for CPR and ECC. <i>Circulation</i> 2025;152(16 Suppl 2). <a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support" target="_blank" rel="noopener">連結 ↗</a></li><li><span class="tag ok" style="vertical-align:1px;margin-right:8px">定義</span>Thygesen K, et al. Fourth Universal Definition of Myocardial Infarction (2018). <i>Circulation</i> 2018;138:e618–e651. <a href="https://doi.org/10.1161/CIR.0000000000000617" target="_blank" rel="noopener">連結 ↗</a></li><li><span class="tag ok" style="vertical-align:1px;margin-right:8px">評分</span>Granger CB, et al. Predictors of hospital mortality in the Global Registry of Acute Coronary Events (GRACE). <i>Arch Intern Med</i> 2003;163:2345–2353. <a href="https://doi.org/10.1001/archinte.163.19.2345" target="_blank" rel="noopener">連結 ↗</a></li><li><span class="tag ok" style="vertical-align:1px;margin-right:8px">評分</span>Antman EM, et al. The TIMI risk score for unstable angina/non-ST elevation MI. <i>JAMA</i> 2000;284:835–842. <a href="https://doi.org/10.1001/jama.284.7.835" target="_blank" rel="noopener">連結 ↗</a></li><li><span class="tag ok" style="vertical-align:1px;margin-right:8px">指標</span>財團法人醫院評鑑暨醫療品質策進會。台灣臨床成效指標（TCPI）急性心肌梗塞照護：AMI-01 到急診 10 分鐘內完成 ECG；AMI-07 STEMI 到急診 90 分鐘內施予直接經皮冠狀動脈介入術比率。</li></ul>
+  <div class="callout" style="margin-top:20px;font-size:18px;padding:10px 18px"><span class="h">使用聲明</span>重點步驟依 2025 AHA 指引以自己的文字整理，官方流程圖請見各頁連結；心電圖為教學示意動畫。本投影片供教學使用，不能取代 AHA 官方課程；臨床處置請依病人狀況與院內規範。© 2026 懷顥，內容以 CC BY-NC-SA 4.0 授權。</div>
+</section>
+
+</div></div>
+
+<div id="bar"></div>
+<div id="help">← → 翻頁 · F 全螢幕 · N 備註 · P 列印</div>
+<div id="notes"></div>
+<nav id="mnav"><button id="mprev" aria-label="上一頁">‹</button><div class="mid"><span id="mpg"></span><button class="nb" id="mnotes">備註</button></div><button id="mnext" aria-label="下一頁">›</button></nav>
+
+<script src="../shared/ecg.js"></script>
+<script src="../shared/deck.js"></script>
+</body>
+</html>

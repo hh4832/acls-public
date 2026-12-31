@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>課程導覽與系統性評估｜ACLS 教學投影片（依 2025 AHA 指引）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/deck.css">
+<style>
+/* ---------- chapter 1–2 components ---------- */
+.ecgbox{border-radius:12px;overflow:hidden;border:1px solid #1e2a40}
+.ecgbox canvas{display:block}
+.title .ekg-live{position:absolute;left:0;right:0;top:600px;opacity:.95}
+.title .ekg-live .ecgbox{border:0;border-radius:0}
+.toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.toc-item{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:16px;align-items:baseline;background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--navy);border-radius:14px;padding:16px 22px;color:var(--ink);text-decoration:none;transition:border-color .15s}
+.toc-item:hover{border-color:var(--red)}
+.toc-no{grid-row:1/3;font:700 38px var(--mono);color:var(--red);min-width:2.2ch}
+.toc-t{font-weight:900;font-size:25px;color:var(--navy)}
+.toc-d{color:var(--muted);font-size:18px;line-height:1.45;margin-top:4px}
+.k4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.k4 .k{background:var(--paper);border:1px solid var(--line);border-top:8px solid var(--red);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.k4 .k span{font:900 40px var(--font);color:var(--red);line-height:1}.k4 .k b{font-size:25px;color:var(--navy)}.k4 .k em{font-style:normal;font-size:18px;color:var(--muted);line-height:1.5}
+.chain{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.chain .lk{background:var(--paper);border:2px solid var(--navy);border-radius:999px;padding:14px 8px;text-align:center;font-size:19px;line-height:1.35;color:var(--navy);font-weight:700}
+.chain .lk span{display:block;font:700 26px var(--mono);color:var(--red)}
+.day{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.day h3{background:var(--navy);color:#fff;margin:0;padding:12px 18px;font-size:24px}
+.day table{margin:0}
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.map a{display:block;background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--navy);border-radius:12px;padding:12px 16px;color:var(--ink);text-decoration:none}
+.map a:hover{border-left-color:var(--red)}
+.map a b{display:block;font-size:21px;color:var(--navy)}
+.map a em{font-style:normal;font-size:17px;color:var(--muted)}
+.map a.todo{border-left-color:var(--line);opacity:.7}
+.day tr.lec td{background:#eef2f9}
+.day tr.exam td{background:#fbecec}
+.st{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.st span{display:flex;align-items:center;justify-content:center;text-align:center;height:58px;box-sizing:border-box;background:#fff;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:8px;padding:3px 10px;font-size:17px;line-height:1.3}
+.exam .st span{border-left-color:var(--red)}
+.why{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:18px}
+.why .w{background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--navy);border-radius:14px;padding:16px 20px;min-height:150px}
+.why .w.main{border-top-color:var(--red)}
+.why .q{font-weight:900;font-size:30px;color:var(--navy)}
+.why .hint{float:right}
+.why .ans{font-size:24px;margin-top:12px;line-height:1.45}
+.why .ans.no{color:var(--muted);text-decoration:line-through}
+.why .ans.meh{color:var(--muted)}
+.why .ans.yes{color:var(--red)}
+.ev{margin-top:20px;min-height:220px}
+.ev .hint{display:block;margin-bottom:6px}
+.ev .card p{font-size:19px;line-height:1.5;margin:10px 0 0}
+.ev .stat{font-size:60px}
+body.m .why{grid-template-columns:1fr}
+.tor th,.tor td{font-size:17px}
+.na{display:inline-block;font-size:15px;font-weight:700;color:#fff;background:var(--amber);border-radius:6px;padding:2px 10px;vertical-align:4px;margin-left:6px}
+.nanote{font-size:16.5px;color:var(--muted);margin:2px 0 4px;line-height:1.5}
+.torx .tbox{background:#fff;border:1px solid var(--line);border-top:5px solid var(--navy);border-radius:10px;padding:10px 14px}
+.torx .tbox.alt{border-top-color:var(--red)}
+.torx .tt{font-weight:900;color:var(--navy);font-size:19px}
+.torx ol{margin:6px 0 6px;padding-left:22px;font-size:18px;line-height:1.5}
+.torx .def{font-size:16px;line-height:1.45;background:#f3f1ea;border-radius:6px;padding:4px 8px;margin:6px 0 2px}
+.torx .who{font-size:16px;color:var(--muted);line-height:1.5}
+.diff{margin-top:12px;font-size:17.5px;line-height:1.55;background:#fbecec;border-radius:8px;padding:8px 12px}
+.tor .c{text-align:center}
+.tor tr.who td{background:#fbecec;font-size:16px;line-height:1.5}
+.endc .no{font:700 34px var(--mono);color:var(--red);line-height:1}
+.endc .card.navy .no{color:var(--navy)}.endc .card.teal .no{color:var(--teal)}
+.endc h3{margin-top:8px}
+.endc p{font-size:22px !important;line-height:1.6;margin:8px 0 0}
+.endc .card{min-height:250px}
+.closing{margin-top:90px;text-align:center;font-size:36px;font-weight:700;color:var(--navy);line-height:1.5}
+.closing b{color:var(--red)}
+body.m .closing{font-size:22px}
+.wish{margin-top:28px;text-align:center;font-size:26px;color:var(--teal);font-weight:700}
+.twtor td,.twtor th{font-size:20px;line-height:1.5}
+.twtor td.yes{color:#2e7d32;font-weight:700}
+.twtor td.no{color:var(--red);font-weight:700}
+.law .lw{font:700 15px var(--mono);color:var(--muted);letter-spacing:.5px}
+.law h3{margin:4px 0 6px}
+.law p{font-size:19px;line-height:1.55;margin:0}
+.law .card{padding:14px 20px}
+.gas>div{display:grid;grid-template-columns:44px 1fr;column-gap:12px;margin:10px 0}
+.gas .L{grid-row:span 2;font:900 30px var(--mono);color:#fff;background:var(--teal);border-radius:10px;display:flex;align-items:center;justify-content:center;height:44px}
+.gas b{font-size:20px;color:var(--navy)}
+.gas p{margin:2px 0 0;font-size:18px;line-height:1.45}
+.upd td{font-size:19px;line-height:1.45;vertical-align:top}
+.upd td:last-child{color:var(--teal);font-weight:600;font-size:17px}
+.stps{display:flex;flex-direction:column;gap:10px}
+.stp{display:grid;grid-template-columns:42px 290px 1fr 70px;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-height:72px}
+.stp .n{font:700 20px var(--mono);color:#fff;background:var(--red);width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.stp .q{font-size:21px;color:var(--navy)}
+.stp .ans{font-size:19px;line-height:1.5}
+.stp .hint{text-align:right}
+.script li{font-size:20px}
+body.m .stp{grid-template-columns:34px 1fr}
+body.m .stp .ans{grid-column:2}
+body.m .toc,body.m .k4,body.m .chain,body.m .map{grid-template-columns:1fr}
+body.m .title .ekg-live{position:relative;top:auto;margin-top:30px}
+.why.two{grid-template-columns:1fr 1.4fr}
+body.m .why.two{grid-template-columns:1fr}
+@media (max-width:900px){.why.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="stage"><div id="deck">
+
+<!-- ============ TITLE ============ -->
+<section class="slide title">
+  <div class="ekg-live"><div class="ecgbox"><canvas class="ecg" data-r="nsr" data-h="150" data-sec="6" data-hr="75" data-lead=" " data-autoplay></canvas></div></div>
+  <div class="inner">
+    <div class="kicker">ACLS · 課程導覽</div>
+    <h1>課程導覽與系統性評估<br><span style="font-size:58px;font-weight:500;color:#c8d3ea">Systematic Approach</span></h1>
+    <p class="sub">課程目標、2025 指引、叫叫 CAB 與活人／死人</p>
+    <p class="sub" style="margin-top:28px;font-size:30px;color:#fff;font-weight:700">講師：台北市立聯合醫院陽明院區　急診主治醫師 懷顥</p>
+    <p class="sub" style="font-size:18px;color:#c8d3ea;margin-top:6px">個人教學資料，不代表任職機構立場</p>
+  </div>
+  <div class="meta">依 2025 AHA CPR &amp; ECC 指引<br>操作：← → 翻頁 · F 全螢幕 · N 講者備註 · E 播放 / 暫停心電圖</div>
+  <div class="notes">開場：ACLS 兩天只練一件事——同一套系統性評估：叫叫 CAB → 死人還是活人 → 先救命、再找原因。這個單元先講為什麼要上 ACLS、2025 指引怎麼讀，再把系統性評估走一遍。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Contents · 目錄</div><h2>學習目標與目錄</h2><div class="rule"></div>
+  <div class="cols c2" style="gap:24px;align-items:start">
+    <div><div class="card navy"><h3>學完這個單元，你能</h3><ul class="dots sm"><li>說出 ACLS 課程的<b>目標</b>與 2025 指引的<b>建議等級</b></li><li>用<b>叫叫 CAB</b> 分出「死人」與「活人」</li><li>死人做 <b>Primary CABD → Secondary ABCD</b>；活人做 <b>ABCDE</b></li><li>用 <b>SAMPLE</b> 與 <b>5H5T</b> 找原因</li><li>知道<b>何時開始、何時終止</b>急救與台灣相關法規</li></ul></div>
+      <p style="margin-top:16px;font-size:19px;line-height:1.9" class="muted">建議等級：<span class="cor c1">1</span> 建議　<span class="cor c2a">2a</span> 合理<br><span class="cor c2b">2b</span> 可考慮　<span class="cor c3">3</span> 無益／有害<br>點選右側章節可直接跳頁</p></div>
+    <div class="toc" style="grid-template-columns:1fr"><a class="toc-item" data-key="開場 · 為什麼" href="#"><span class="toc-no"></span><span class="toc-t">為什麼要上 ACLS</span><span class="toc-d">證據 → 課程目標</span></a><a class="toc-item" data-key="2025 指引 · 怎麼讀" href="#"><span class="toc-no"></span><span class="toc-t">2025 指引</span><span class="toc-d">建議等級 → 生存之鏈 → 本課程會用到的更新</span></a><a class="toc-item" data-key="系統性評估 · 流程" href="#"><span class="toc-no"></span><span class="toc-t">系統性評估</span><span class="toc-d">叫叫 CAB → ABCD → SAMPLE／5H5T → 危急病人 → 實戰</span></a><a class="toc-item" data-key="系統性評估 · 開始與終止" href="#"><span class="toc-no"></span><span class="toc-t">開始與終止急救</span><span class="toc-d">終止規則 → 台灣法規</span></a><a class="toc-item" data-key="總結" href="#"><span class="toc-no"></span><span class="toc-t">總結</span><span class="toc-d">重點回顧 → 結語</span></a></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">開場 · 為什麼</div>
+  <h2>為什麼要上 ACLS？</h2><div class="rule" style="margin-bottom:20px"></div>
+  <div class="why two">
+    <div class="reveal w"><span class="hint">▶ 點擊</span><div class="q">評鑑需要？</div><div class="ans meh">是沒錯，但<b>為什麼</b>要評鑑這個項目？</div></div>
+    <div class="reveal w main"><span class="hint">▶ 點擊</span><div class="q">最主要的原因？</div><div class="ans yes">只要在臨床工作，就有可能遇到突發狀況。<b>就算是再安全的地方。</b></div></div>
+  </div>
+  <div class="reveal ev"><span class="hint">▶ 點擊看證據</span><div class="ans"><div class="cols c3" style="gap:20px">
+    <div class="card red"><div class="stat">38% <small>vs 10%</small></div><p>院內心臟停止由<b>受過 ACLS 訓練的護理師</b>發現，存活出院率（Dane 2000）</p></div>
+    <div class="card navy"><div class="stat">22% <small>vs 0%</small></div><p>急救團隊<b>至少一人受過 ACLS 訓練</b>，1 年存活率；ROSC 也較高（43% vs 27%）（Moretti 2007）</p></div>
+    <div class="card amber"><div class="stat">0 <small>/ 45</small></div><p>沒有受過正式訓練的住院醫師做模擬急救，<b>沒有人通過 BLS</b>，只有約三成會處理 VF（Lowenstein 1981）</p></div>
+  </div></div></div>
+  <div class="notes">開場先問學員：為什麼來上課？讓大家講，再一格一格點開。第一格是常見答案，第二格是重點：門診、檢查室、病房、行政區都可能有人倒下，評鑑要求受訓，是因為受過訓練的人在場，病人結果不一樣（下面的證據）。三篇都是觀察性研究或模擬測試，只能說「相關」，不是隨機試驗；但方向一致：會不會 ACLS，結果不一樣。Dane 2000：550 床醫學中心，由 ACLS 受訓護理師發現的病人 88 人中 33 人存活出院（38%），未受訓護理師發現的 29 人中 3 人（10%）。Moretti 2007：巴西多中心前瞻性世代研究，團隊至少一位 ACLS 受訓者時 ROSC 43.4% vs 27.1%、30 天存活 26.8% vs 5.9%、1 年存活 21.9% vs 0%；存活出院 31.7% vs 20.6% 未達統計顯著。Lowenstein 1981：45 位內外科住院醫師模擬急救，沒有人通過 BLS，VF、asystole、完全房室阻斷分別只有 31%、40%、33% 處理正確。2025 指引的 Utstein 生存公式也把「教育效能」列為影響存活的三個因素之一。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">課程介紹 · 目標</div>
+  <h2>課程目標：課程結束時，你能帶一場急救</h2><div class="rule" style="margin-bottom:22px"></div>
+  <div class="k4">
+    <div class="k"><span>1</span><b>心臟停止</b><em>VF / pVT 電擊、PEA / Asystole 找可逆原因、高品質 CPR</em></div>
+    <div class="k"><span>2</span><b>心律不整</b><em>動態心電圖判讀；有症狀的心搏過緩、心搏過速</em></div>
+    <div class="k"><span>3</span><b>停止前後</b><em>急性冠心症、急性腦中風、ROSC 後照護、特殊狀況</em></div>
+    <div class="k"><span>4</span><b>團隊</b><em>高效能團隊、組長、迴路式溝通，通過 Megacode</em></div>
+  </div>
+  <div class="callout" style="margin-top:26px"><span class="h">課程的主軸</span>同一套<b>系統性評估</b>：先看病人、再看心律；先處理危及生命的問題，再找原因。</div>
+  <div class="notes">開場先講清楚課程結束時要做到什麼：不是背流程圖，而是在 Megacode 當組長，帶團隊把一個病人從心臟停止救到 ROSC 後照護。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">2025 指引 · 怎麼讀</div>
+  <h2>建議等級：每一頁的 1、2a、2b、3 是什麼意思</h2><div class="rule" style="margin-bottom:18px"></div>
+  <div class="cols c2" style="gap:24px;align-items:start">
+    <div><h3 style="margin-bottom:10px">建議分級 COR（強度）</h3><table class="tight">
+      <tr><td style="width:24%"><span class="cor c1">1</span> 強</td><td>效益遠大於風險：「<b>建議</b>」「應施予」</td></tr>
+      <tr><td><span class="cor c2a">2a</span> 中</td><td>效益大於風險：「<b>合理</b>」「可能有用」</td></tr>
+      <tr><td><span class="cor c2b">2b</span> 弱</td><td>效益 ≥ 風險：「<b>可以考慮</b>」「效用未確立」</td></tr>
+      <tr><td><span class="cor c3">3</span> 無益</td><td>效益與風險相當：「<b>不建議</b>」</td></tr>
+      <tr><td><span class="cor c3">3</span> 有害</td><td>風險大於效益：「<b>可能有害</b>」「不應施予」</td></tr>
+    </table></div>
+    <div><h3 style="margin-bottom:10px">證據等級 LOE（品質）</h3><table class="tight">
+      <tr><td style="width:24%"><b>A</b></td><td>多篇高品質 RCT 或其統合分析</td></tr>
+      <tr><td><b>B-R</b></td><td>中品質 RCT</td></tr>
+      <tr><td><b>B-NR</b></td><td>設計良好的非隨機、觀察或登錄研究</td></tr>
+      <tr><td><b>C-LD</b></td><td>有限資料：研究設計或執行有限制</td></tr>
+      <tr><td><b>C-EO</b></td><td>專家意見共識</td></tr>
+    </table></div>
+  </div>
+  <div class="callout" style="margin-top:20px"><span class="h">讀法</span>強度和品質是兩件事：例如「評估並治療可逆原因」是 <span class="cor c1">1</span>（C-EO），強度高但證據來自專家共識。</div>
+  <div class="notes">之後每一章投影片都用這套標示。學員常把 2b 當成「建議」，要強調 2b 是「可以考慮、效用未確立」。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">2025 指引 · 架構</div>
+  <h2>生存之鏈：2025 整合成一條六環 <span class="tag new" style="font-size:16px">NEW 2025</span></h2><div class="rule" style="margin-bottom:20px"></div>
+  <div class="chain">
+    <div class="lk"><span>1</span>辨識心臟停止<br>啟動應變</div>
+    <div class="lk"><span>2</span>高品質<br>CPR</div>
+    <div class="lk"><span>3</span>去顫<br>電擊</div>
+    <div class="lk"><span>4</span>高級<br>復甦術</div>
+    <div class="lk"><span>5</span>心臟停止<br>後照護</div>
+    <div class="lk"><span>6</span>復原</div>
+  </div>
+  <div class="cols c2" style="gap:24px;margin-top:24px">
+    <div class="card navy"><h3>Utstein 生存公式</h3><p style="font-size:24px;margin:6px 0">存活率 ＝ <b>醫學科學</b> × <b>教育效能</b> × <b>在地執行</b></p><ul class="dots sm"><li>指引品質、施救者的教育、在地運作的生存之鏈，三者相乘</li><li>2025 指引就是用這個架構組織</li></ul></div>
+    <div class="card teal"><h3>一條鏈，四種情境通用</h3><ul class="dots sm"><li>成人、兒童、院內、院外原本四條鏈，2025 合成一條</li><li>「預防」尚未納入第七環</li><li>新生兒另有<b>新生兒照護之鏈</b></li></ul><p style="margin-top:8px;font-size:18px" class="muted">生存之鏈細節見高品質 CPR 單元</p></div>
+  </div>
+  <div class="notes">這一頁只帶架構：Utstein 生存公式說明為什麼我們要上課（教育效能），生存之鏈說明本課程的課程在鏈上的哪幾環。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">2025 指引 · 本課程會用到的</div>
+  <h2>2025 更新：這兩天在哪一站會練到</h2><div class="rule" style="margin-bottom:16px"></div>
+  <table class="tight upd">
+    <tr><th style="width:15%">主題</th><th>2025 重點</th><th style="width:31%">在哪一站練</th></tr>
+    <tr><td><b>多型 VT</b></td><td>一律視為不穩定，<b>立即去顫</b> <span class="cor c1">1</span>；藥物只用來預防復發</td><td>Unstable Tachycardia &amp; Defibrillator</td></tr>
+    <tr><td><b>AF / AFL 整流</b></td><td>起始能量直接 <b>≥ 200 J</b>（AF <span class="cor c2a">2a</span>、AFL <span class="cor c2b">2b</span>），不再由低往上</td><td>Unstable Tachycardia &amp; Defibrillator</td></tr>
+    <tr><td><b>給藥途徑</b></td><td><b>IV 優先</b> <span class="cor c1">1</span>，IV 不行才 IO <span class="cor c2a">2a</span>；不建議氣管內給藥</td><td>VF / pVT · Asystole / PEA</td></tr>
+    <tr><td><b>頑固性 VF</b></td><td>雙重連續去顫、換向量：效用<b>未確立</b> <span class="cor c2b">2b</span></td><td>VF / pVT · Asystole / PEA</td></tr>
+    <tr><td><b>CPR 品質</b></td><td>用<b>回饋裝置</b>；<b>CPR 教練</b>可由一人專責</td><td>BLS + AED、Megacode Teamwork</td></tr>
+    <tr><td><b>ROSC 後</b></td><td>一律 <b>12 導程</b>；MAP ≥ 65；體溫控制 32–37.5 °C、無法聽從指令者 ≥ 36 h</td><td>ACS &amp; Post-resuscitation Care</td></tr>
+  </table>
+  
+  <div class="notes">只挑這兩天分站會用到的 2025 更新，站名依兩天課程；Renewal 課程對應的站為 VF &amp; pulseless VT、Asystole &amp; PEA、Tachycardia、Bradycardia、Megacode。其他更新（生存之鏈整合成六環、用詞統一、異物哽塞 5 + 5、嬰兒取消雙指法、照護系統）在第 3、6 章投影片。出處：2025 AHA Part 9 成人 ALS、Part 11 復甦後照護。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">系統性評估 · 流程</div>
+  <h2>系統性評估：叫叫 CAB，再分活人與死人</h2><div class="rule" style="margin-bottom:10px"></div>
+  <svg class="flow" id="f21" viewBox="0 0 1440 640"></svg>
+  <div class="notes">每個病人都從叫叫 CAB 開始：叫病人、叫人幫忙，同時看呼吸與摸脈搏。有脈搏是「活人」：ABCDE 評估加 O₂ · IV · Monitor · Vital signs，再判斷穩定或不穩定。沒有脈搏是「死人」：立即高品質 CPR 與電擊，接著做 Secondary ABCD。兩條路會互換：ROSC 就回到活人路線，失去脈搏就改走死人路線。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">系統性評估 · ABCD</div>
+  <h2>活人做 ABCDE，死人做 Secondary ABCD</h2><div class="rule" style="margin-bottom:18px"></div>
+  <div class="cols c2" style="gap:24px;align-items:stretch">
+    <div class="card navy"><h3>活人：ABCDE 評估</h3><table class="tight">
+      <tr><td style="width:22%"><b>A 呼吸道</b></td><td>通暢嗎？抽吸、口咽 / 鼻咽呼吸道，必要時插管</td></tr>
+      <tr><td><b>B 呼吸</b></td><td>給氧、必要時甦醒球通氣；SpO₂ 約 90–98%</td></tr>
+      <tr><td><b>C 循環</b></td><td>監視器、IV、血壓、心律、灌流</td></tr>
+      <tr><td><b>D 失能</b></td><td>AVPU；想中風、腦損傷、低血糖</td></tr>
+      <tr><td><b>E 曝露</b></td><td>休克徵候、外傷、警示手環</td></tr>
+    </table></div>
+    <div class="card red"><h3>死人：Secondary ABCD</h3><table class="tight">
+      <tr><td style="width:22%"><b>A 呼吸道</b></td><td>考慮進階呼吸道（聲門上或氣管內管），不中斷壓胸</td></tr>
+      <tr><td><b>B 呼吸</b></td><td>波形 ETCO₂ 確認管位並固定；每 6 秒 1 次，避免過度通氣</td></tr>
+      <tr><td><b>C 循環</b></td><td>IV / IO、腎上腺素與抗心律不整藥物；每 2 分鐘看心律</td></tr>
+      <tr><td><b>D 鑑別診斷</b></td><td>5H5T 找可逆原因</td></tr>
+    </table></div>
+  </div>
+  <div class="callout" style="margin-top:20px"><span class="h">共同點</span>A → B → C 的順序就是處理的優先順序；差別在死人<b>壓胸與電擊優先</b>，其餘在不中斷 CPR 的前提下進行（細節見呼吸道、心臟停止單元）。</div>
+  <div class="notes"></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">系統性評估 · 再次評估</div>
+  <h2>ACLS 再次評估：SAMPLE 與 5H5T</h2><div class="rule" style="margin-bottom:20px"></div>
+  <div class="cols c2" style="gap:24px">
+    <div class="card navy"><h3>SAMPLE 重點病史</h3><table class="tight">
+      <tr><td style="width:14%"><b>S</b></td><td>症狀與徵候</td></tr>
+      <tr><td><b>A</b></td><td>過敏史</td></tr>
+      <tr><td><b>M</b></td><td>藥物史</td></tr>
+      <tr><td><b>P</b></td><td>過去病史</td></tr>
+      <tr><td><b>L</b></td><td>最後一餐</td></tr>
+      <tr><td><b>E</b></td><td>發生經過</td></tr>
+    </table></div>
+    <div class="card red"><h3>5H5T 可逆原因</h3><table class="tight">
+      <tr><th>H</th><th>T</th></tr>
+      <tr><td>低血容 Hypovolemia</td><td>張力性氣胸 Tension pneumothorax</td></tr>
+      <tr><td>缺氧 Hypoxia</td><td>心包填塞 Tamponade</td></tr>
+      <tr><td>酸中毒 Hydrogen ion</td><td>中毒 Toxins</td></tr>
+      <tr><td>高 / 低血鉀 Hyper- / Hypokalemia</td><td>肺栓塞 Thrombosis, pulmonary</td></tr>
+      <tr><td>低體溫 Hypothermia</td><td>冠狀動脈栓塞 Thrombosis, coronary</td></tr>
+    </table></div>
+  </div>
+  <div class="callout" style="margin-top:20px"><span class="h">救不回來時問自己</span>「心臟停止的原因與加重因素是什麼？」「為什麼對治療沒有反應？」</div>
+  <div class="notes"></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">系統性評估 · 危急病人</div>
+  <h2>活人：危急但心臟未停止的四步驟</h2><div class="rule" style="margin-bottom:22px"></div>
+  <div class="cols c4" style="gap:18px">
+    <div class="card navy"><div class="stat" style="font-size:48px">①</div><h3 style="margin-top:8px">O₂ · IV · Monitor</h3><ul class="dots sm"><li>給氧（低血氧時）</li><li>建立 IV，必要時輸液</li><li>接上心電圖監視器</li></ul></div>
+    <div class="card teal"><div class="stat" style="font-size:48px">②</div><h3 style="margin-top:8px">Vital signs</h3><ul class="dots sm"><li>血壓、呼吸速率、脈搏</li><li>體溫、SpO₂</li><li>需要時 12 導程 EKG</li></ul></div>
+    <div class="card amber"><div class="stat" style="font-size:48px">③</div><h3 style="margin-top:8px">穩定嗎？</h3><ul class="dots sm"><li>心律不整造成<b>昏、痛、喘、休克、低血壓</b></li><li><b>不穩定</b> → 立即電擊或節律器</li><li><b>穩定</b> → 12 導程、找原因、會診</li></ul></div>
+    <div class="card red"><div class="stat" style="font-size:48px">④</div><h3 style="margin-top:8px">低血壓：依序想</h3><ul class="dots sm"><li><b>Rate</b>：太快或太慢 → 心搏過速 / 過緩流程</li><li><b>Volume</b>：生理食鹽水 250–500 mL</li><li><b>Pump / Resistance</b>：仍低血壓 → 升壓劑</li></ul></div>
+  </div>
+  <p class="lbl" style="margin-top:18px">③ 的處置詳見心搏過速、心搏過緩單元。</p>
+  <div class="notes">①② 就是心搏過緩、心搏過速流程圖第 ② 格的口訣「O₂、IV、Monitor、Vital signs、EKG」；③ 先判斷穩不穩定，決定要不要立即電擊或節律器；④ 低血壓再依 Rate → Volume → Pump → Resistance 想。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">系統性評估 · 實戰演練</div>
+  <h2>實戰演練：一個病人走完整套流程</h2><div class="rule" style="margin-bottom:14px"></div>
+  <div class="callout" style="margin:0 0 14px"><span class="h">情境</span>62 歲男性在<b>門診抽血區</b>排隊，突然倒下。你是第一個到的人。</div>
+  <div class="stps">
+    <div class="reveal stp"><span class="n">1</span><div class="q"><b>Q：</b>先做什麼？</div><div class="ans"><b>叫叫 CAB</b>：拍肩呼叫、叫人拿 AED；看呼吸、摸脈搏 ≤ 10 秒 → <b>沒呼吸、沒脈搏</b></div><span class="hint">▶ 點擊</span></div>
+    <div class="reveal stp"><span class="n">2</span><div class="q"><b>Q：</b>死人：怎麼做？</div><div class="ans"><b>Primary CABD</b>：立即壓胸、打開呼吸道、甦醒球通氣；AED 到了馬上貼 → <b>VF，電擊</b>，立刻接著壓胸</div><span class="hint">▶ 點擊</span></div>
+    <div class="reveal stp"><span class="n">3</span><div class="q"><b>Q：</b>2 分鐘後摸到脈搏，接下來？</div><div class="ans">變<b>活人</b>：ABCDE、<b>O₂ · IV · Monitor</b>、量血壓 → BP 78/40、HR 110 竇性</div><span class="hint">▶ 點擊</span></div>
+    <div class="reveal stp"><span class="n">4</span><div class="q"><b>Q：</b>穩定嗎？下一步？</div><div class="ans"><b>不穩定</b>（休克、低血壓）：Rate 不是問題 → <b>Volume</b> 輸液 → 仍低就 <b>Pump</b> 升壓劑；<b>12 導程</b>：前壁 STEMI → 啟動導管室</div><span class="hint">▶ 點擊</span></div>
+  </div>
+  <div class="notes">一步一步點開，先讓學員回答再揭曉。重點是同一套系統性評估：先判斷死人 / 活人，死人做 Primary CABD 再 Secondary ABCD，ROSC 後轉活人路線，再判斷穩定與否。這個病人在第二天的 Megacode 站也會遇到類似流程。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">系統性評估 · 開始與終止</div>
+  <h2>何時開始、何時終止急救</h2><div class="rule" style="margin-bottom:18px"></div>
+  <div class="cols" style="grid-template-columns:1fr 1.75fr;gap:24px;align-items:stretch">
+    <div class="card navy"><h3>開始：沒有呼吸、脈搏就開始</h3><ul class="dots sm"><li>除非<b>現場死亡</b>：屍腐、屍僵、焦黑、無首、內臟外溢、軀幹斷肢（台灣定義，見下頁）</li><li>瞳孔放大、對光無反應<b>不是</b>不急救的理由</li><li>「急救 30 分鐘沒恢復就宣布死亡」<b>沒有科學證據</b></li></ul><h3 style="margin-top:22px;color:var(--red)">終止規則不要套用</h3><ul class="dots sm"><li>院內心臟停止</li><li>藥物過量、外傷</li><li>規則沒有在這些族群驗證過</li></ul></div>
+    <div class="card red"><h3>終止：院外終止急救規則 <span class="na">北美 EMS 框架</span></h3><div class="nanote">AHA 依美國、加拿大救護制度訂定；<b>台灣法規沒有對應授權</b>（見後頁）。用在<b>已經開始急救之後</b>：先 CPR、貼 AED 分析，才知道有沒有電擊、有沒有 ROSC；不是用來決定要不要開始。</div>
+      <div class="cols c2 torx" style="gap:16px;margin-top:6px">
+        <div class="tbox"><div class="tt">BLS 規則 ＝ 通用規則</div><div class="def"><b>BLS 單位</b>：只能 CPR、AED、給氧、甦醒球（台灣 EMT-1、EMT-2）</div><ol><li>非 EMS 人員目擊</li><li>沒有電擊</li><li>運送前沒有 ROSC</li></ol></div>
+        <div class="tbox alt"><div class="tt">ALS 規則：再多 2 條</div><div class="def"><b>ALS 單位</b>：還能插管、給藥、手動電擊（台灣 EMT-P）</div><ol><li>前 3 條（ROSC 要在<b>現場完整 ALS 後</b>）</li><li>沒有<b>旁人目擊</b></li><li>沒有<b>旁救者 CPR</b></li></ol></div>
+      </div>
+      <div class="diff"><b>北美實務：</b>規則只定條件 → 地方 EMS 流程再加<b>最少急救時間</b>（例如 20 分鐘）→ 終止前聯絡<b>線上醫療指導</b>醫師。EMT 不能自己決定。</div></div>
+  </div>
+  <div class="callout" style="margin-top:20px"><span class="h">ETCO₂</span>已插管 ALS 20 分鐘後仍 ≤ 10 mmHg：多項因素之一 <span class="cor c2b">2b</span>；未插管不可用特定數值決定終止 <span class="cor c3">3</span>。</div>
+  <div class="notes">2025 Part 9 依救護人員的執業範圍選規則：只有 BLS 的單位（first responder / EMT）在 ALS 無法到場或會明顯延遲時用 BLS 規則（1, B-NR）；ALS 單位用 ALS 規則（2a, B-NR）；BLS 與 ALS 分層的系統用通用終止急救規則 UTOR（2a, B-NR）。UTOR 的條件與 BLS 規則相同：非 EMS 目擊、沒有電擊、沒有 ROSC。ALS 規則再加上沒有旁人目擊、沒有旁救者 CPR，且現場完整 ALS 後仍無 ROSC。條件全部符合才考慮終止，任一條不符合就繼續急救並考慮後送。BLS / ALS 的分別在於救護人員能做的處置：BLS 為 CPR、AED、給氧、甦醒球通氣；ALS 另外能做進階呼吸道、給藥、手動電擊與心律判讀。台灣依救護技術員管理辦法（114 年施行版）：初級 EMT-1 可 CPR、AED、給氧、口咽 / 鼻咽呼吸道；中級 EMT-2 另可周邊輸液、聲門上呼吸道、ETCO₂ 監測；高級 EMT-P 另可依預立醫療流程注射給藥、氣管插管、電擊與體外節律器。EMT-2 雖可放聲門上呼吸道與輸液，但不能給急救藥物，仍屬 BLS 等級。兩套規則本身都沒有急救時間的條件：BLS 規則（Verbeek 2002 推導、Morrison 2006 NEJM 驗證）只看非 EMS 目擊、沒有電擊、沒有 ROSC；ALS 規則多了沒有旁人目擊、沒有旁救者 CPR，並要求現場完整 ALS 後仍無 ROSC，但沒有規定幾分鐘。所以「急救 30 分鐘就停」不是這兩套規則的內容。北美實務上，最少急救時間由各地 EMS 流程訂（例如美國佛蒙特州：非 EMS 目擊且 BLS 或 BLS + ALS 20 分鐘仍無 ROSC，聯絡醫療指導考慮終止）；NAEMSP 立場聲明建議終止前先建立線上醫療指導。這些規則是「終止」而不是「不開始」：研究中病人都先依標準流程急救（BLS 規則對象是會用 AED 的 EMT），條件裡的「沒有電擊」「運送前沒有 ROSC」都必須先貼 AED、做過一段 CPR 才能判斷；一開始就不急救只限明顯死亡、有效 DNR 或現場不安全。Morrison 2007（Resuscitation）在同一群 4,673 位 ALS 處理的 OHCA 病人中推導 ALS 規則：兩套規則對存活的敏感度都是 100%，現場宣告比例 BLS 規則 48%、ALS 規則 30%。規則不適用於沒有驗證過的族群：藥物過量、外傷、院內心臟停止。ETCO₂：已插管 20 分鐘 ALS 後仍無法 &gt; 10 mmHg 可作為多項因素之一（2b, C-LD）；未插管不可用特定數值作為終止依據（3: Harm, C-EO）；晚期單獨 ETCO₂ &gt; 20 也不應單獨作為繼續的理由。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">系統性評估 · 台灣法規</div>
+  <h2>台灣的法律：誰可以不救、誰可以停</h2><div class="rule" style="margin-bottom:16px"></div>
+  <div class="cols c2 law" style="gap:20px;align-items:stretch">
+    <div class="card navy"><div class="lw">醫師法 §21 · 醫療法 §60</div><h3>醫療人員：有救治義務</h3><p>危急病人應<b>立即救治或先予適當急救</b>，不得無故拖延。</p></div>
+    <div class="card amber"><div class="lw">衛福部緊急醫療救護委員會決議</div><h3>現場死亡：救護車不送醫</h3><p>屍腐、屍僵、屍體焦黑、無首、內臟外溢或軀幹斷肢<b>之一</b>，且無意識、無呼吸、無脈搏 → 不送醫，通知警察。</p></div>
+    <div class="card red"><div class="lw">安寧緩和醫療條例 §7</div><h3>DNR：可以不做、也可以撤除</h3><p><b>末期病人</b>（2 位相關專科醫師診斷）+ 本人意願書（可註記健保卡）；無法表達又沒簽 → <b>最近親屬同意書</b>。符合條件，已在做的 CPR 也可終止。</p><p style="margin-top:6px"><b>OHCA ≠ 末期</b>：原本非末期者先全力搶救；ROSC 後評估不可治癒、死亡不可避免，才能診斷末期再談撤除。</p></div>
+    <div class="card teal"><div class="lw">緊急醫療救護法 §14-2</div><h3>旁人施救：好人法</h3><p>為免除他人生命危險而<b>使用 AED 或施予急救</b>，適用民法、刑法緊急避難免責。</p></div>
+  </div>
+  <div class="callout" style="margin-top:16px"><span class="h">那上一頁的終止規則呢？</span>那是 AHA 依北美 EMS 制度訂的，台灣能不能用，見下一頁。</div>
+  <div class="notes">醫師法第 21 條：醫師對於危急之病人，應即依其專業能力予以救治或採取必要措施，不得無故拖延。醫療法第 60 條：醫院、診所遇有危急病人，應先予適當之急救。安寧緩和醫療條例第 7 條：末期病人經 2 位具相關專科醫師資格者診斷，並有本人意願書；病人意識昏迷或無法清楚表達又未簽者，由最近親屬（配偶 → 成年子女、孫子女 → 父母 → 兄弟姐妹 → …）出具同意書，無最近親屬則經安寧緩和醫療照會後由醫師開立醫囑；不得與病人先前明示的意思相反；符合要件時已施行的 CPR 或維生醫療也可終止或撤除。意願書可註記於健保卡（第 6-1 條）。衛福部說明：末期病人已簽意願書，醫院仍施行 CPR 情節重大者，可依第 10 條處罰。緊急醫療救護法第 14-2 條：救護人員以外之人，為免除他人生命之急迫危險，使用緊急救護設備或施予急救措施者，適用民法、刑法緊急避難免責之規定。OHCA 本身不等於末期病人：末期是疾病進程（第 3 條：嚴重傷病、醫學上證據顯示不可治癒且近期內死亡不可避免），須醫師診斷。原本已是末期且有意願書或健保卡註記者，到院前倒下可尊重其意願；突發倒下、原本非末期者應全力搶救，ROSC 後若因缺氧腦損傷或多重器官衰竭評估為不可治癒，才在這個階段診斷末期，再依條例討論撤除維生醫療或不再急救。病人自主權利法的預立醫療決定是另一套制度，適用五款臨床條件，急診現場較少直接適用。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">系統性評估 · 台灣法規</div>
+  <h2>台灣可以在現場終止急救嗎？</h2><div class="rule" style="margin-bottom:16px"></div>
+  <div class="callout" style="margin:0 0 16px"><span class="h">緊急醫療救護法 §29</span>救護人員應依救災救護指揮中心指示前往現場急救，並將緊急傷病患<b>送達就近適當醫療機構</b>。台灣目前<b>沒有</b>全國統一、相當於 AHA 的院外終止急救規則。</div>
+  <table class="tight twtor">
+    <tr><th>情境</th><th class="c" style="width:30%">台灣法規依據</th></tr>
+    <tr><td>明顯死亡，從一開始就不做 CPR</td><td class="c yes">有</td></tr>
+    <tr><td>符合法定 DNR 要件，不開始 CPR</td><td class="c yes">有</td></tr>
+    <tr><td>CPR 進行中，確認符合法定 DNR 要件後停止</td><td class="c yes">有，安寧緩和醫療條例 §7</td></tr>
+    <tr><td>CPR 30 分鐘，持續 asystole、無 ROSC，<b>EMT 自行決定</b>停止且不送醫</td><td class="c no">未查到全國性授權</td></tr>
+    <tr><td>符合 AHA 通用終止規則，<b>EMT 自行決定</b>停止且不送醫</td><td class="c no">未查到全國性授權</td></tr>
+  </table>
+  <div class="callout red" style="margin-top:16px"><span class="h">結論</span>除了明顯死亡、符合法定 DNR，院外 OHCA 原則上<b>持續急救並送醫</b>，依當地救護流程與醫療指導處理。</div>
+  <div class="notes">緊急醫療救護法第 29 條：「救護人員應依救災救護指揮中心指示前往現場急救，並將緊急傷病患送達就近適當醫療機構。」明顯（現場）死亡依衛福部緊急醫療救護委員會決議；DNR 依安寧緩和醫療條例第 7 條（含已施行 CPR 的終止或撤除）。「未查到全國性授權」指目前查不到全國性法規授權 EMT 依時間或 TOR 規則自行在現場終止並不送醫；各縣市消防局的線上醫療指導流程可能另有規定，教學時請以當地流程為準。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">總結</div>
+  <h2>重點回顧</h2><div class="rule" style="margin-bottom:18px"></div>
+  <div class="cols c2" style="gap:22px">
+    <div class="card navy"><h3>2025 指引</h3><ul class="dots sm"><li>多型 VT 立即去顫、AF / AFL ≥ 200 J</li><li>IV 優先，不行才 IO</li><li>ROSC 後一律 12 導程、MAP ≥ 65</li></ul></div>
+    <div class="card teal"><h3>系統性評估</h3><ul class="dots sm"><li>叫叫 CAB → 死人：Primary CABD → Secondary ABCD、5H5T</li><li>活人：ABCDE、穩定 / 不穩定</li><li>危急病人：O₂ · IV · Monitor → Vital signs → Rate / Volume / Pump</li></ul></div>
+    <div class="card red"><h3>高效能團隊</h3><ul class="dots sm"><li>時間、品質、協調、執行</li><li>CCF ≥ 60%，最好 ≥ 80%</li><li>迴路式溝通、CPR 教練</li></ul></div>
+    <div class="card amber"><h3>Megacode</h3><ul class="dots sm"><li>開口：「我是組長」，一次分完角色</li><li>心律改變先摸脈搏；督導每個角色</li><li>卡住就想 5H5T</li></ul></div>
+  </div>
+  <div class="notes"></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">結語</div>
+  <h2>下次有人倒下，你可能就是第一個到的人</h2><div class="rule" style="margin-bottom:20px"></div>
+  <div class="cols c3 endc" style="gap:20px;align-items:stretch">
+    <div class="card navy"><div class="no">1</div><h3>這門課只練一件事</h3><p>同一套流程：<b>叫叫 CAB → 死人還是活人 → 先救命、再找原因</b>。每一站都是在練它。</p></div>
+    <div class="card teal"><div class="no">2</div><h3>回去先做一件事</h3><p>找出你工作地點<b>最近的 AED 和急救車</b>，記住院內急救的呼叫方式。</p></div>
+    <div class="card red"><div class="no">3</div><h3>接下來</h3><p>動態心電圖判讀，接著<b>分站練習</b>。</p></div>
+  </div>
+  <div class="closing">急救不是背流程，是在最混亂的時候，<b>還知道下一步要做什麼</b>。</div>
+  <div class="wish">祝大家學習順利，Megacode 一次通過！</div>
+  <div class="notes">回到第 2 頁的問題：只要在臨床工作就可能遇到突發狀況。請學員課後實際去找最近的 AED 與急救車位置，是最便宜、最有效的「第一步」。最後一句作為收尾，接著進入下一堂。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">參考資料</div>
+  <h2>參考資料 <small>點擊「連結 ↗」開啟原文</small></h2><div class="rule" style="margin-bottom:18px"></div>
+  <ul class="refs"><li><span class="tag ok" style="vertical-align:1px;margin-right:8px">指引</span>2025 AHA Guidelines for CPR and ECC（各 Part 全文）。<a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines" target="_blank" rel="noopener">連結 ↗</a></li><li><span class="tag ok" style="vertical-align:1px;margin-right:8px">指引</span>Part 4: Systems of Care. <i>Circulation</i> 2025;152(suppl 2):S353–S384. <a href="https://doi.org/10.1161/CIR.0000000000001378" target="_blank" rel="noopener">連結 ↗</a></li><li><span class="tag ok" style="vertical-align:1px;margin-right:8px">指引</span>Part 9: Adult Advanced Life Support. <i>Circulation</i> 2025;152(16 suppl 2):S538–S577. <a href="https://doi.org/10.1161/CIR.0000000000001376" target="_blank" rel="noopener">連結 ↗</a></li><li><span class="tag ok" style="vertical-align:1px;margin-right:8px">法規</span>醫師法第 21 條；醫療法第 60 條；安寧緩和醫療條例第 3、6-1、7 條；緊急醫療救護法第 14-2、29 條（全國法規資料庫）。消防署《消防機關救護紀錄表填寫作業原則》現場死亡定義。 <a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0020066" target="_blank" rel="noopener">連結 ↗</a></li><li><span class="tag ok" style="vertical-align:1px;margin-right:8px">聲明</span>National Association of EMS Physicians. Termination of resuscitation in nontraumatic cardiopulmonary arrest. <i>Prehosp Emerg Care</i> 2011;15:542. <a href="https://doi.org/10.3109/10903127.2011.598621" target="_blank" rel="noopener">連結 ↗</a></li><li><span class="tag ok" style="vertical-align:1px;margin-right:8px">研究</span>Morrison LJ, Visentin LM, Kiss A, et al. Validation of a rule for termination of resuscitation in out-of-hospital cardiac arrest. <i>N Engl J Med</i> 2006;355:478–487. <a href="https://doi.org/10.1056/NEJMoa052620" target="_blank" rel="noopener">連結 ↗</a></li><li><span class="tag ok" style="vertical-align:1px;margin-right:8px">研究</span>Dane FC, Russell-Lindgren KS, Parish DC, et al. In-hospital resuscitation: association between ACLS training and survival to discharge. <i>Resuscitation</i> 2000;47(1):83–87. <a href="https://doi.org/10.1016/s0300-9572(00)00210-0" target="_blank" rel="noopener">連結 ↗</a></li><li><span class="tag ok" style="vertical-align:1px;margin-right:8px">研究</span>Moretti MA, Cesar LAM, Nusbacher A, et al. Advanced cardiac life support training improves long-term survival from in-hospital cardiac arrest. <i>Resuscitation</i> 2007;72(3):458–465. <a href="https://doi.org/10.1016/j.resuscitation.2006.06.039" target="_blank" rel="noopener">連結 ↗</a></li><li><span class="tag ok" style="vertical-align:1px;margin-right:8px">研究</span>Lowenstein SR, Hansbrough JF, Libby LS, et al. Cardiopulmonary resuscitation by medical and surgical house-officers. <i>Lancet</i> 1981;2(8248):679–681. <a href="https://doi.org/10.1016/s0140-6736(81)91008-4" target="_blank" rel="noopener">連結 ↗</a></li></ul>
+  <div class="callout" style="margin-top:20px;font-size:18px;padding:10px 18px"><span class="h">使用聲明</span>重點步驟依 2025 AHA 指引以自己的文字整理，官方流程圖請見各頁連結；心電圖為教學示意動畫。本投影片供教學使用，不能取代 AHA 官方課程；臨床處置請依病人狀況與院內規範。© 2026 懷顥，內容以 CC BY-NC-SA 4.0 授權。</div>
+</section>
+
+</div></div>
+
+<div id="bar"></div>
+<div id="help">← → 翻頁 · F 全螢幕 · N 備註 · E 播放心電圖 · P 列印</div>
+<div id="notes"></div>
+<nav id="mnav"><button id="mprev" aria-label="上一頁">‹</button><div class="mid"><span id="mpg"></span><button class="nb" id="mnotes">備註</button></div><button id="mnext" aria-label="下一頁">›</button></nav>
+
+<script src="../shared/flow.js"></script>
+<script>
+/* 圖 2-1 系統性評估處置 */
+flow("f21",[
+ {x:470,y:10,w:500,h:120,t:"叫叫 CAB\n叫：拍肩呼叫｜叫：求救、拿 AED\n同時看呼吸、摸脈搏（≤ 10 秒）",k:"navy",fs:21},
+ {x:570,y:170,w:300,h:80,t:"有脈搏嗎？",k:"dec",fs:24},
+ {x:40,y:290,w:400,h:110,t:"活人：ABCDE 評估\nO₂ · IV · Monitor · Vital signs",k:"main",fs:21},
+ {x:40,y:435,w:400,h:85,t:"穩定嗎？\n昏 · 痛 · 喘 · 休克 · 低血壓",k:"dec",fs:20},
+ {x:40,y:555,w:190,h:80,t:"不穩定\n立即電擊 / 節律器",k:"end",fs:18},
+ {x:250,y:555,w:190,h:80,t:"穩定\n12 導程、找原因",k:"main",fs:18},
+ {x:1000,y:290,w:400,h:110,t:"死人：Primary CABD\nC 壓胸 · A 呼吸道\nB 通氣 · D 去顫",k:"end",fs:20},
+ {x:1000,y:435,w:400,h:200,t:"Secondary ABCD\nA 進階呼吸道\nB 確認管位、波形 ETCO₂\nC IV / IO、藥物、看心律\nD 鑑別診斷 5H5T",k:"key",fs:20},
+ {x:500,y:330,w:440,h:110,t:"ROSC → 回到活人路線\n失去脈搏 → 改走死人路線",k:"note",fs:20}
+],[
+ {p:[[720,130],[720,170]]},
+ {p:[[570,210],[240,210],[240,290]],l:"有：活人",lx:400,ly:196},
+ {p:[[870,210],[1200,210],[1200,290]],l:"沒有：死人",lx:1035,ly:196},
+ {p:[[240,400],[240,435]]},
+ {p:[[135,520],[135,555]]},
+ {p:[[345,520],[345,555]]},
+ {p:[[1200,400],[1200,435]]}
+]);
+</script>
+<script src="../shared/deck.js"></script>
+<script src="../shared/ecg.js"></script>
+</body>
+</html>

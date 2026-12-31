@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>心搏過速｜ACLS 教學投影片（依 2025 AHA 指引）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/deck.css">
+<style>
+/* ---------- chapter 7 components ---------- */
+.ecgbox{border-radius:12px;overflow:hidden;border:1px solid #1e2a40}
+.ecgbox canvas{display:block}
+.title .ekg-live{position:absolute;left:0;right:0;top:600px;opacity:.95}
+.title .ekg-live .ecgbox{border:0;border-radius:0}
+.toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.toc-item{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:16px;align-items:baseline;background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--navy);border-radius:14px;padding:14px 22px;color:var(--ink);text-decoration:none;transition:border-color .15s}
+.toc-item:hover{border-color:var(--red)}
+.toc-no{grid-row:1/3;font:700 36px var(--mono);color:var(--red);min-width:2.2ch}
+.toc-t{font-weight:900;font-size:24px;color:var(--navy)}
+.toc-d{color:var(--muted);font-size:18px;line-height:1.4;margin-top:2px}
+.k5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.k5 .k{background:var(--paper);border:1px solid var(--line);border-top:8px solid var(--red);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px;min-height:170px}
+.k5 .k span{font:900 40px var(--font);color:var(--red);line-height:1}.k5 .k b{font-size:26px;color:var(--navy)}.k5 .k em{font-style:normal;font-size:18px;color:var(--muted);line-height:1.45}
+.btn{display:inline-block;background:var(--red);color:#fff;font:700 24px var(--font);padding:12px 28px;border-radius:10px;text-decoration:none}
+.btn.ghost{background:var(--paper);color:var(--navy);border:2px solid var(--navy)}
+.ans .ck{list-style:none;margin:6px 0 0;padding:0}.ans .ck li{position:relative;padding:4px 6px 4px 28px;margin-bottom:5px;border-radius:8px;background:#f3f1ec;cursor:pointer;font-size:19px;line-height:1.4}.ans .ck li:before{content:"☐";position:absolute;left:7px;top:4px}.ans .ck li.done{background:#e3f4ea;color:#2f6b46}.ans .ck li.done:before{content:"☑"}
+/* 2x2 classification */
+.quad{display:grid;grid-template-columns:150px 1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:12px}
+.quad .hd{font:700 22px var(--font);color:#fff;background:var(--navy);border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px}
+.quad .hd.v{writing-mode:horizontal-tb}
+.quad .q{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 18px}
+.quad .q.w{border-left:8px solid var(--red)}.quad .q.n{border-left:8px solid var(--teal)}
+.quad .q li{font-size:20px;line-height:1.45}
+.quad .q .ecgbox{margin-bottom:8px}
+/* energy table */
+.joule{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.joule .j{background:var(--paper);border:1px solid var(--line);border-top:8px solid var(--navy);border-radius:14px;padding:16px;text-align:center;display:flex;flex-direction:column;gap:6px}
+.joule .j b{font-size:22px;color:var(--navy);line-height:1.3}
+.joule .j>span{font:700 50px var(--mono);color:var(--red);line-height:1.1}
+.joule .j em{font-style:normal;font-size:17px;color:var(--muted)}
+.joule .j.def{border-top-color:var(--red);background:var(--red-soft)}
+.joule .j.def>span{font-size:30px}
+body.m .toc,body.m .k5,body.m .joule{grid-template-columns:1fr}
+body.m .quad{grid-template-columns:1fr}body.m .quad .hd.c{display:none}
+body.m .title .ekg-live{position:relative;top:auto;margin-top:30px}
+.ksl{list-style:none;counter-reset:k;margin:0;padding:0}
+.ksl li{counter-increment:k;position:relative;padding:9px 14px 9px 60px;margin:0 0 9px;background:var(--paper);border:1px solid var(--line);border-radius:12px;font-size:21px;line-height:1.45}
+.ksl li:before{content:counter(k);position:absolute;left:14px;top:9px;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font:700 18px var(--mono);display:flex;align-items:center;justify-content:center}
+.ksl li.r:before{background:var(--red)}.ksl li.t:before{background:var(--teal)}
+.ksl.sm li{font-size:19px;padding:7px 12px 7px 54px;margin-bottom:7px}.ksl.sm li:before{width:28px;height:28px;font-size:16px;top:7px;left:12px}
+a.ofc{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<div id="stage"><div id="deck">
+
+<!-- ============ TITLE ============ -->
+<section class="slide title">
+  <div class="ekg-live"><div class="ecgbox"><canvas class="ecg" data-r="psvt" data-h="150" data-sec="6" data-hr="180" data-lead=" " data-autoplay></canvas></div></div>
+  <div class="inner">
+    <div class="kicker">ACLS · 心搏過速</div>
+    <h1>有症狀的心搏過速<br><span style="font-size:58px;font-weight:500;color:#c8d3ea">Symptomatic Tachycardia</span></h1>
+    <p class="sub" style="margin-top:28px;font-size:30px;color:#fff;font-weight:700">講師：台北市立聯合醫院陽明院區　急診主治醫師 懷顥</p>
+    <p class="sub" style="font-size:18px;color:#c8d3ea;margin-top:6px">個人教學資料，不代表任職機構立場</p>
+  </div>
+  <div class="meta">依 2025 AHA CPR &amp; ECC 指引<br>操作：← → 翻頁 · F 全螢幕 · N 講者備註 · E 播放 / 暫停心電圖</div>
+  <div class="notes">開場：心搏過速只要問三個問題：穩不穩定？QRS 寬還是窄？規則還是不規則？三個答案就決定走哪一條路。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Contents · 目錄</div><h2>學習目標與目錄</h2><div class="rule"></div>
+  <div class="cols c2" style="gap:24px;align-items:start">
+    <div><div class="card navy"><h3>學完這個單元，你能</h3><ul class="dots sm"><li>分辨心跳快是<b>原因</b>還是<b>代償</b></li><li>不穩定時正確執行<b>同步整流</b></li><li>規則窄 QRS：迷走神經刺激、<b>adenosine</b></li><li>規則寬 QRS：<b>先當 VT</b>，不用 CCB</li><li>處理 AF / AFL 與多型 VT</li></ul></div>
+      <p style="margin-top:16px;font-size:19px;line-height:1.9" class="muted">建議等級：<span class="cor c1">1</span> 建議　<span class="cor c2a">2a</span> 合理<br><span class="cor c2b">2b</span> 可考慮　<span class="cor c3">3</span> 無益／有害<br>點選右側章節可直接跳頁</p></div>
+    <div class="toc" style="grid-template-columns:1fr"><a class="toc-item" data-key="評估 · 原因還是代償" href="#"><span class="toc-no"></span><span class="toc-t">評估</span><span class="toc-d">原因還是代償 → 不穩定 → 分類 → 流程圖</span></a><a class="toc-item" data-key="同步整流 · 能量與 SYNC" href="#"><span class="toc-no"></span><span class="toc-t">同步整流</span><span class="toc-d">能量、鎮靜、SYNC</span></a><a class="toc-item" data-key="規則窄 · 迷走神經刺激與 Adenosine" href="#"><span class="toc-no"></span><span class="toc-t">規則 QRS</span><span class="toc-d">窄：迷走神經刺激 → adenosine；寬：先當 VT</span></a><a class="toc-item" data-key="心房 · AF / AFL" href="#"><span class="toc-no"></span><span class="toc-t">不規則與多型</span><span class="toc-d">AF / AFL → 多型 VT</span></a><a class="toc-item" data-key="練習 · 情境練習" href="#"><span class="toc-no"></span><span class="toc-t">練習</span><span class="toc-d">情境練習 → Megacode → 重點回顧</span></a></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">評估 · 原因還是代償</div>
+  <h2>心跳快：是原因，還是代償？</h2><div class="rule" style="margin-bottom:18px"></div>
+  <div class="cols c2" style="gap:26px">
+    <div class="card red"><h3>代償：敗血性休克的竇性心搏過速</h3>
+      <div class="ecgbox" style="margin:6px 0 12px"><canvas class="ecg" data-r="st" data-h="130" data-sec="6" data-hr="125" data-label="BP 78/40　發燒、冒冷汗"></canvas></div>
+      <ul class="dots sm"><li>病人不穩定，但心跳快是在<b>代償</b></li><li><b>治療原因</b>：缺氧、休克、發燒、疼痛、脫水</li><li><b>不電擊、不壓心率</b>：整流無效，壓下來反而有害</li></ul></div>
+    <div class="card teal"><h3>原因：穩定的 PSVT</h3>
+      <div class="ecgbox" style="margin:6px 0 12px"><canvas class="ecg" data-r="psvt" data-h="130" data-sec="6" data-hr="180" data-label="BP 126/80　只有心悸"></canvas></div>
+      <ul class="dots sm"><li>心律本身就是問題 → <b>治療心律</b></li><li>沒有昏痛喘休克低血壓 → 穩定</li><li>有時間做 12 導程、迷走神經刺激、adenosine</li></ul></div>
+  </div>
+  <div class="cols c2" style="gap:26px;margin-top:18px">
+    <div class="callout red"><span class="h">&gt; 100 定義 · ≥ 150 流程圖起點</span>&gt; 100 次/分就叫心搏過速；但心律本身造成症狀多在 <b>≥ 150</b>，&lt; 150 通常是續發，除非心室功能不良。</div>
+    <div class="callout"><span class="h">像不像竇性？</span>竇性上限約 <b>220 − 年齡</b>。80 歲心率 170 → 想 AFL 2：1 或 PSVT。</div>
+  </div>
+  <div class="notes">先問學員：心率 180 一定比 125 危險嗎？左邊：敗血性休克的竇性心搏過速，心跳快是生理代償，同步整流無效，壓低心率反而降低心輸出。右邊：心率 180 的 PSVT，病人只有心悸、血壓正常，是穩定的。> 100 次/分是心搏過速；流程圖從 ≥ 150 開始，因為心律本身造成症狀多在這個範圍。竇性上限約 220 − 年齡。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">評估 · 危險徵候</div>
+  <h2>不穩定：昏痛喘休克低血壓 → 立即同步整流</h2><div class="rule" style="margin-bottom:22px"></div>
+  <div class="k5">
+    <div class="k"><span>昏</span><b>急性意識改變</b><em>嗜睡、混亂</em></div>
+    <div class="k"><span>痛</span><b>缺血性胸痛</b><em>胸口不適</em></div>
+    <div class="k"><span>喘</span><b>急性心衰竭</b><em>肺水腫、喘</em></div>
+    <div class="k"><span>休克</span><b>休克徵象</b><em>冰冷、冒冷汗、尿少</em></div>
+    <div class="k"><span>低血壓</span><b>低血壓</b><em>灌流不足</em></div>
+  </div>
+  <div class="callout red" style="margin-top:24px"><span class="h">判斷</span>給氧、支持呼吸道與通氣後<b>仍持續</b>，且認為是<b>心搏過速造成</b> → 立即同步整流 <span class="cor c1">1</span>；清醒病人考慮先鎮靜。</div>
+  <div class="notes">口訣「昏痛喘休克低血壓」，和心搏過緩完全一樣。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">評估 · 分類</div>
+  <h2>分類：寬 / 窄 × 規則 / 不規則</h2><div class="rule" style="margin-bottom:14px"></div>
+  <div class="quad">
+    <div></div><div class="hd c">窄 QRS（&lt; 0.12 秒）</div><div class="hd c">寬 QRS（≥ 0.12 秒）</div>
+    <div class="hd v">規則</div>
+    <div class="q n"><div class="ecgbox"><canvas class="ecg" data-r="psvt" data-h="70" data-sec="5" data-hr="180" data-lead=" "></canvas></div><ul class="dots sm"><li><b>PSVT</b></li><li>→ 迷走神經刺激、adenosine</li></ul></div>
+    <div class="q w"><div class="ecgbox"><canvas class="ecg" data-r="vt" data-h="70" data-sec="5" data-hr="180" data-lead=" "></canvas></div><ul class="dots sm"><li><b>單型 VT</b>（分不出來先當 VT）</li><li>→ amiodarone；不用 CCB</li></ul></div>
+    <div class="hd v">不規則</div>
+    <div class="q n"><div class="ecgbox"><canvas class="ecg" data-r="af_irr" data-h="70" data-sec="5" data-hr="135" data-lead=" "></canvas></div><ul class="dots sm"><li><b>心房顫動 AF</b>、心房撲動 AFL</li><li>→ 控制速率；不穩定 → 整流</li></ul></div>
+    <div class="q w"><div class="ecgbox"><canvas class="ecg" data-r="tdp" data-h="70" data-sec="5" data-hr="255" data-lead=" "></canvas></div><ul class="dots sm"><li><b>多型 VT</b>、早激發型 AF</li><li>→ 電擊</li></ul></div>
+  </div>
+  <div class="callout ok" style="margin-top:12px;font-size:21px;padding:10px 20px"><span class="h">ACLS 不要求</span>床邊不必先認出是哪一種心律：分出<b>穩不穩定、寬或窄、規則或不規則</b>，就足以決定下一步；細分留給 12 導程與會診專家。</div>
+  <div class="notes">ACLS 流程圖刻意不強制區分複雜的特定心律，每格只放最常見、處置不同的代表。心房撲動放在 AF 那一格，因為處置跟 AF 一樣（控制速率、整流、抗凝）；AFL 2：1 雖然規則、心率常剛好 150，看得出鋸齒波就照 AF / AFL 處理，不走 PSVT 的迷走神經刺激、adenosine。完整分類（參考）：規則窄：竇性、PSVT（AVNRT、AVRT）、心房撲動固定傳導、心房心搏過速、房室結心搏過速。規則寬：單型 VT、SVT 合併變異傳導、早激發型心搏過速、心室節律器心律。不規則窄：AF、MAT、心房撲動可變傳導。不規則寬：AF 合併變異傳導、早激發型 AF、多型 VT / TdP。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">流程 · 流程圖</div>
+  <h2>有脈搏心搏過速：重點步驟</h2><div class="rule" style="margin-bottom:14px"></div>
+  <div class="cols" style="grid-template-columns:1.45fr 1fr;gap:26px;align-items:start"><div><ol class="ksl"><li>心率一般 <b>≥ 150</b>，而且是<b>心律本身</b>造成問題（不是代償）</li><li>支持：<b>O₂、IV、Monitor、Vital signs、12 導程</b></li><li class="r"><b>不穩定</b>（昏、痛、喘、休克、低血壓）→ <b>同步整流</b></li><li>穩定 → 看 <b>QRS 寬窄</b>（≥ 0.12 秒為寬）</li><li class="t"><b>寬</b>：抗心律不整藥（amiodarone 150 mg IV 10 分鐘），或同步整流；會診</li><li class="t"><b>窄、規則</b>：迷走神經刺激 → <b>adenosine</b></li><li class="t"><b>窄、不規則</b>（多為 AF）：控制心率</li></ol></div><div><div class="callout red"><span class="h">Adenosine</span>只用在<b>規則</b>的窄 QRS（寬 QRS 須規則、單型才考慮）；不可因此延誤電擊</div><div class="callout" style="margin-top:14px"><span class="h">無效時</span>會診、重新找原因，考慮同步整流</div><div class="callout" style="margin-top:14px;font-size:19px"><span class="h">官方流程圖</span><a class="ofc" href="https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-Tachycardia-250514.pdf" target="_blank" rel="noopener">Adult Tachyarrhythmia With a Pulse（PDF） ↗</a>　<a class="ofc" href="https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-Electrical-Cardioversion-250514.pdf" target="_blank" rel="noopener">Electrical Cardioversion（PDF） ↗</a></div></div></div>
+  <div class="notes">依 2025 AHA 有脈搏心搏過速建議整理。先問是不是心律本身造成的問題：發燒、敗血症、脫水造成的代償性竇性心搏過速要處理原因，不是壓心率。不穩定就同步整流；規則窄 QRS 可先試 adenosine，但不可延誤電擊。穩定再分寬窄：寬的用抗心律不整藥或同步整流並會診；窄而規則先迷走神經刺激再 adenosine；不規則多為 AF，以控速為主。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">同步整流 · 能量與 SYNC</div>
+  <h2>同步整流：能量、鎮靜、記得按 SYNC</h2><div class="rule" style="margin-bottom:14px"></div>
+  <div class="joule">
+    <div class="j"><b>心房顫動<br>AF</b><span>≥ 200 J</span><em>失敗則增加</em></div>
+    <div class="j"><b>心房撲動<br>AFL</b><span>200 J</span><em>200 J</em></div>
+    <div class="j"><b>窄 QRS<br>心搏過速</b><span>100 J</span><em>失敗則增加</em></div>
+    <div class="j"><b>單型 VT</b><span>100 J</span><em>失敗則增加</em></div>
+    <div class="j def"><b>多型 VT</b><span>非同步<br>高能量</span><em>＝ 去顫</em></div>
+  </div>
+  <div class="ecgbox" style="margin-top:16px"><canvas class="ecg" data-r="vt" data-h="120" data-sec="6" data-hr="180" data-sync data-label="SYNC 開啟：每個 QRS 上都有標記，放電對準 QRS、避開 T 波"></canvas></div>
+  <div class="cols c3" style="gap:18px;margin-top:16px">
+    <div class="card navy"><h3>整流前</h3><ul class="dots sm"><li>清醒病人<b>先鎮靜</b>，極度不穩定勿延後</li><li>備好抽吸、氧氣、呼吸道器材</li></ul></div>
+    <div class="card teal"><h3>操作</h3><ul class="dots sm"><li>按 <b>SYNC</b>，確認 QRS 有標記</li><li>選能量 → 充電 → 喊「大家離開」→ <b>按住</b>放電</li><li>電擊後可能要<b>重新按 SYNC</b></li></ul></div>
+    <div class="card red"><h3>不按 SYNC</h3><ul class="dots sm"><li>無脈搏 VF / VT</li><li><b>多型 VT</b>：非同步高能量 <span class="cor c1">1</span></li></ul></div>
+  </div>
+  <div class="notes">2025 AHA：雙相波同步整流 AF 起始能量至少 200 J（2a），AFL 起始 200 J（2b），窄 QRS 與單型 VT 起始約 100 J，失敗再增加；實際以各廠牌建議為準。同步整流時按住放電鍵，機器會等到下一個 QRS 才放電，有一點延遲是正常的。常見錯誤：整流後機器跳回非同步、下一次變成非同步電擊；多型 VT 一直按同步、機器找不到 QRS 不放電。電擊落在 T 波可能誘發 VF，所以有脈搏時要同步。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">規則窄 · 迷走神經刺激與 Adenosine</div>
+  <h2>規則窄 QRS：迷走神經刺激 → adenosine <span class="cor c1">1</span></h2><div class="rule" style="margin-bottom:14px"></div>
+  <div class="cols c2" style="gap:20px">
+    <div class="ecgbox"><canvas class="ecg" data-r="psvt_conv" data-h="130" data-sec="10" data-hr="180" data-hrseq="0:180,4.8:---,6.9:71" data-evt="3.2:Adenosine" data-label="PSVT：終止，轉回竇性"></canvas></div>
+    <div class="ecgbox"><canvas class="ecg" data-r="afl_reveal" data-h="130" data-sec="8" data-hr="150" data-hrseq="0:150,3.8:---,6.9:150" data-evt="2:Adenosine" data-label="露出鋸齒波 → 其實是 AFL"></canvas></div>
+  </div>
+  <div class="cols c3" style="gap:18px;margin-top:16px">
+    <div class="card teal"><h3>① 改良式 Valsalva</h3><ul class="dots sm"><li>半坐臥，用力吹 <b>15 秒</b></li><li>吹完<b>立刻平躺、抬腿</b></li><li>成功率比標準 Valsalva 高</li></ul></div>
+    <div class="card navy"><h3>② Adenosine</h3><ul class="dots sm"><li><span class="dose">6 mg</span> 由<b>右前肘</b>快推</li><li>立刻用 <b>20 mL</b> 生理食鹽水沖</li><li>無效 → <span class="dose">12 mg</span></li></ul></div>
+    <div class="card red"><h3>注意</h3><ul class="dots sm"><li>先告訴病人會不舒服幾秒</li><li><b>氣喘</b>、<b>AF＋WPW</b> 不用</li><li>備好去顫器、記錄心電圖</li></ul></div>
+  </div>
+  <div class="notes">2025 AHA：迷走神經刺激與 adenosine 都是規則窄 QRS 心搏過速急性治療的 Class 1。改良式 Valsalva（REVERT 試驗，Lancet 2015）：半坐臥對著針筒用力吹約 40 mmHg、15 秒，吹完立刻平躺、被動抬腿 45° 約 15 秒，轉回竇性的比例 43%，標準做法 17%。頸動脈竇按摩：有頸動脈粥狀硬化者可能誘發中風，只做單側。Adenosine 也有診斷角色：右邊的規則窄 QRS 150，推了 adenosine 露出鋸齒波，原來是心房撲動 2：1，就改走 AF / AFL 處置。服用 dipyridamole、carbamazepine、心臟移植或中心靜脈給藥時要減量（從 3 mg 開始）；theophylline、caffeine 會拮抗。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">規則窄 · CCB 與 β-blocker</div>
+  <h2>使用 CCB 或 β-blocker 的時機</h2><div class="rule" style="margin-bottom:16px"></div>
+  <p style="font-size:21px;margin:0 0 12px">什麼時候用：<b>adenosine 無效</b>、轉回竇性後<b>復發</b>、或其他 SVT 需要<b>控制心室速率</b></p>
+  <table class="tight">
+    <tr><th style="width:22%">藥物</th><th>劑量</th></tr>
+    <tr><td><b>Diltiazem</b></td><td class="dose">15–20 mg（0.25 mg/kg）IV 2 分鐘；15 分鐘後可 20–25 mg（0.35 mg/kg）；維持 5–10 mg/h</td></tr>
+        <tr><td><b>Metoprolol</b></td><td class="dose">2.5–5 mg IV 2 分鐘，最多 3 劑</td></tr>
+  </table>
+  <div class="callout red" style="margin-top:16px"><span class="h">注意與禁忌</span><ul class="dots sm" style="margin:0"><li>CCB 只用於<b>窄 QRS</b>；不要合併 CCB ＋ β-blocker（嚴重心搏過緩）</li><li>失代償心衰竭、LV 功能不良：不用 diltiazem、verapamil、IV β-blocker <span class="cor c3">3 有害</span></li><li>早激發（WPW）合併 AF / AFL：房室結阻斷劑禁忌，可能誘發 VF</li></ul></div>
+  <div class="notes">2025 AHA：diltiazem、verapamil 用於 PSVT 為 2a；AF 速率控制 β-blocker 或非雙氫吡啶類 CCB 為 Class 1（無早激發）。Verapamil 2.5–5 mg IV 2 分鐘，每 15–30 分鐘 5–10 mg，總量 20 mg。β-blocker 副作用：心搏過緩、傳導延遲、低血壓。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">規則寬 · 先當 VT</div>
+  <h2>規則寬 QRS：分不出來，先當 VT</h2><div class="rule" style="margin-bottom:16px"></div>
+  <div class="ecgbox"><canvas class="ecg" data-r="vt" data-h="130" data-sec="6" data-hr="180" data-label="規則、單型寬 QRS"></canvas></div>
+  <div class="cols c3" style="gap:18px;margin-top:16px">
+    <div class="card red"><h3>不穩定</h3><ul class="dots sm"><li>當 <b>VT</b>，立即<b>同步整流</b> <span class="cor c1">1</span></li><li>不要為了用藥延誤</li></ul></div>
+    <div class="card navy"><h3>穩定</h3><ul class="dots sm"><li>儘早 <b>12 導程</b>、會診</li><li>穩定、規則、單型：可試 <b>adenosine</b> 鑑別 <span class="cor c2b">2b</span></li><li>藥物：<b>amiodarone</b>（下頁）</li></ul></div>
+    <div class="card amber"><h3>不要給</h3><ul class="dots sm"><li><b>Verapamil、diltiazem</b> <span class="cor c3">3 有害</span></li><li>其實是 VT → 嚴重低血壓、休克</li></ul></div>
+  </div>
+  <div class="notes">寬 QRS（≥ 0.12 秒）的可能：VT、SVT 合併變異傳導、早激發型心搏過速、心室節律器心律。分不出來時先當 VT 比較安全：把 VT 當 SVT 給 verapamil 可能造成嚴重低血壓甚至心臟停止；把 SVT 當 VT 治療通常不會出大事。2025 AHA：穩定、規則、單型寬 QRS 可考慮 adenosine 治療或診斷（2b）；不穩定、不規則或多型不給 adenosine（3: 有害）；除非已知是心室上來源，寬 QRS 不給 verapamil、diltiazem（3: 有害）。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">規則寬 · 抗心律不整藥物</div>
+  <h2>穩定單型 VT：amiodarone 為主</h2><div class="rule" style="margin-bottom:18px"></div>
+  <div class="cols c46" style="gap:24px;align-items:start">
+    <div class="card navy"><h3>Amiodarone</h3><div class="dose" style="font-size:30px;line-height:1.5;margin:6px 0 10px">150 mg IV 10 分鐘<br>可重複</div><ul class="dots sm"><li>維持：1 mg/min × 6 h → 0.5 mg/min × 18 h</li><li>每天最多 2.2 g；推太快會低血壓</li><li>冠心症、心室功能不良也可用</li></ul></div>
+    <div>
+      <div class="card amber"><h3>其他選項</h3><ul class="dots sm"><li><b>Lidocaine</b> 1–1.5 mg/kg</li><li>Procainamide、sotalol 也是選項</li></ul></div>
+      <div class="callout ok" style="margin-top:16px"><span class="h">藥物無效或變不穩定</span><b>同步整流</b> <span class="cor c1">1</span>，會診專家。</div>
+    </div>
+  </div>
+  <div class="notes">2025 AHA：amiodarone、procainamide 或 sotalol 都是可考慮（2b），沒有優劣排序。Lidocaine 每 5–10 分鐘 0.5–0.75 mg/kg，最多 3 mg/kg。藥物無效或任何時候變不穩定，就同步整流。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">心房 · AF / AFL</div>
+  <h2>AF / AFL 合併快速心室反應</h2><div class="rule" style="margin-bottom:16px"></div>
+  <div class="cols c2" style="gap:20px">
+    <div class="ecgbox"><canvas class="ecg" data-r="af_rvr" data-h="120" data-sec="6" data-hr="135" data-label="AF 合併 RVR"></canvas></div>
+    <div class="ecgbox"><canvas class="ecg" data-r="afl21" data-h="120" data-sec="6" data-hr="150" data-label="AFL 2：1"></canvas></div>
+  </div>
+  <div class="cols c3" style="gap:18px;margin-top:16px">
+    <div class="card red"><h3>不穩定</h3><ul class="dots sm"><li>立即<b>同步整流</b> <span class="cor c1">1</span>：AF ≥ 200 J、AFL 200 J</li><li>可行時先鎮靜，考慮 heparin</li></ul></div>
+    <div class="card navy"><h3>穩定：控制速率 <span class="cor c1">1</span></h3><ul class="dots sm"><li><b>AFL 處置同 AF</b>，不走 PSVT 流程</li><li><b>diltiazem</b> 或 <b>metoprolol</b>（劑量見規則窄）</li><li>心衰竭：<b>不用</b> diltiazem、verapamil、IV β-blocker <span class="cor c3">3</span> → 改 <b>amiodarone</b> 或 digoxin</li></ul></div>
+    <div class="card amber"><h3>超過 48 小時</h3><ul class="dots sm"><li>血栓風險增加</li><li>除非不穩定，<b>不急著整流</b></li><li>先抗凝，會診心臟科</li></ul></div>
+  </div>
+  <div class="callout red" style="margin-top:14px;font-size:19px"><span class="h">不規則、非常快、寬且形狀多變</span>想到<b>早激發型 AF（WPW）</b> → 同步整流；不給 adenosine、CCB、β-blocker、digoxin、IV amiodarone <span class="cor c3">3 有害</span></div>
+  <div class="notes">AFL 2：1 心室率常常剛好 150，是「心率 150 的規則窄 QRS」要先想到的鑑別，處置跟 AF 一樣。速率控制：diltiazem 0.25 mg/kg IV 2 分鐘，或 metoprolol 2.5–5 mg IV；心衰竭改 amiodarone 或 digoxin。超過 48 小時：先抗凝，會診心臟科再決定整流。早激發型 AF：心房衝動同時經房室結和副傳導路徑下傳，阻斷房室結會讓衝動全走副傳導路徑，心室更快，可能變 VF，所以房室結阻斷劑和 IV amiodarone 都不能給（2025 AHA 3: 有害）。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">不規則 · 多型 VT</div>
+  <h2>多型 VT：立即去顫，再看 QT</h2><div class="rule" style="margin-bottom:16px"></div>
+  <div class="cols c2" style="gap:20px">
+    <div class="ecgbox"><canvas class="ecg" data-r="tdp_sls" data-h="140" data-sec="10" data-hr="55" data-hrseq="0:55,4.5:255,8.6:55" data-label="TdP：長 QT ＋ 短-長-短起始"></canvas></div>
+    <div class="callout red"><span class="h">持續性多型 VT</span>一律視為不穩定，<b>立即非同步電擊</b> <span class="cor c1">1</span>，如同 VF 治療；延遲電擊會讓預後變差。</div>
+  </div>
+  <div class="cols c2" style="gap:22px;margin-top:18px">
+    <div class="card amber"><h3>竇性心律時 QT 延長 → TdP</h3><ul class="dots sm"><li>停止造成 QT 延長的藥物；矯正電解質（K、Mg）</li><li>反覆發作：<b>magnesium 1–2 g IV 15 分鐘</b></li></ul></div>
+    <div class="card navy"><h3>QT 正常：不是 TdP 的多型 VT</h3><ul class="dots sm"><li>病人有脈搏，不是 VF</li><li>反覆發作：IV <b>amiodarone</b> 或 <b>lidocaine</b></li><li>想到<b>心肌缺血</b>：β-blocker、心導管打通血管</li><li>常規 magnesium <span class="cor c3">3 無益</span></li></ul></div>
+  </div>
+  <div class="notes">TdP 一定是多型 VT，但多型 VT 不一定是 TdP，要看竇性心律時有沒有 QT 延長。2025 AHA：QT 正常的多型 VT 常規給鎂無益（3）。TdP 情境（可口述）：服用多種 QT 延長藥物、腹瀉、K 2.8、QTc 610 ms → 去顫、magnesium、停藥、補鉀。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">練習 · 情境練習</div>
+  <h2>情境練習：Case 1</h2><div class="rule" style="margin-bottom:18px"></div><style>
+.qa{display:flex;flex-direction:column;gap:10px}
+.qa .reveal{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--navy);border-radius:10px;padding:10px 16px}
+.qa .reveal .q{font-weight:700;font-size:22px;color:var(--navy)}
+.qa .reveal .hint{float:right}
+.qa .reveal .ans{font-size:20px;line-height:1.5;margin-top:4px}
+.qa .reveal.shown{border-left-color:var(--red)}
+</style>
+  <div class="cols c46" style="gap:26px;align-items:start">
+    <div class="card teal"><div class="ecgbox"><canvas class="ecg" data-r="psvt" data-h="130" data-sec="6" data-hr="180" data-lead=" "></canvas></div><p style="font-size:22px;margin-top:14px;line-height:1.55">32 歲女性突然心悸 30 分鐘。BP 118/76，意識清楚、無胸痛。</p></div>
+    <div class="qa"><div class="reveal"><span class="hint">▶ 點擊</span><div class="q">穩定嗎？</div><div class="ans"><b>穩定</b>：沒有昏痛喘休克低血壓</div></div><div class="reveal"><span class="hint">▶ 點擊</span><div class="q">心律？</div><div class="ans">規則窄 QRS → <b>PSVT</b></div></div><div class="reveal"><span class="hint">▶ 點擊</span><div class="q">第一步處置？</div><div class="ans">O₂（SpO₂ 低才給）· IV · Monitor · EKG</div></div><div class="reveal"><span class="hint">▶ 點擊</span><div class="q">第一線處置？</div><div class="ans"><b>迷走神經刺激</b>，如改良式 Valsalva → <b>adenosine 6 mg</b> 快推＋沖洗 → 12 mg</div></div><div class="reveal"><span class="hint">▶ 點擊</span><div class="q">仍無效或復發？</div><div class="ans"><b>diltiazem</b> 或 <b>verapamil</b>（或 β-blocker）</div></div></div>
+  </div>
+  <div class="notes">一題一題掀：先讓學員回答再點開。重點：穩定 PSVT 的順序是迷走神經刺激 → adenosine → 長效房室結阻斷劑。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">練習 · 情境練習 2</div>
+  <h2>情境練習：Case 2</h2><div class="rule" style="margin-bottom:18px"></div>
+  <div class="cols c46" style="gap:26px;align-items:start">
+    <div class="card red"><div class="ecgbox"><canvas class="ecg" data-r="vt" data-h="130" data-sec="6" data-hr="180" data-lead=" "></canvas></div><p style="font-size:22px;margin-top:14px;line-height:1.55">68 歲男性，陳舊性心肌梗塞。BP 72/40，意識混亂、冒冷汗，摸得到脈搏。</p></div>
+    <div class="qa"><div class="reveal"><span class="hint">▶ 點擊</span><div class="q">穩定嗎？</div><div class="ans"><b>不穩定</b>：低血壓＋意識改變</div></div><div class="reveal"><span class="hint">▶ 點擊</span><div class="q">心律？</div><div class="ans">規則寬 QRS → 當 <b>VT</b></div></div><div class="reveal"><span class="hint">▶ 點擊</span><div class="q">處置？</div><div class="ans">立即<b>同步整流 100 J</b>，可行時鎮靜，不可延誤</div></div><div class="reveal"><span class="hint">▶ 點擊</span><div class="q">可以先推 adenosine 嗎？</div><div class="ans"><b>不行</b>：不穩定寬 QRS <span class="cor c3">3</span></div></div><div class="reveal"><span class="hint">▶ 點擊</span><div class="q">整流後？</div><div class="ans">確認 <b>vital signs 與脈搏</b>；需要再整流時記得<b>重新按 SYNC</b>；考慮<b>抗心律不整藥物</b>、會診；失去脈搏 → 心臟停止流程</div></div></div>
+  </div>
+  <div class="notes">不穩定寬 QRS 一律先當 VT、立即同步整流。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">練習 · Megacode</div>
+  <h2>Megacode</h2><div class="rule" style="margin-bottom:12px"></div>
+  <style>
+#mcw .mc-stgs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:10px}
+#mcw .mc-stg{position:relative;min-height:400px;border-radius:14px;border:1px solid var(--line);background:var(--paper);overflow:hidden}
+#mcw .mc-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--navy);color:#fff;cursor:pointer;z-index:2;transition:opacity .25s}
+#mcw .mc-cover b{font-size:26px;color:#fff}#mcw .mc-cover span{font-size:16px;opacity:.7}
+#mcw .mc-stg.open .mc-cover{opacity:0;pointer-events:none}
+#mcw .mc-body{padding:12px 12px 8px}#mcw h4{margin:0 0 8px;font-size:20px;color:var(--navy)}
+#mcw .mc-sc{font-size:17px;line-height:1.45;margin:0 0 8px}
+#mcw .mc-rhy{display:block;width:100%;margin:0 0 10px;padding:8px 6px;border-radius:10px;border:2px dashed var(--red);background:#fff5f6;color:var(--red);font:700 19px 'Noto Sans TC',sans-serif;cursor:pointer}
+#mcw .mc-rhy em{display:none;font-style:normal}
+#mcw .mc-rhy.on{border-style:solid;background:#fff;color:var(--muted);border-color:var(--line);font-size:0}#mcw .mc-rhy.on em{display:inline;font-size:17px}
+#mcw .mc-tasks{list-style:none;margin:0;padding:0}
+#mcw .mc-tasks li{display:block;font-size:16px;line-height:1.35;padding:5px 6px 5px 28px;margin-bottom:5px;border-radius:8px;background:#f3f1ec;position:relative}
+#mcw .mc-tasks li.mc-tk{cursor:pointer}#mcw .mc-tasks li.mc-tk:before{content:"☐";position:absolute;left:8px;top:5px;font-size:17px}
+#mcw .mc-tasks li.mc-tk.done{background:#e3f4ea;color:#2f6b46}#mcw .mc-tasks li.mc-tk.done:before{content:"☑"}
+#mcw .mc-tasks li.mc-hid{background:none;padding:0}#mcw .mc-tasks li.mc-hid .mc-rhy{margin:0;font-size:17px}#mcw .mc-tasks li.mc-hid .mc-rhy.on{font-size:0}#mcw .mc-tasks li.mc-hid .mc-rhy.on em{font-size:17px}
+#mcw .mc-q{min-height:96px}
+#mcw .mc-showa{display:block;width:100%;margin:4px 0 8px;padding:6px;border-radius:10px;border:2px dashed var(--navy);background:#eef1f5;color:var(--navy);font:700 17px 'Noto Sans TC',sans-serif;cursor:pointer}
+#mcw .mc-a{display:none}#mcw .mc-stg.ans .mc-a{display:block}#mcw .mc-stg.ans .mc-showa{display:none}
+#mcw .mc-pulse{border-color:var(--navy);color:var(--navy);background:#eef1f5}
+#mcw .mc-pulse.on{background:var(--navy);color:#fff;border-color:var(--navy)}#mcw .mc-pulse.on em{font-size:18px}
+body.m #mcw > .ecgbox{position:sticky;top:0;z-index:3}body.m #mcw .mc-stgs{grid-template-columns:1fr}body.m #mcw .mc-stg{min-height:0}body.m #mcw .mc-stg:not(.open){height:90px}body.m #mcw .mc-q{min-height:0}
+@media (max-width:900px){#mcw .mc-stgs{grid-template-columns:1fr}#mcw .mc-stg{min-height:0}#mcw .mc-stg:not(.open){height:90px}#mcw .mc-q{min-height:0}}
+#mcw{position:relative}#mcw .mc-reset{position:absolute;right:0;top:-62px;padding:8px 18px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);font:700 18px 'Noto Sans TC',sans-serif;cursor:pointer}
+#mcw .mc-reset:hover{background:var(--navy);color:#fff}body.m #mcw .mc-reset{position:static;display:block;margin:0 0 8px auto}
+  </style>
+  <div id="mcw">
+  <button type="button" class="mc-reset">↺ 重新開始</button>
+  <div class="ecgbox"><canvas class="ecg" id="mc" data-r="asystole" data-hr="---" data-h="150" data-sec="7"></canvas></div>
+  <div class="mc-stgs"><div class="mc-stg" data-i="0"><div class="mc-cover"><b>① 到院</b><span>點擊掀開</span></div><div class="mc-body"><h4>① 到院</h4><div class="mc-q"><p class="mc-sc">58 歲男性，<b>心悸、胸悶</b>，確定 <b>2 小時前</b>開始，自己走進急診。</p></div><button type="button" class="mc-showa">建議動作 ▼</button><div class="mc-a"><ul class="mc-tasks"><li class="mc-tk">O₂（SpO₂ 低才給）· IV · Monitor · EKG</li><li class="mc-tk">評估是否不穩定：昏痛喘休克低血壓</li></ul></div></div></div><div class="mc-stg" data-i="1"><div class="mc-cover"><b>② 第一次心律</b><span>點擊掀開</span></div><div class="mc-body"><h4>② 第一次心律</h4><div class="mc-q"><button type="button" class="mc-rhy" data-r="af_rvr" data-hr="140">心律？<em>↑ 看監視器判讀</em></button><button type="button" class="mc-rhy mc-pulse">血壓？<em>128/80，意識清楚，不喘</em></button><button type="button" class="mc-rhy mc-pulse">病史？<em>無心衰竭，肺音清楚</em></button></div><button type="button" class="mc-showa">建議動作 ▼</button><div class="mc-a"><ul class="mc-tasks"><li class="mc-tk">判讀：<b>不規則窄 QRS → AF 合併 RVR</b></li><li class="mc-tk"><b>穩定</b></li><li class="mc-tk">12 導程：確認沒有早激發（WPW）</li><li class="mc-tk">AF <b>不走</b>迷走神經刺激、adenosine</li><li class="mc-tk"><b>速率控制</b>：diltiazem 15–20 mg IV 2 分鐘，或 metoprolol 2.5–5 mg IV</li></ul></div></div></div><div class="mc-stg" data-i="2"><div class="mc-cover"><b>③ 病情變化</b><span>點擊掀開</span></div><div class="mc-body"><h4>③ 病情變化</h4><div class="mc-q"><p class="mc-sc">給 diltiazem 後 10 分鐘。</p><button type="button" class="mc-rhy" data-r="af_rvr" data-hr="150">心律？<em>↑ 看監視器判讀</em></button><button type="button" class="mc-rhy mc-pulse">血壓？<em>78/46，冒冷汗、意識變差</em></button></div><button type="button" class="mc-showa">建議動作 ▼</button><div class="mc-a"><ul class="mc-tasks"><li class="mc-tk">判讀：<b>不穩定</b></li><li class="mc-tk">發作確定 &lt; 48 小時 → 直接整流</li><li class="mc-tk">可行時鎮靜；按 <b>SYNC</b>，確認標記</li><li class="mc-tk"><b>同步整流 ≥ 200 J</b></li><li class="mc-tk" data-r="nsr" data-hr="75">電擊後：看監視器，確認心律、脈搏、血壓</li></ul></div></div></div><div class="mc-stg" data-i="3"><div class="mc-cover"><b>④ 治療根本原因</b><span>點擊掀開</span></div><div class="mc-body"><h4>④ 治療根本原因</h4><div class="mc-q"><button type="button" class="mc-rhy mc-pulse">Hx ›<em>無過去病史；昨晚大量飲酒</em></button><button type="button" class="mc-rhy mc-pulse">PE ›<em>無肺水腫，甲狀腺不腫大</em></button><button type="button" class="mc-rhy mc-pulse">Lab ›<em>K 3.1，TSH 正常</em></button></div><button type="button" class="mc-showa">建議動作 ▼</button><div class="mc-a"><ul class="mc-tasks"><li class="mc-tk">補鉀</li><li class="mc-tk">注意<b>抗血栓</b>：整流前後依血栓風險評估抗凝</li><li class="mc-tk">會診心臟科</li><li class="mc-tk">衛教：飲酒</li></ul></div></div></div></div>
+  </div>
+  <script>
+  (function(){const w=document.getElementById("mcw"),c=document.getElementById("mc");
+  w.addEventListener("click",e=>{e.stopPropagation();
+    if(e.target.closest(".mc-reset")){w.querySelectorAll(".mc-stg").forEach(x=>x.classList.remove("open","ans"));w.querySelectorAll(".mc-rhy").forEach(x=>x.classList.remove("on"));w.querySelectorAll(".mc-tk").forEach(x=>x.classList.remove("done"));if(window.ECG&&ECG.reset)ECG.reset(c,"asystole");return}
+    const cv=e.target.closest(".mc-cover");if(cv){cv.parentNode.classList.add("open");return}
+    const b=e.target.closest(".mc-rhy");if(b){b.classList.add("on");if(b.classList.contains("mc-pulse"))return;if(window.ECG){ECG.set(c,b.dataset.r,b.dataset.hr);ECG.play(c,true)}return}
+    const sa=e.target.closest(".mc-showa");if(sa){sa.closest(".mc-stg").classList.add("ans");return}
+    const t=e.target.closest("li.mc-tk");if(t){t.classList.toggle("done");if(t.dataset.r&&t.classList.contains("done")&&window.ECG){ECG.set(c,t.dataset.r,t.dataset.hr);ECG.play(c,true)}}});
+  })();
+  </script><div class="notes">一張一張掀開：先按「心律？」看監視器，再按「血壓？」、Hx / PE / Lab 等按鈕揭曉臨床資料，讓組長說出這一階段要做什麼，再按「建議動作」對答案（第 ③ 張最後一項「電擊後」打勾時，監視器才切到整流後的竇性心律）；完成的項目可以點一下打勾。觀察重點：先判斷穩定度；AF 直接控制速率，不要走 PSVT 的迷走神經刺激、adenosine；給藥前想到 WPW 與心衰竭；整流前有沒有按 SYNC 並確認標記；整流後想到抗凝。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">總結</div>
+  <h2>重點回顧：三個問題走完流程</h2><div class="rule" style="margin-bottom:18px"></div>
+  <div class="cols c3" style="gap:20px">
+    <div class="card red"><h3>① 穩不穩定？</h3><ul class="dots sm"><li>先問：心跳快是原因還是代償</li><li>昏痛喘休克低血壓 → <b>同步整流</b>，清醒先鎮靜</li><li>AF ≥ 200 J、AFL 200 J、窄 QRS / 單型 VT 100 J</li><li>多型 VT、早激發型 AF → <b>電擊</b></li></ul></div>
+    <div class="card teal"><h3>② 窄 QRS（穩定）</h3><ul class="dots sm"><li>PSVT：迷走神經刺激 → <b>adenosine 6 / 12 mg</b>；無效 / 復發 → CCB 或 β-blocker</li><li>AF / AFL：<b>diltiazem</b> 或 <b>metoprolol</b> 控制速率</li><li>心衰竭不用 CCB → amiodarone</li></ul></div>
+    <div class="card navy"><h3>③ 寬 QRS（穩定）</h3><ul class="dots sm"><li>分不出來 → <b>先當 VT</b></li><li>穩定、規則、單型可試 adenosine 鑑別</li><li><b>CCB 禁用</b>；用 <b>amiodarone</b></li><li>無效或變不穩定 → 整流</li></ul></div>
+  </div>
+  <div class="callout red" style="margin-top:20px"><span class="h">任何時候</span>變不穩定 → 同步整流；失去脈搏 → 心臟停止流程；AF ＋ WPW 不用 adenosine、CCB、β-blocker、amiodarone。</div>
+  <div class="notes">一句話收尾：三個問題：穩不穩定、寬或窄、規則不規則。答完就知道走哪一條路。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">參考資料</div>
+  <h2>參考資料 <small>點擊「連結 ↗」開啟原文</small></h2><div class="rule" style="margin-bottom:18px"></div>
+  <ul class="refs"><li><span class="tag ok" style="vertical-align:1px;margin-right:8px">指引</span>Part 9: Adult Advanced Life Support. 2025 AHA Guidelines for CPR and ECC. <i>Circulation</i> 2025;152(16 Suppl 2). <a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support" target="_blank" rel="noopener">連結 ↗</a></li><li><span class="tag ok" style="vertical-align:1px;margin-right:8px">流程</span>AHA. Adult Electrical Cardioversion Algorithm (2025). <a href="https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-Electrical-Cardioversion-250514.pdf" target="_blank" rel="noopener">連結 ↗</a></li><li><span class="tag ok" style="vertical-align:1px;margin-right:8px">研究</span>Appelboam A, et al. Postural modification to the standard Valsalva manoeuvre for emergency treatment of supraventricular tachycardias (REVERT). <i>Lancet</i> 2015;386:1747–1753. <a href="https://doi.org/10.1016/S0140-6736(15)61485-4" target="_blank" rel="noopener">連結 ↗</a></li></ul>
+  <div class="callout" style="margin-top:20px;font-size:18px;padding:10px 18px"><span class="h">使用聲明</span>重點步驟依 2025 AHA 指引以自己的文字整理，官方流程圖請見各頁連結；心電圖為教學示意動畫。本投影片供教學使用，不能取代 AHA 官方課程；臨床處置請依病人狀況與院內規範。© 2026 懷顥，內容以 CC BY-NC-SA 4.0 授權。</div>
+</section>
+
+</div></div>
+
+<div id="bar"></div>
+<div id="help">← → 翻頁 · F 全螢幕 · N 備註 · E 播放心電圖 · P 列印</div>
+<div id="notes"></div>
+<nav id="mnav"><button id="mprev" aria-label="上一頁">‹</button><div class="mid"><span id="mpg"></span><button class="nb" id="mnotes">備註</button></div><button id="mnext" aria-label="下一頁">›</button></nav>
+
+<script src="../shared/deck.js"></script>
+<script src="../shared/ecg.js"></script>
+</body>
+</html>

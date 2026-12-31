@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>心搏過緩｜ACLS 教學投影片（依 2025 AHA 指引）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/deck.css">
+<style>
+/* ---------- chapter 7 components ---------- */
+.ecgbox{border-radius:12px;overflow:hidden;border:1px solid #1e2a40}
+.ecgbox canvas{display:block}
+.title .ekg-live{position:absolute;left:0;right:0;top:600px;opacity:.95}
+.title .ekg-live .ecgbox{border:0;border-radius:0}
+.toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.toc-item{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:16px;align-items:baseline;background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--navy);border-radius:14px;padding:18px 22px;color:var(--ink);text-decoration:none;transition:border-color .15s}
+.toc-item:hover{border-color:var(--red)}
+.toc-no{grid-row:1/3;font:700 38px var(--mono);color:var(--red);min-width:2.2ch}
+.toc-t{font-weight:900;font-size:25px;color:var(--navy)}
+.toc-d{color:var(--muted);font-size:18px;line-height:1.45;margin-top:4px}
+.k5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.k5 .k{background:var(--paper);border:1px solid var(--line);border-top:8px solid var(--red);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px;min-height:190px}
+.k5 .k span{font:900 40px var(--font);color:var(--red);line-height:1}.k5 .k b{font-size:26px;color:var(--navy)}.k5 .k em{font-style:normal;font-size:18px;color:var(--muted);line-height:1.45}
+.vs{display:grid;grid-template-columns:1fr 70px 1fr;align-items:stretch;gap:10px}
+.vs i{align-self:center}
+.vs i{font-style:normal;font:900 30px var(--mono);color:var(--muted);text-align:center}
+.btn{display:inline-block;background:var(--red);color:#fff;font:700 24px var(--font);padding:12px 28px;border-radius:10px;text-decoration:none}
+.btn.ghost{background:var(--paper);color:var(--navy);border:2px solid var(--navy)}
+.ans .ck{list-style:none;margin:6px 0 0;padding:0}.ans .ck li{position:relative;padding:4px 6px 4px 28px;margin-bottom:5px;border-radius:8px;background:#f3f1ec;cursor:pointer;font-size:19px;line-height:1.4}.ans .ck li:before{content:"☐";position:absolute;left:7px;top:4px}.ans .ck li.done{background:#e3f4ea;color:#2f6b46}.ans .ck li.done:before{content:"☑"}
+.lvl{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.lvl .cell{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.lvl .cell h4{font-size:21px;color:var(--navy);margin:8px 0 4px}
+.lvl .cell p{font-size:18px;line-height:1.45}
+.lvl .cell.hi{border-top:6px solid var(--red)}.lvl .cell.lo{border-top:6px solid var(--teal)}
+body.m .toc,body.m .k5,body.m .lvl{grid-template-columns:1fr}
+.lvl .lvl-txt{grid-column:span 2;align-self:center}
+body.m .lvl .lvl-txt{grid-column:auto}
+body.m .vs{grid-template-columns:1fr}body.m .vs i{transform:rotate(90deg)}
+body.m .title .ekg-live{position:relative;top:auto;margin-top:30px}
+.ksl{list-style:none;counter-reset:k;margin:0;padding:0}
+.ksl li{counter-increment:k;position:relative;padding:9px 14px 9px 60px;margin:0 0 9px;background:var(--paper);border:1px solid var(--line);border-radius:12px;font-size:21px;line-height:1.45}
+.ksl li:before{content:counter(k);position:absolute;left:14px;top:9px;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font:700 18px var(--mono);display:flex;align-items:center;justify-content:center}
+.ksl li.r:before{background:var(--red)}.ksl li.t:before{background:var(--teal)}
+.ksl.sm li{font-size:19px;padding:7px 12px 7px 54px;margin-bottom:7px}.ksl.sm li:before{width:28px;height:28px;font-size:16px;top:7px;left:12px}
+a.ofc{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<div id="stage"><div id="deck">
+
+<!-- ============ TITLE ============ -->
+<section class="slide title">
+  <div class="ekg-live"><div class="ecgbox"><canvas class="ecg" data-r="avb3w" data-h="150" data-sec="6" data-hr="35" data-lead=" " data-autoplay></canvas></div></div>
+  <div class="inner">
+    <div class="kicker">ACLS · 心搏過緩</div>
+    <h1>有症狀的心搏過緩<br><span style="font-size:58px;font-weight:500;color:#c8d3ea">Symptomatic Bradycardia</span></h1>
+    <p class="sub" style="margin-top:28px;font-size:30px;color:#fff;font-weight:700">講師：台北市立聯合醫院陽明院區　急診主治醫師 懷顥</p>
+    <p class="sub" style="font-size:18px;color:#c8d3ea;margin-top:6px">個人教學資料，不代表任職機構立場</p>
+  </div>
+  <div class="meta">依 2025 AHA CPR &amp; ECC 指引<br>操作：← → 翻頁 · F 全螢幕 · N 講者備註 · E 播放 / 暫停心電圖</div>
+  <div class="notes">開場：先看病人，再看心律；先問心搏過緩是不是造成症狀的原因。慢不一定要治療，要治療時 atropine 是第一步，不是唯一一步。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Contents · 目錄</div><h2>學習目標與目錄</h2><div class="rule"></div>
+  <div class="cols c2" style="gap:24px;align-items:start">
+    <div><div class="card navy"><h3>學完這個單元，你能</h3><ul class="dots sm"><li>判斷心搏過緩是否<b>造成</b>症狀</li><li>用「昏痛喘休克低血壓」判斷<b>不穩定</b></li><li>依流程給 <b>atropine</b>、<b>TCP</b> 或升壓劑</li><li>知道 atropine 什麼時候<b>可能無效</b></li><li>找出並治療<b>潛在原因</b></li></ul></div>
+      <p style="margin-top:16px;font-size:19px;line-height:1.9" class="muted">建議等級：<span class="cor c1">1</span> 建議　<span class="cor c2a">2a</span> 合理<br><span class="cor c2b">2b</span> 可考慮　<span class="cor c3">3</span> 無益／有害<br>點選右側章節可直接跳頁</p></div>
+    <div class="toc" style="grid-template-columns:1fr"><a class="toc-item" data-key="評估 · 定義" href="#"><span class="toc-no"></span><span class="toc-t">評估</span><span class="toc-d">定義 → 昏痛喘休克低血壓</span></a><a class="toc-item" data-key="流程 · 流程圖" href="#"><span class="toc-no"></span><span class="toc-t">流程圖</span><span class="toc-d">評估與支持 → atropine → TCP / 升壓劑 → TVP</span></a><a class="toc-item" data-key="治療 · Atropine" href="#"><span class="toc-no"></span><span class="toc-t">治療</span><span class="toc-d">Atropine → 阻斷位置 → TCP → 升壓劑 → 潛在原因</span></a><a class="toc-item" data-key="練習 · 情境練習" href="#"><span class="toc-no"></span><span class="toc-t">練習</span><span class="toc-d">情境練習 → Megacode → 重點回顧</span></a></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">評估 · 定義</div>
+  <h2>心搏過緩：治療病人，不治療數字</h2><div class="rule" style="margin-bottom:22px"></div>
+  <div class="cols c3" style="gap:22px">
+    <div class="card navy"><div class="stat">&lt; 60<small> 次/分</small></div><h3 style="margin-top:12px">定義</h3><ul class="dots sm"><li>心電圖上的心搏過緩</li><li>運動員、睡眠中可為<b>正常生理</b></li></ul></div>
+    <div class="card red"><div class="stat">&lt; 50<small> 次/分</small></div><h3 style="margin-top:12px">造成症狀時</h3><ul class="dots sm"><li>流程圖的起點：心率一般 &lt; 50</li><li>有些人 &gt; 50 也可能不夠用</li></ul></div>
+    <div class="card amber"><div class="stat" style="font-size:56px">症狀</div><h3 style="margin-top:12px">決定要不要治療</h3><ul class="dots sm"><li>無症狀或很輕 → 不一定要治療</li><li>例外：可能惡化或威脅生命的心律（如 AMI 合併<b>高度房室阻斷</b>）</li><li>治療方向：<b>治療心律</b>或<b>治療潛在原因</b></li></ul></div>
+  </div>
+  <div class="callout red" style="margin-top:22px"><span class="h">相對心搏過緩</span>應該要快卻<b>沒有快</b>：心率落在正常區間，但對病人已經不夠。例：休克、發燒、敗血症時 HR 仍只有 60–70。</div>
+  <div class="notes">「心率一般 &lt; 50」是流程圖第一格的寫法。數字只是門檻，真正的判斷是症狀和灌流。相對心搏過緩：休克、發燒、敗血症病人身體需要心跳變快，心率卻停在 60–70，心電圖不算過緩，但對這個病人已經不夠。問學員：心率 65 的敗血性休克病人，心跳正常嗎？</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">評估 · 危險徵候</div>
+  <h2>心肺功能不良：昏痛喘休克低血壓</h2><div class="rule" style="margin-bottom:22px"></div>
+  <div class="k5">
+    <div class="k"><span>昏</span><b>急性意識改變</b><em>嗜睡、混亂、躁動</em></div>
+    <div class="k"><span>痛</span><b>缺血性胸痛</b><em>缺血性胸口不適</em></div>
+    <div class="k"><span>喘</span><b>急性心衰竭</b><em>肺水腫、呼吸喘、端坐呼吸</em></div>
+    <div class="k"><span>休克</span><b>休克徵象</b><em>冰冷、蒼白、冒冷汗、尿少</em></div>
+    <div class="k"><span>低血壓</span><b>低血壓</b><em>或其他灌流不足的表現</em></div>
+  </div>
+  <div class="callout red" style="margin-top:24px"><span class="h">不穩定</span>這些徵候在<b>適當的呼吸道處置與通氣之後仍持續</b>，且認為是<b>心搏過緩造成</b> → 立即處置。</div>
+  <div class="notes">口訣「昏痛喘休克低血壓」：昏＝急性意識改變、痛＝缺血性胸痛、喘＝急性心衰竭、休克、低血壓。給氧、處理呼吸道之後仍持續，且是心搏過緩造成，就是不穩定，走atropine 路線。心搏過速流程用的是同一組徵候。嚴重度看原因：嚴重缺氧造成的竇性心搏過緩可能快要心臟停止，代償良好的三度房室阻斷反而可能相對穩定。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">流程 · 流程圖</div>
+  <h2>有脈搏心搏過緩：重點步驟</h2><div class="rule" style="margin-bottom:14px"></div>
+  <div class="cols" style="grid-template-columns:1.45fr 1fr;gap:26px;align-items:start"><div><ol class="ksl"><li>心率慢（一般 <b>&lt; 50</b>），而且和臨床狀況不相符</li><li>邊找原因邊支持：<b>O₂、IV、Monitor、Vital signs、12 導程</b></li><li>是否<b>不穩定</b>？昏、痛、喘、休克、低血壓</li><li class="t">穩定 → 監測、找原因、會診</li><li class="r">不穩定 → <b>atropine 1 mg</b> IV，每 3–5 分鐘，總量 3 mg</li><li class="r">無效 → <b>TCP</b>，和／或 <b>dopamine</b> 或 <b>epinephrine</b> 點滴</li><li>會診心臟科，考慮<b>經靜脈節律器</b></li></ol></div><div><div class="card navy"><h3>點滴劑量</h3><ul class="dots sm"><li>Dopamine <b>5–20 µg/kg/min</b></li><li>Epinephrine <b>2–10 µg/min</b></li></ul></div><div class="callout red" style="margin-top:14px"><span class="h">注意</span>寬 QRS 的二度 II 型、三度房室阻斷，atropine 常無效 → 直接準備 TCP</div><div class="callout" style="margin-top:14px;font-size:19px"><span class="h">官方流程圖</span><a class="ofc" href="https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-Bradycardia-250514.pdf" target="_blank" rel="noopener">Adult Bradyarrhythmia With a Pulse（PDF） ↗</a></div></div></div>
+  <div class="notes">依 2025 AHA 有脈搏心搏過緩建議整理。① 確認心率真的慢、且和臨床不相符 → ② 一邊找原因一邊支持，口訣「O₂、IV、Monitor、Vital signs、EKG」→ ③ 問是否不穩定：昏痛喘休克低血壓。沒有 → ④ 觀察、找原因。有 → ⑤ atropine → 無效 ⑥ TCP 和／或 dopamine、epinephrine 點滴 → ⑦ 會診、經靜脈節律器。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">治療 · Atropine</div>
+  <h2>Atropine：第一線 <span class="cor c2a">2a</span></h2><div class="rule" style="margin-bottom:20px"></div>
+  <div class="cols c2" style="gap:22px">
+    <div class="card navy"><h3>怎麼給</h3><ul class="dots sm"><li><span class="dose">1 mg IV</span> 快速推注</li><li>每 3–5 分鐘重複</li><li>總量最多 <span class="dose">3 mg</span></li><li>反轉副交感造成的心律變慢</li><li>用在<b>等待</b>經皮或經靜脈節律器時</li></ul></div>
+    <div class="card red"><h3>小心 / 可能無效</h3><ul class="dots sm"><li><b>急性冠心症</b>：增快心跳可能惡化缺氧、擴大梗塞</li><li><b>心臟移植</b>：缺乏迷走神經支配，可能無效</li><li><b>結下阻斷</b>（Mobitz II、寬 QRS 三度）：可能無效 → 見下一頁</li><li><b>劑量 &lt; 0.5 mg</b>：可能造成<b>矛盾性心搏過緩（paradoxical bradycardia）</b></li></ul></div>
+  </div>
+  <div class="callout red" style="margin-top:22px"><span class="h">灌流不良：不要等到打滿 3 mg</span>第一劑給下去，同時就準備 <b>dopamine / epinephrine 點滴</b>或 <b>TCP</b>；atropine 不應延遲節律器。</div>
+  <div class="notes">2025 Part 9：atropine 用於有血行動力學不穩定的急性心搏過緩是合理的（2a, B-NR），劑量小於 0.5 mg 可能造成矛盾性心搏過緩（paradoxical bradycardia），所以首劑是 1 mg，不要分小劑量慢慢給。灌流不良的病人不要等到 3 mg 打滿才換下一步。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">治療 · 阻斷位置</div>
+  <h2>Atropine 有沒有效：看阻斷位置</h2><div class="rule" style="margin-bottom:14px"></div>
+  <div class="card teal" style="padding:12px 18px"><h3>房室結以上 → atropine <b>常有效</b></h3><div class="lvl" style="margin-top:6px"><div><div class="ecgbox"><canvas class="ecg" data-r="sb" data-h="92" data-sec="6" data-hr="48" data-lead=" "></canvas></div><h4 style="font-size:20px;color:var(--navy);margin:6px 0 2px">竇性心搏過緩</h4><p style="font-size:17px;line-height:1.4">竇房結</p></div><div><div class="ecgbox"><canvas class="ecg" data-r="sarrest" data-h="92" data-sec="6" data-hr="36" data-lead=" "></canvas></div><h4 style="font-size:20px;color:var(--navy);margin:6px 0 2px">竇性停止（突然長停頓）</h4><p style="font-size:17px;line-height:1.4">竇房結</p></div><div><div class="ecgbox"><canvas class="ecg" data-r="avb1_sb" data-h="92" data-sec="6" data-hr="46" data-lead=" "></canvas></div><h4 style="font-size:20px;color:var(--navy);margin:6px 0 2px">一度房室阻斷</h4><p style="font-size:17px;line-height:1.4">PR &gt; 0.20 秒，常為良性</p></div><div><div class="ecgbox"><canvas class="ecg" data-r="wenck_sb" data-h="92" data-sec="6" data-hr="41" data-lead=" "></canvas></div><h4 style="font-size:20px;color:var(--navy);margin:6px 0 2px">二度 I 型（Mobitz I）</h4><p style="font-size:17px;line-height:1.4">房室結，常暫時性</p></div></div></div>
+  <div class="card red" style="margin-top:14px;padding:12px 18px"><h3>結下（His-Purkinje）→ atropine <b>可能無效</b></h3><div class="lvl" style="margin-top:6px"><div><div class="ecgbox"><canvas class="ecg" data-r="mobitz2_sb" data-h="92" data-sec="6" data-hr="45" data-lead=" "></canvas></div><h4 style="font-size:20px;color:var(--navy);margin:6px 0 2px">二度 II 型（Mobitz II）</h4><p style="font-size:17px;line-height:1.4">His-Purkinje，可能變三度</p></div><div><div class="ecgbox"><canvas class="ecg" data-r="avb3w" data-h="92" data-sec="6" data-hr="35" data-lead=" "></canvas></div><h4 style="font-size:20px;color:var(--navy);margin:6px 0 2px">三度（寬 QRS）</h4><p style="font-size:17px;line-height:1.4">心房心室無傳導，結下逸脫</p></div><div class="lvl-txt"><ul class="dots sm"><li>atropine 加快的是心房，心室跟不上</li><li>可先給一劑，但<b>同時</b>準備 <b>TCP</b> 或 <b>dopamine / epinephrine</b> 點滴</li><li>會診心臟科，準備 <b>TVP</b></li></ul></div></div></div>
+  <div class="notes">這一頁只講處置意義：atropine 是阻斷副交感神經，只對房室結以上有用（竇性心搏過緩、竇性停止、一度、Mobitz I、窄 QRS 三度）。阻斷在 His 束以下時，atropine 加快的是心房，心室跟不上，反而沒效。看到 Mobitz II 或寬 QRS 的三度，atropine 可以先給一劑，但同時就要準備節律器。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">治療 · 經皮節律器</div>
+  <h2>經皮節律器 TCP：暫時處置 <span class="cor c2b">2b</span></h2><div class="rule" style="margin-bottom:16px"></div>
+  <div class="cols c2" style="gap:24px;align-items:stretch">
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="card red"><h3>指引建議</h3><ul class="dots sm"><li>atropine 無效：TCP 或升壓劑點滴，<b>等待 TVP</b> <span class="cor c2b">2b</span></li><li>高度房室阻斷、不穩定、<b>沒有 IV/IO</b> → 可考慮<b>立即</b>節律 <span class="cor c2b">2b</span></li><li>清醒病人<b>相當疼痛</b>；不論有沒有效，都要準備 TVP、會診</li></ul></div>
+      <div class="callout" style="margin:0;font-size:19px"><span class="h">確認真的有捕捉</span>每個 spike 後都要有寬 QRS，且<b>摸得到股動脈</b>或超音波看到心臟收縮；只看到 spike 不算成功。</div>
+    </div>
+    <div class="card navy"><h3>操作步驟</h3>
+      <ul class="dots sm">
+        <li>貼片前後位（或前側位），接上監視導程</li>
+        <li>清醒病人先<b>鎮靜止痛</b>：fentanyl ＋ midazolam，或 <b>ketamine</b></li>
+        <li>選 Pacer 模式，設定心率約 <b>60–80 次/分</b></li>
+        <li>電流（mA）由低往上調，直到<b>電氣捕捉</b>：每個 spike 後都跟著寬 QRS 與 T 波</li>
+      </ul>
+      <div class="ecgbox" style="margin:8px 0 10px 28px"><canvas class="ecg" data-r="pace_v" data-h="100" data-sec="6" data-hr="70" data-label="電氣捕捉"></canvas></div>
+    </div>
+  </div>
+  <div class="notes">2025 AHA：atropine 無效時，經皮節律或升壓劑點滴可考慮，同時準備經靜脈節律器（2b）；高度房室阻斷、不穩定又沒有 IV/IO 時可考慮立即節律（2b）。操作步驟為臨床常用做法。假電氣捕捉很常見：spike 後的大波形可能只是電擊偽影，摸到的脈搏可能是肌肉抽動或病人自己的心跳；頸動脈容易被肌肉抽動誤導，優先摸股動脈。TCP 是橋樑：打上去的那一刻就要會診，準備經靜脈節律器（TVP，持續不穩定且藥物無效時 2a）。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">治療 · 升壓劑</div>
+  <h2>升壓劑點滴：dopamine 或 epinephrine <span class="cor c2b">2b</span></h2><div class="rule" style="margin-bottom:20px"></div>
+  <div class="cols c2" style="gap:24px">
+    <div class="card navy"><h3>Dopamine</h3><ul class="dots sm"><li>兒茶酚胺，有 α 與 β 交感作用</li><li>較低劑量以增強<b>心臟收縮與心率</b>為主；<b>≥ 10 mcg/kg/min</b> 同時有血管收縮作用</li><li>起始 <span class="dose">5–20 mcg/kg/min</span>，依反應調整</li><li>特別適合<b>合併低血壓</b>者</li></ul></div>
+    <div class="card red"><h3>Epinephrine</h3><ul class="dots sm"><li>兒茶酚胺，有 α 與 β 交感作用</li><li>起始 <span class="dose">2–10 mcg/min</span>，依反應調整</li><li>特別適合<b>合併低血壓</b>者</li><li>不乘體重；配法依院內規範</li></ul></div>
+  </div>
+  <div class="cols c2" style="gap:24px;margin-top:22px">
+    <div class="callout"><span class="h">何時用</span>atropine <b>無效或不適合</b>、等待節律器時的暫時處置；β-blocker 或鈣離子阻斷劑過量時也適用。</div>
+    <div class="callout red"><span class="h">用之前</span>評估<b>血管內容積</b>是否足夠，需要時先適當補充輸液。</div>
+  </div>
+  <div class="notes">2025 AHA：atropine 無效時，有加快心率作用的靜脈腎上腺素性藥物（如 epinephrine、dopamine）或 TCP 可能有效，同時準備經靜脈節律器（2b）。很多急診用 epinephrine 點滴比 dopamine 方便，劑量好記、不用算體重。劑量背法：atropine「1、3–5、3」；dopamine 5–20 是 per kg，epinephrine 2–10 是 per minute。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">治療 · 潛在原因</div>
+  <h2>找原因：在治療根本原因之前，心搏過緩很難解決 <span class="cor c1">1</span></h2><div class="rule" style="margin-bottom:14px"></div>
+  <table class="tight">
+    <tr><th style="width:15%">原因</th><th style="width:27%">線索</th><th>處置重點</th></tr>
+    <tr><td><b>心肌缺血 / 梗塞</b></td><td>下壁 MI（RCA）：竇性過緩、房室阻斷</td><td>atropine 小心；RV 梗塞輸液、避免 NTG；高度房室阻斷準備節律器；再灌流</td></tr>
+    <tr><td><b>藥物 / 中毒</b></td><td>β-blocker、鈣離子阻斷劑、毛地黃</td><td>atropine 常無效 → epinephrine / dopamine；依中毒處理</td></tr>
+    <tr><td><b>缺氧</b></td><td>呼吸衰竭、氣道阻塞</td><td>先處理呼吸道、給氧、通氣</td></tr>
+    <tr><td><b>高血鉀</b></td><td>T 波高尖、QRS 變寬</td><td>鈣劑、insulin＋glucose、透析；atropine / TCP 效果可能不好</td></tr>
+    <tr><td><b>心臟移植</b></td><td>缺乏迷走神經支配</td><td>atropine 可能無效 → β-交感興奮劑或節律器</td></tr>
+    <tr><td><b>其他</b></td><td>結構性心臟病、迷走神經張力增高</td><td>依原因處理</td></tr>
+  </table>
+  <div class="cols c2" style="gap:22px;margin-top:14px;align-items:center">
+    <div class="ecgbox"><canvas class="ecg" data-r="hyperk_sb" data-h="120" data-sec="6" data-hr="40" data-label="高血鉀"></canvas></div>
+    <div class="callout"><span class="h">同時做</span>評估潛在原因的<b>同時</b>，給予緊急治療維持穩定；確認灌流不足是<b>心搏過緩引起</b>，若不是，另外找原因。</div>
+  </div>
+  <div class="notes">對應流程圖 ②「辨識並治療潛在原因」。2025 AHA：評估並治療可逆原因為 Class 1。問學員：洗腎病人漏洗、心跳慢、QRS 寬，第一個要想到什麼？</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">練習 · 情境練習</div>
+  <h2>情境練習：Case 1</h2><div class="rule" style="margin-bottom:18px"></div><style>
+.qa{display:flex;flex-direction:column;gap:10px}
+.qa .reveal{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--navy);border-radius:10px;padding:10px 16px}
+.qa .reveal .q{font-weight:700;font-size:22px;color:var(--navy)}
+.qa .reveal .hint{float:right}
+.qa .reveal .ans{font-size:20px;line-height:1.5;margin-top:4px}
+.qa .reveal.shown{border-left-color:var(--red)}
+</style>
+  <div class="cols c46" style="gap:26px;align-items:start">
+    <div class="card red"><div class="ecgbox"><canvas class="ecg" data-r="avb3w" data-h="130" data-sec="6" data-hr="35" data-lead=" "></canvas></div><p style="font-size:22px;margin-top:14px;line-height:1.55">78 歲女性頭暈、反應變慢。BP 76/42，四肢冰冷，SpO₂ 96%。</p></div>
+    <div class="qa"><div class="reveal"><span class="hint">▶ 點擊</span><div class="q">穩定嗎？</div><div class="ans"><b>不穩定</b>：低血壓＋意識改變（昏、低血壓）</div></div><div class="reveal"><span class="hint">▶ 點擊</span><div class="q">心律？</div><div class="ans"><b>三度房室阻斷</b>（寬 QRS 逸脫）</div></div><div class="reveal"><span class="hint">▶ 點擊</span><div class="q">第一步處置？</div><div class="ans">O₂（SpO₂ 低才給）· IV · Monitor · EKG</div></div><div class="reveal"><span class="hint">▶ 點擊</span><div class="q">Atropine 有效嗎？</div><div class="ans"><b>可能無效</b>：阻斷在結下；可先給 1 mg，但不要等</div></div><div class="reveal"><span class="hint">▶ 點擊</span><div class="q">建議？</div><div class="ans"><b>TCP</b>、<b>epinephrine</b> 2–10 mcg/min 或 <b>dopamine</b> 5–20 mcg/kg/min、會診心臟科（TVP）</div></div></div>
+  </div>
+  <div class="notes">一題一題掀：先讓學員回答再點開。重點：寬 QRS 三度是結下阻斷，atropine 可能無效，同時準備 TCP 或升壓劑。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">練習 · 情境練習 2</div>
+  <h2>情境練習：Case 2</h2><div class="rule" style="margin-bottom:18px"></div>
+  <div class="cols c46" style="gap:26px;align-items:start">
+    <div class="card navy"><div class="ecgbox"><canvas class="ecg" data-r="stemi_sb" data-h="130" data-sec="6" data-hr="48" data-lead=" "></canvas></div><p style="font-size:22px;margin-top:14px;line-height:1.55">62 歲男性胸痛 1 小時，ECG II、III、aVF ST 上升。竇性 HR 48，BP 82/50，冒冷汗。</p></div>
+    <div class="qa"><div class="reveal"><span class="hint">▶ 點擊</span><div class="q">第一步處置？</div><div class="ans">O₂ · IV · Monitor · EKG · <b>啟動 D2B 流程</b></div></div><div class="reveal"><span class="hint">▶ 點擊</span><div class="q">針對心律 / 血壓？</div><div class="ans">考慮 <b>atropine</b>（小心增快心跳惡化缺血）；<b>輸液</b>、避免 NTG（想到 RV 梗塞）；仍低血壓 → <b>升壓劑</b></div></div><div class="reveal"><span class="hint">▶ 點擊</span><div class="q">針對原因？</div><div class="ans"><b>DAPT</b>、<b>heparin</b>、<b>再灌流</b></div></div></div>
+  </div>
+  <div class="notes">下壁 STEMI 合併竇性心搏過緩：房室結層級，atropine 常有效，但再灌流才是治本。記得右側導程看 RV 梗塞。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">練習 · Megacode</div>
+  <h2>Megacode</h2><div class="rule" style="margin-bottom:12px"></div>
+  <style>
+#mcw .mc-stgs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:10px}
+#mcw .mc-stg{position:relative;min-height:400px;border-radius:14px;border:1px solid var(--line);background:var(--paper);overflow:hidden}
+#mcw .mc-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--navy);color:#fff;cursor:pointer;z-index:2;transition:opacity .25s}
+#mcw .mc-cover b{font-size:26px;color:#fff}#mcw .mc-cover span{font-size:16px;opacity:.7}
+#mcw .mc-stg.open .mc-cover{opacity:0;pointer-events:none}
+#mcw .mc-body{padding:12px 12px 8px}#mcw h4{margin:0 0 8px;font-size:20px;color:var(--navy)}
+#mcw .mc-sc{font-size:17px;line-height:1.45;margin:0 0 8px}
+#mcw .mc-rhy{display:block;width:100%;margin:0 0 10px;padding:8px 6px;border-radius:10px;border:2px dashed var(--red);background:#fff5f6;color:var(--red);font:700 19px 'Noto Sans TC',sans-serif;cursor:pointer}
+#mcw .mc-rhy em{display:none;font-style:normal}
+#mcw .mc-rhy.on{border-style:solid;background:#fff;color:var(--muted);border-color:var(--line);font-size:0}#mcw .mc-rhy.on em{display:inline;font-size:17px}
+#mcw .mc-tasks{list-style:none;margin:0;padding:0}
+#mcw .mc-tasks li{display:block;font-size:16px;line-height:1.35;padding:5px 6px 5px 28px;margin-bottom:5px;border-radius:8px;background:#f3f1ec;position:relative}
+#mcw .mc-tasks li.mc-tk{cursor:pointer}#mcw .mc-tasks li.mc-tk:before{content:"☐";position:absolute;left:8px;top:5px;font-size:17px}
+#mcw .mc-tasks li.mc-tk.done{background:#e3f4ea;color:#2f6b46}#mcw .mc-tasks li.mc-tk.done:before{content:"☑"}
+#mcw .mc-tasks li.mc-hid{background:none;padding:0}#mcw .mc-tasks li.mc-hid .mc-rhy{margin:0;font-size:17px}#mcw .mc-tasks li.mc-hid .mc-rhy.on{font-size:0}#mcw .mc-tasks li.mc-hid .mc-rhy.on em{font-size:17px}
+#mcw .mc-q{min-height:96px}
+#mcw .mc-showa{display:block;width:100%;margin:4px 0 8px;padding:6px;border-radius:10px;border:2px dashed var(--navy);background:#eef1f5;color:var(--navy);font:700 17px 'Noto Sans TC',sans-serif;cursor:pointer}
+#mcw .mc-a{display:none}#mcw .mc-stg.ans .mc-a{display:block}#mcw .mc-stg.ans .mc-showa{display:none}
+#mcw .mc-pulse{border-color:var(--navy);color:var(--navy);background:#eef1f5}
+#mcw .mc-pulse.on{background:var(--navy);color:#fff;border-color:var(--navy)}#mcw .mc-pulse.on em{font-size:18px}
+body.m #mcw > .ecgbox{position:sticky;top:0;z-index:3}body.m #mcw .mc-stgs{grid-template-columns:1fr}body.m #mcw .mc-stg{min-height:0}body.m #mcw .mc-stg:not(.open){height:90px}body.m #mcw .mc-q{min-height:0}
+@media (max-width:900px){#mcw .mc-stgs{grid-template-columns:1fr}#mcw .mc-stg{min-height:0}#mcw .mc-stg:not(.open){height:90px}#mcw .mc-q{min-height:0}}
+#mcw{position:relative}#mcw .mc-reset{position:absolute;right:0;top:-62px;padding:8px 18px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);font:700 18px 'Noto Sans TC',sans-serif;cursor:pointer}
+#mcw .mc-reset:hover{background:var(--navy);color:#fff}body.m #mcw .mc-reset{position:static;display:block;margin:0 0 8px auto}
+  </style>
+  <div id="mcw">
+  <button type="button" class="mc-reset">↺ 重新開始</button>
+  <div class="ecgbox"><canvas class="ecg" id="mc" data-r="asystole" data-hr="---" data-h="150" data-sec="7"></canvas></div>
+  <div class="mc-stgs"><div class="mc-stg" data-i="0"><div class="mc-cover"><b>① 到院</b><span>點擊掀開</span></div><div class="mc-body"><h4>① 到院</h4><div class="mc-q"><p class="mc-sc">74 歲女性，<b>頭暈、全身無力</b>半天，家屬發現反應變慢。</p></div><button type="button" class="mc-showa">建議動作 ▼</button><div class="mc-a"><ul class="mc-tasks"><li class="mc-tk">評估呼吸道、呼吸</li><li class="mc-tk">O₂（SpO₂ 低才給）· IV · Monitor · EKG</li><li class="mc-tk">評估是否不穩定：昏痛喘休克低血壓</li></ul></div></div></div><div class="mc-stg" data-i="1"><div class="mc-cover"><b>② 第一次心律</b><span>點擊掀開</span></div><div class="mc-body"><h4>② 第一次心律</h4><div class="mc-q"><button type="button" class="mc-rhy" data-r="avb3w" data-hr="35">心律？<em>↑ 看監視器判讀</em></button><button type="button" class="mc-rhy mc-pulse">血壓？<em>76/40，意識混亂</em></button></div><button type="button" class="mc-showa">建議動作 ▼</button><div class="mc-a"><ul class="mc-tasks"><li class="mc-tk">判讀：<b>三度房室阻斷（寬 QRS）</b></li><li class="mc-tk"><b>不穩定</b></li><li class="mc-tk"><b>Atropine 1 mg IV</b>，同時準備 TCP</li></ul></div></div></div><div class="mc-stg" data-i="2"><div class="mc-cover"><b>③ 處理心律</b><span>點擊掀開</span></div><div class="mc-body"><h4>③ 處理心律</h4><div class="mc-q"><button type="button" class="mc-rhy" data-r="avb3w" data-hr="35">Atropine 後？<em>↑ 看監視器判讀</em></button><button type="button" class="mc-rhy mc-pulse">血壓？<em>74/42，仍混亂</em></button><button type="button" class="mc-rhy" data-r="pace_v" data-hr="70">TCP 後？<em>↑ 看監視器判讀</em></button><button type="button" class="mc-rhy mc-pulse">摸股動脈？<em>摸得到，BP 104/62</em></button></div><button type="button" class="mc-showa">建議動作 ▼</button><div class="mc-a"><ul class="mc-tasks"><li class="mc-tk">atropine 無效 → <b>epinephrine</b> 2–10 mcg/min 或 <b>dopamine</b> 5–20 mcg/kg/min</li><li class="mc-tk"><b>TCP</b>：鎮靜止痛</li><li class="mc-tk">確認<b>電氣捕捉</b>與<b>機械捕捉</b></li></ul></div></div></div><div class="mc-stg" data-i="3"><div class="mc-cover"><b>④ 治療根本原因</b><span>點擊掀開</span></div><div class="mc-body"><h4>④ 治療根本原因</h4><div class="mc-q"><button type="button" class="mc-rhy mc-pulse">Hx ›<em>無服用 β-blocker、CCB、digoxin；近期無胸痛</em></button><button type="button" class="mc-rhy mc-pulse">PE ›<em>無肺水腫、頸靜脈不怒張</em></button><button type="button" class="mc-rhy mc-pulse">Lab ›<em>K 4.1，troponin 陰性</em></button></div><button type="button" class="mc-showa">建議動作 ▼</button><div class="mc-a"><ul class="mc-tasks"><li class="mc-tk">可逆原因（藥物、缺血、高血鉀）排除</li><li class="mc-tk">會診心臟科：<b>TVP</b></li><li class="mc-tk">原因不可逆 → 評估<b>永久節律器 PPM</b></li><li class="mc-tk">收加護病房</li></ul></div></div></div></div>
+  </div>
+  <script>
+  (function(){const w=document.getElementById("mcw"),c=document.getElementById("mc");
+  w.addEventListener("click",e=>{e.stopPropagation();
+    if(e.target.closest(".mc-reset")){w.querySelectorAll(".mc-stg").forEach(x=>x.classList.remove("open","ans"));w.querySelectorAll(".mc-rhy").forEach(x=>x.classList.remove("on"));w.querySelectorAll(".mc-tk").forEach(x=>x.classList.remove("done"));if(window.ECG&&ECG.reset)ECG.reset(c,"asystole");return}
+    const cv=e.target.closest(".mc-cover");if(cv){cv.parentNode.classList.add("open");return}
+    const b=e.target.closest(".mc-rhy");if(b){b.classList.add("on");if(b.classList.contains("mc-pulse"))return;if(window.ECG){ECG.set(c,b.dataset.r,b.dataset.hr);ECG.play(c,true)}return}
+    const sa=e.target.closest(".mc-showa");if(sa){sa.closest(".mc-stg").classList.add("ans");return}
+    const t=e.target.closest("li.mc-tk");if(t)t.classList.toggle("done")});
+  })();
+  </script><div class="notes">一張一張掀開：先按「心律？」看監視器，再按「血壓？」、Hx / PE / Lab 等按鈕揭曉臨床資料，讓組長說出這一階段要做什麼，再按「建議動作」對答案；完成的項目可以點一下打勾。觀察重點：是否先評估穩定度、atropine 後有沒有馬上準備 TCP、TCP 有沒有確認機械捕捉。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">總結</div>
+  <h2>重點回顧</h2><div class="rule" style="margin-bottom:18px"></div>
+  <div class="cols c2" style="gap:22px">
+    <div class="card red"><h3>評估</h3><ul class="dots sm"><li>先看病人：呼吸、SpO₂、血壓、意識、灌流</li><li>心搏過緩是<b>原因</b>還是<b>結果</b>？缺氧先處理</li><li>五個危險徵候：低血壓、意識改變、休克、胸痛、心衰竭</li></ul></div>
+    <div class="card navy"><h3>流程</h3><ul class="dots sm"><li>無心肺功能不良 → 觀察、找原因</li><li>有 → <b>atropine 1 mg</b>，q3–5 min，最多 3 mg</li><li>無效 → <b>TCP</b> 和／或 <b>dopamine 5–20 mcg/kg/min</b> 或 <b>epinephrine 2–10 mcg/min</b></li><li>會診專家、<b>TVP</b></li></ul></div>
+    <div class="card teal"><h3>阻斷位置</h3><ul class="dots sm"><li>房室結層級：atropine 常有效</li><li>Mobitz II、寬 QRS 三度：可能無效 → 直接準備節律器</li></ul></div>
+    <div class="card amber"><h3>原因</h3><ul class="dots sm"><li>心肌缺血 / 梗塞、藥物中毒、缺氧、高血鉀</li><li>治療根本原因之前，心搏過緩很難解決</li></ul></div>
+  </div>
+  <div class="notes">一句話收尾：慢不一定要治療；要治療時，atropine 是第一步，不是唯一一步。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">參考資料</div>
+  <h2>參考資料 <small>點擊「連結 ↗」開啟原文</small></h2><div class="rule" style="margin-bottom:18px"></div>
+  <ul class="refs"><li><span class="tag ok" style="vertical-align:1px;margin-right:8px">指引</span>Part 9: Adult Advanced Life Support. 2025 AHA Guidelines for CPR and ECC. <i>Circulation</i> 2025;152(16 Suppl 2). <a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support" target="_blank" rel="noopener">連結 ↗</a></li></ul>
+  <div class="callout" style="margin-top:20px;font-size:18px;padding:10px 18px"><span class="h">使用聲明</span>重點步驟依 2025 AHA 指引以自己的文字整理，官方流程圖請見各頁連結；心電圖為教學示意動畫。本投影片供教學使用，不能取代 AHA 官方課程；臨床處置請依病人狀況與院內規範。© 2026 懷顥，內容以 CC BY-NC-SA 4.0 授權。</div>
+</section>
+
+</div></div>
+
+<div id="bar"></div>
+<div id="help">← → 翻頁 · F 全螢幕 · N 備註 · E 播放心電圖 · P 列印</div>
+<div id="notes"></div>
+<nav id="mnav"><button id="mprev" aria-label="上一頁">‹</button><div class="mid"><span id="mpg"></span><button class="nb" id="mnotes">備註</button></div><button id="mnext" aria-label="下一頁">›</button></nav>
+
+<script src="../shared/deck.js"></script>
+<script src="../shared/ecg.js"></script>
+</body>
+</html>
