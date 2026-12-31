@@ -31,7 +31,7 @@ a.card.teal{border-top-color:var(--teal)}a.card.navy{border-top-color:var(--navy
 .help{margin-top:40px;font-size:15px;color:var(--muted)}
 .help b{color:var(--navy)}
 a.card.soon{opacity:.55;pointer-events:none;border-top-color:#9a9486}
-.hub{max-width:760px;margin:0 auto;padding:40px 20px 8px}
+.hub{max-width:760px;margin:0 auto;padding:40px 20px 28px}
 .hub-box{background:#f5f3ee;border:1px solid #e3ded2;border-radius:22px;padding:34px 28px 26px}
 .hub-k{font:500 15px var(--font);letter-spacing:.04em;color:var(--red)}
 .hub h1{font-size:38px;color:var(--navy);margin-top:4px;line-height:1.25}
@@ -56,102 +56,19 @@ footer{font-size:14px;color:#9a9486;padding:0 24px 40px}
 </style>
 </head>
 <body>
+<script>(function(){function u(){if(location.hash==="#units")location.replace("learn/")}u();addEventListener("hashchange",u)})()</script>
 <section class="hub"><div class="hub-box">
   <div class="hub-k">EMERGENCY MEDICINE EDUCATION</div>
   <h1>ACLS 教學資源</h1>
   <div class="hub-by">懷顥 Hwai Haw · 急診專科醫師</div>
     <div class="ed2"><div class="ed2-h"><div class="ed2-i"><svg viewBox="0 0 24 24" fill="none" stroke="#0f6e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v5"/></svg></div><div class="ed2-t"><h2>公開學習版</h2><div class="en">Public Edition</div></div><span class="ed2-b free">自由閱覽</span></div>
-      <p>核心知識、課前預習與課後複習。</p><a class="go teal" href="#units">開始學習 →</a></div>
+      <p>核心知識、課前預習與課後複習。</p><a class="go teal" href="learn/">開始學習 →</a></div>
     <div class="ed2"><div class="ed2-h"><div class="ed2-i"><svg viewBox="0 0 24 24" fill="none" stroke="#14284b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 21l4-5 4 5"/></svg></div><div class="ed2-t"><h2>授權教學版</h2><div class="en">Open Edition</div></div><span class="ed2-b">需要授權</span></div>
       <p>精簡授課教材、講者備註及教學輔助。</p><a class="go navy" href="https://acls-open.vercel.app/" rel="nofollow">進入教學版 →</a></div>
     <div class="ed2"><div class="ed2-h"><div class="ed2-i"><svg viewBox="0 0 24 24" fill="none" stroke="#b3122e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><div class="ed2-t"><h2>完整講師版</h2><div class="en">Full Edition</div></div><span class="ed2-b">需要授權</span></div>
       <p>完整課程、進階內容與講師教學資料。</p><a class="go red" href="https://acls-teaching.vercel.app/" rel="nofollow">進入完整版 →</a></div>
   <div class="hub-f"><span>© 2026 懷顥 Hwai Haw · <a href="https://github.com/hh4832/acls-public/blob/main/LICENSE">教材使用與授權聲明</a></span><span>v1.0</span></div>
-</div><a class="hub-down" href="#units" aria-label="看教學單元">↓</a></section>
-<main id="units"><div class="wrap">
-  <div class="units-h">公開學習版 · 13 個教學單元</div>
-  <div class="grid">
-    <a class="card" href="intro/">
-      <div class="no">UNIT 00</div>
-      <h2>課程導覽與系統性評估</h2><div class="en">Systematic Approach</div>
-      <p>叫叫 CAB → 活人／死人</p>
-      <div class="meta"><span class="tag">2025 AHA</span><span class="tag">18 頁</span></div>
-    </a>
-    <a class="card" href="cpr/">
-      <div class="no">UNIT 01</div>
-      <h2>高品質 CPR</h2><div class="en">High-Quality CPR</div>
-      <p>BLS、AED、團隊 CPR</p>
-      <div class="meta"><span class="tag">2025 AHA</span><span class="tag">19 頁</span></div>
-    </a>
-    <a class="card" href="airway/">
-      <div class="no">UNIT 02</div>
-      <h2>呼吸道處置</h2><div class="en">Airway Management</div>
-      <p>BVM、進階呼吸道、ETCO₂</p>
-      <div class="meta"><span class="tag">2025 AHA</span><span class="tag">21 頁</span></div>
-    </a>
-    <a class="card" href="rhythms/">
-      <div class="no">UNIT 03</div>
-      <h2>ACLS 必會心律</h2><div class="en">Rhythm Recognition</div>
-      <p>心跳停止、心搏過緩、心搏過速心律</p>
-      <div class="meta"><span class="tag">2025 AHA</span><span class="tag">26 頁</span></div>
-    </a>
-    <a class="card" href="cardiac-arrest/">
-      <div class="no">UNIT 04–05</div>
-      <h2>心臟停止</h2><div class="en">Cardiac Arrest</div>
-      <p>流程圖、VF/pVT 電擊與藥物、PEA/Asystole、5H5T、高品質 CPR、Megacode</p>
-      <div class="meta"><span class="tag">2025 AHA</span><span class="tag">16 頁</span></div>
-    </a>
-    <a class="card" href="bradycardia/">
-      <div class="no">UNIT 06</div>
-      <h2>心搏過緩</h2><div class="en">Bradycardia</div>
-      <p>Atropine、經皮心律調節、點滴</p>
-      <div class="meta"><span class="tag">2025 AHA</span><span class="tag">15 頁</span></div>
-    </a>
-    <a class="card" href="tachycardia/">
-      <div class="no">UNIT 07</div>
-      <h2>心搏過速</h2><div class="en">Tachycardia</div>
-      <p>穩定 vs 不穩定、同步電擊、藥物</p>
-      <div class="meta"><span class="tag">2025 AHA</span><span class="tag">18 頁</span></div>
-    </a>
-    <a class="card" href="acs/">
-      <div class="no">UNIT 08</div>
-      <h2>急性冠心症</h2><div class="en">Acute Coronary Syndromes</div>
-      <p>辨識、STEMI 再灌流、初始處置</p>
-      <div class="meta"><span class="tag">2025 AHA</span><span class="tag">24 頁</span></div>
-    </a>
-    <a class="card" href="stroke/">
-      <div class="no">UNIT 09</div>
-      <h2>急性中風</h2><div class="en">Acute Stroke</div>
-      <p>辨識、時間目標、再灌流</p>
-      <div class="meta"><span class="tag">2025 AHA</span><span class="tag">20 頁</span></div>
-    </a>
-    <a class="card" href="post-arrest/">
-      <div class="no">UNIT 10</div>
-      <h2>復甦後照護</h2><div class="en">Post–Cardiac Arrest Care</div>
-      <p>氧合、血壓、心導管、體溫控制</p>
-      <div class="meta"><span class="tag">2025 AHA</span><span class="tag">17 頁</span></div>
-    </a>
-    <a class="card" href="team-megacode/">
-      <div class="no">UNIT 11</div>
-      <h2>團隊動力學與 Megacode</h2><div class="en">Team Dynamics</div>
-      <p>角色、迴路式溝通、Megacode</p>
-      <div class="meta"><span class="tag">2025 AHA</span><span class="tag">18 頁</span></div>
-    </a>
-    <a class="card" href="special/">
-      <div class="no">UNIT 12</div>
-      <h2>特殊情況的復甦</h2><div class="en">Special Circumstances</div>
-      <p>懷孕、過敏、環境、中毒、電解質</p>
-      <div class="meta"><span class="tag">2025 AHA</span><span class="tag">21 頁</span></div>
-    </a>
-    <a class="card" href="shock/">
-      <div class="no">UNIT 13</div>
-      <h2>急性肺水腫、低血壓與休克</h2><div class="en">Pulmonary Edema &amp; Shock</div>
-      <p>Rate–Volume–Pump、升壓劑、心因性休克</p>
-      <div class="meta"><span class="tag">2025 AHA</span><span class="tag">23 頁</span></div>
-    </a>
-  </div>
-  <p class="help"><b>操作：</b>← → 翻頁 · F 全螢幕 · N 講者備註 · P 列印（16:9 PDF）· 網址加 <b>#頁碼</b> 直接跳頁；手機自動切換直式閱讀。</p>
-</div></main>
+</div></section>
 <footer><div class="wrap">本投影片供教學與課前預習使用，不能取代 AHA 官方課程與教材；臨床處置請依病人狀況與院內規範。<br>© 2026 懷顥（Hwai Haw）· ACLS 教學投影片 公開版 v1.0 · 原始網站 <a href="https://hh4832.github.io/acls-public/" style="color:inherit">hh4832.github.io/acls-public</a> · 內容以 CC BY-NC-SA 4.0 授權，程式碼（shared/）以 MIT 授權。教材作者不一定是本次授課講師。</div></footer>
 <script src="shared/site.js"></script>
 <script src="shared/brand.js" data-teach-ui=".hub-box" data-theme="light"></script>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>公開學習版｜ACLS 教學資源</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f5f0;--paper:#fff;--ink:#1b2333;--muted:#5d6678;--line:#d9d4c7;--navy:#14284b;--red:#b3122e;--teal:#0f6e6e;--amber:#a86a00;
+  --font:"Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.6}
+header{background:var(--navy);color:#fff;padding:64px 24px 56px}
+.wrap{max-width:1080px;margin:0 auto}
+.kicker{font:700 15px var(--mono);letter-spacing:.18em;color:#ff8f9f;text-transform:uppercase}
+h1{font-size:44px;font-weight:900;line-height:1.25;margin-top:10px}
+header p{color:#c8d3ea;font-size:18px;margin-top:14px}
+main{padding:44px 24px 64px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
+a.card{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--red);border-radius:14px;padding:22px 24px;color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}
+a.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(20,40,75,.12)}
+a.card.teal{border-top-color:var(--teal)}a.card.navy{border-top-color:var(--navy)}
+.no{font:700 15px var(--mono);color:var(--red);letter-spacing:.08em}
+.card h2{font-size:26px;color:var(--navy);margin-top:4px;line-height:1.3}
+.card .en{font-size:16px;color:var(--muted)}
+.card p{font-size:16px;color:var(--muted);margin-top:12px;flex:1}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.tag{font:700 13px var(--mono);padding:3px 10px;border-radius:6px;background:#eef1f6;color:var(--navy)}
+.help{margin-top:40px;font-size:15px;color:var(--muted)}
+.help b{color:var(--navy)}
+a.card.soon{opacity:.55;pointer-events:none;border-top-color:#9a9486}
+.hub{max-width:760px;margin:0 auto;padding:40px 20px 8px}
+.hub-box{background:#f5f3ee;border:1px solid #e3ded2;border-radius:22px;padding:34px 28px 26px}
+.hub-k{font:500 15px var(--font);letter-spacing:.04em;color:var(--red)}
+.hub h1{font-size:38px;color:var(--navy);margin-top:4px;line-height:1.25}
+.hub-by{color:var(--muted);font-size:17px;margin-top:6px}
+.ed2{background:#fff;border:1px solid #e6e2d8;border-radius:18px;padding:20px;margin-top:22px}
+.ed2-h{display:flex;align-items:center;gap:14px}
+.ed2-i{flex:none;width:62px;height:62px;border-radius:14px;background:#eef1f6;display:grid;place-items:center}
+.ed2-i svg{width:28px;height:28px}
+.ed2-t{flex:1;min-width:0}.ed2-t h2{font-size:24px;color:var(--ink);line-height:1.3}.ed2-t .en{font-size:19px;color:var(--muted)}
+.ed2-b{flex:none;font-size:14px;padding:3px 11px;border-radius:999px;background:#f0efec;color:#333}
+.ed2-b.free{background:#ddf3e4;color:#16774a}
+.ed2 p{color:var(--muted);font-size:16px;margin:12px 0 14px}
+.ed2 a.go{display:block;text-align:center;color:#fff;text-decoration:none;font-size:19px;padding:15px;border-radius:12px;transition:filter .15s}
+.ed2 a.go:hover{filter:brightness(1.12)}
+.go.teal{background:var(--teal)}.go.navy{background:var(--navy)}.go.red{background:var(--red)}
+.hub-f{border-top:1px solid #ddd8cc;margin-top:28px;padding-top:18px;color:var(--muted);font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.hub-f a{color:inherit}
+.hub-down{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff;border:1px solid #ddd8cc;color:var(--ink);text-decoration:none;font-size:20px;margin:-23px auto 0;position:relative}
+.units-h{font:700 14px var(--mono);letter-spacing:.14em;color:var(--red);margin:10px 0 14px}
+@media(max-width:560px){.hub{padding:16px 10px 4px}.hub-box{padding:24px 16px 20px}.hub h1{font-size:30px}.ed2-i{width:52px;height:52px}.ed2-t h2{font-size:21px}.ed2-t .en{font-size:16px}}
+footer{font-size:14px;color:#9a9486;padding:0 24px 40px}
+.lhead{background:var(--navy);color:#fff;padding:22px 24px 40px}
+.lhead .back{display:inline-flex;align-items:center;gap:6px;color:#c8d3ea;text-decoration:none;font-size:15px;padding:6px 12px 6px 8px;border:1px solid rgba(255,255,255,.25);border-radius:999px}
+.lhead .back:hover{background:rgba(255,255,255,.1);color:#fff}
+.lhead .k{font:700 14px var(--mono);letter-spacing:.16em;color:#7fd1c2;margin-top:26px}
+.lhead h1{font-size:40px;font-weight:900;margin-top:6px;line-height:1.25}
+.lhead p{color:#c8d3ea;font-size:17px;margin-top:10px}
+@media(max-width:560px){.lhead h1{font-size:32px}}
+</style>
+</head>
+<body>
+<header class="lhead"><div class="wrap">
+  <a class="back" href="../">← 回總入口</a>
+  <div class="k">PUBLIC EDITION · v1.0</div>
+  <h1>公開學習版</h1>
+  <p>13 個教學單元：核心知識、課前預習與課後複習。依 2025 AHA CPR &amp; ECC 指引整理。<br>教材作者：懷顥（Hwai Haw）</p>
+</div></header>
+<main><div class="wrap">
+    <div class="grid">
+    <a class="card" href="../intro/">
+      <div class="no">UNIT 00</div>
+      <h2>課程導覽與系統性評估</h2><div class="en">Systematic Approach</div>
+      <p>叫叫 CAB → 活人／死人</p>
+      <div class="meta"><span class="tag">2025 AHA</span><span class="tag">18 頁</span></div>
+    </a>
+    <a class="card" href="../cpr/">
+      <div class="no">UNIT 01</div>
+      <h2>高品質 CPR</h2><div class="en">High-Quality CPR</div>
+      <p>BLS、AED、團隊 CPR</p>
+      <div class="meta"><span class="tag">2025 AHA</span><span class="tag">19 頁</span></div>
+    </a>
+    <a class="card" href="../airway/">
+      <div class="no">UNIT 02</div>
+      <h2>呼吸道處置</h2><div class="en">Airway Management</div>
+      <p>BVM、進階呼吸道、ETCO₂</p>
+      <div class="meta"><span class="tag">2025 AHA</span><span class="tag">21 頁</span></div>
+    </a>
+    <a class="card" href="../rhythms/">
+      <div class="no">UNIT 03</div>
+      <h2>ACLS 必會心律</h2><div class="en">Rhythm Recognition</div>
+      <p>心跳停止、心搏過緩、心搏過速心律</p>
+      <div class="meta"><span class="tag">2025 AHA</span><span class="tag">26 頁</span></div>
+    </a>
+    <a class="card" href="../cardiac-arrest/">
+      <div class="no">UNIT 04–05</div>
+      <h2>心臟停止</h2><div class="en">Cardiac Arrest</div>
+      <p>流程圖、VF/pVT 電擊與藥物、PEA/Asystole、5H5T、高品質 CPR、Megacode</p>
+      <div class="meta"><span class="tag">2025 AHA</span><span class="tag">16 頁</span></div>
+    </a>
+    <a class="card" href="../bradycardia/">
+      <div class="no">UNIT 06</div>
+      <h2>心搏過緩</h2><div class="en">Bradycardia</div>
+      <p>Atropine、經皮心律調節、點滴</p>
+      <div class="meta"><span class="tag">2025 AHA</span><span class="tag">15 頁</span></div>
+    </a>
+    <a class="card" href="../tachycardia/">
+      <div class="no">UNIT 07</div>
+      <h2>心搏過速</h2><div class="en">Tachycardia</div>
+      <p>穩定 vs 不穩定、同步電擊、藥物</p>
+      <div class="meta"><span class="tag">2025 AHA</span><span class="tag">18 頁</span></div>
+    </a>
+    <a class="card" href="../acs/">
+      <div class="no">UNIT 08</div>
+      <h2>急性冠心症</h2><div class="en">Acute Coronary Syndromes</div>
+      <p>辨識、STEMI 再灌流、初始處置</p>
+      <div class="meta"><span class="tag">2025 AHA</span><span class="tag">24 頁</span></div>
+    </a>
+    <a class="card" href="../stroke/">
+      <div class="no">UNIT 09</div>
+      <h2>急性中風</h2><div class="en">Acute Stroke</div>
+      <p>辨識、時間目標、再灌流</p>
+      <div class="meta"><span class="tag">2025 AHA</span><span class="tag">20 頁</span></div>
+    </a>
+    <a class="card" href="../post-arrest/">
+      <div class="no">UNIT 10</div>
+      <h2>復甦後照護</h2><div class="en">Post–Cardiac Arrest Care</div>
+      <p>氧合、血壓、心導管、體溫控制</p>
+      <div class="meta"><span class="tag">2025 AHA</span><span class="tag">17 頁</span></div>
+    </a>
+    <a class="card" href="../team-megacode/">
+      <div class="no">UNIT 11</div>
+      <h2>團隊動力學與 Megacode</h2><div class="en">Team Dynamics</div>
+      <p>角色、迴路式溝通、Megacode</p>
+      <div class="meta"><span class="tag">2025 AHA</span><span class="tag">18 頁</span></div>
+    </a>
+    <a class="card" href="../special/">
+      <div class="no">UNIT 12</div>
+      <h2>特殊情況的復甦</h2><div class="en">Special Circumstances</div>
+      <p>懷孕、過敏、環境、中毒、電解質</p>
+      <div class="meta"><span class="tag">2025 AHA</span><span class="tag">21 頁</span></div>
+    </a>
+    <a class="card" href="../shock/">
+      <div class="no">UNIT 13</div>
+      <h2>急性肺水腫、低血壓與休克</h2><div class="en">Pulmonary Edema &amp; Shock</div>
+      <p>Rate–Volume–Pump、升壓劑、心因性休克</p>
+      <div class="meta"><span class="tag">2025 AHA</span><span class="tag">23 頁</span></div>
+    </a>
+  </div>
+  <p class="help"><b>操作：</b>← → 翻頁 · F 全螢幕 · N 講者備註 · P 列印（16:9 PDF）· 網址加 <b>#頁碼</b> 直接跳頁；手機自動切換直式閱讀。</p>
+</div></main>
+<footer><div class="wrap">本投影片供教學與課前預習使用，不能取代 AHA 官方課程與教材；臨床處置請依病人狀況與院內規範。<br>© 2026 懷顥（Hwai Haw）· ACLS 教學投影片 公開版 v1.0 · 原始網站 <a href="https://hh4832.github.io/acls-public/" style="color:inherit">hh4832.github.io/acls-public</a> · 內容以 CC BY-NC-SA 4.0 授權，程式碼（shared/）以 MIT 授權。教材作者不一定是本次授課講師。</div></footer>
+</body>
+</html>
