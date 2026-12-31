@@ -177,3 +177,11 @@ body.m #mnav{display:flex;position:fixed;left:0;right:0;bottom:0;height:calc(52p
   .slide{position:relative;display:block!important;width:1600px;height:900px;page-break-after:always;break-after:page}
   #bar,#help,#notes{display:none!important}
 }
+
+/* ---------- 作者識別（brand.js）---------- */
+.slide-foot{position:absolute;left:84px;right:180px;bottom:6px;font:500 12px var(--mono);letter-spacing:.02em;color:#a29c8e;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;user-select:none}
+.slide.title .slide-foot,.slide.divider .slide-foot{color:rgba(200,211,234,.6)}
+.slide svg .wm{fill:#8a8578;opacity:.45;pointer-events:none;font-family:var(--mono)}
+body.m .slide .slide-foot{position:static;display:block;margin-top:22px;font-size:13px;white-space:normal;overflow:visible}
+body.m .slide.title .slide-foot{padding:0 34px 24px}
+@media print{.slide-foot{color:#8f897b!important;opacity:1}}
