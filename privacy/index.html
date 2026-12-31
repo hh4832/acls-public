@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隱私權政策｜ACLS 教學資源</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f5f0;--paper:#fff;--ink:#1b2333;--muted:#5d6678;--line:#d9d4c7;--navy:#14284b;--red:#b3122e;--teal:#0f6e6e;--amber:#a86a00;
+  --font:"Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.6}
+header{background:var(--navy);color:#fff;padding:64px 24px 56px}
+.wrap{max-width:1080px;margin:0 auto}
+.kicker{font:700 15px var(--mono);letter-spacing:.18em;color:#ff8f9f;text-transform:uppercase}
+h1{font-size:44px;font-weight:900;line-height:1.25;margin-top:10px}
+header p{color:#c8d3ea;font-size:18px;margin-top:14px}
+main{padding:44px 24px 64px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
+a.card{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--red);border-radius:14px;padding:22px 24px;color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}
+a.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(20,40,75,.12)}
+a.card.teal{border-top-color:var(--teal)}a.card.navy{border-top-color:var(--navy)}
+.no{font:700 15px var(--mono);color:var(--red);letter-spacing:.08em}
+.card h2{font-size:26px;color:var(--navy);margin-top:4px;line-height:1.3}
+.card .en{font-size:16px;color:var(--muted)}
+.card p{font-size:16px;color:var(--muted);margin-top:12px;flex:1}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.tag{font:700 13px var(--mono);padding:3px 10px;border-radius:6px;background:#eef1f6;color:var(--navy)}
+.help{margin-top:40px;font-size:15px;color:var(--muted)}
+.help b{color:var(--navy)}
+a.card.soon{opacity:.55;pointer-events:none;border-top-color:#9a9486}
+.hub{max-width:760px;margin:0 auto;padding:40px 20px 8px}
+.hub-box{background:#f5f3ee;border:1px solid #e3ded2;border-radius:22px;padding:34px 28px 26px}
+.hub-k{font:500 15px var(--font);letter-spacing:.04em;color:var(--red)}
+.hub h1{font-size:38px;color:var(--navy);margin-top:4px;line-height:1.25}
+.hub-by{color:var(--muted);font-size:17px;margin-top:6px}
+.ed2{background:#fff;border:1px solid #e6e2d8;border-radius:18px;padding:20px;margin-top:22px}
+.ed2-h{display:flex;align-items:center;gap:14px}
+.ed2-i{flex:none;width:62px;height:62px;border-radius:14px;background:#eef1f6;display:grid;place-items:center}
+.ed2-i svg{width:28px;height:28px}
+.ed2-t{flex:1;min-width:0}.ed2-t h2{font-size:24px;color:var(--ink);line-height:1.3}.ed2-t .en{font-size:19px;color:var(--muted)}
+.ed2-b{flex:none;font-size:14px;padding:3px 11px;border-radius:999px;background:#f0efec;color:#333}
+.ed2-b.free{background:#ddf3e4;color:#16774a}
+.ed2 p{color:var(--muted);font-size:16px;margin:12px 0 14px}
+.ed2 a.go{display:block;text-align:center;color:#fff;text-decoration:none;font-size:19px;padding:15px;border-radius:12px;transition:filter .15s}
+.ed2 a.go:hover{filter:brightness(1.12)}
+.go.teal{background:var(--teal)}.go.navy{background:var(--navy)}.go.red{background:var(--red)}
+.hub-f{border-top:1px solid #ddd8cc;margin-top:28px;padding-top:18px;color:var(--muted);font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.hub-f a{color:inherit}
+.hub-down{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff;border:1px solid #ddd8cc;color:var(--ink);text-decoration:none;font-size:20px;margin:-23px auto 0;position:relative}
+.units-h{font:700 14px var(--mono);letter-spacing:.14em;color:var(--red);margin:10px 0 14px}
+@media(max-width:560px){.hub{padding:16px 10px 4px}.hub-box{padding:24px 16px 20px}.hub h1{font-size:30px}.ed2-i{width:52px;height:52px}.ed2-t h2{font-size:21px}.ed2-t .en{font-size:16px}}
+footer{font-size:14px;color:#9a9486;padding:0 24px 40px}
+.lhead{background:var(--navy);color:#fff;padding:22px 24px 40px}
+.lhead .back{display:inline-flex;align-items:center;gap:6px;color:#c8d3ea;text-decoration:none;font-size:15px;padding:6px 12px 6px 8px;border:1px solid rgba(255,255,255,.25);border-radius:999px}
+.lhead .back:hover{background:rgba(255,255,255,.1);color:#fff}
+.lhead .k{font:700 14px var(--mono);letter-spacing:.16em;color:#7fd1c2;margin-top:26px}
+.lhead h1{font-size:40px;font-weight:900;margin-top:6px;line-height:1.25}
+.lhead p{color:#c8d3ea;font-size:17px;margin-top:10px}
+@media(max-width:560px){.lhead h1{font-size:32px}}
+.doc{max-width:760px;margin:0 auto;padding:28px 20px 60px}
+.doc h2{font-size:21px;color:var(--navy);margin:28px 0 8px}
+.doc p,.doc li{font-size:16px;line-height:1.8;color:var(--ink)}
+.doc ul{padding-left:22px;margin:6px 0}
+.doc .upd{color:var(--muted);font-size:14px}
+.lhead{background:var(--navy);color:#fff;padding:22px 24px 34px}
+.lhead .back{display:inline-flex;align-items:center;gap:6px;color:#c8d3ea;text-decoration:none;font-size:15px;padding:6px 12px 6px 8px;border:1px solid rgba(255,255,255,.25);border-radius:999px}
+.lhead h1{font-size:34px;font-weight:900;margin-top:22px}
+</style>
+</head>
+<body>
+<header class="lhead"><div class="wrap">
+  <a class="back" href="../">← 回總入口</a>
+  <h1>隱私權政策</h1>
+</div></header>
+<main class="doc">
+<p class="upd">適用：ACLS 教學資源（公開學習版、授權教學版、完整講師版）｜最後更新：2026-12-31</p>
+
+<h2>一、公開學習版</h2>
+<p>公開學習版（hh4832.github.io/acls-public）不需要登入，不收集任何個人資料，也沒有使用分析或廣告追蹤。</p>
+
+<h2>二、授權教學版與完整講師版</h2>
+<p>這兩個版本只提供給經教材作者核准的帳號，使用 Google 帳號登入。我們收集與使用的資料如下：</p>
+<ul>
+  <li><b>Google 帳號資料</b>：登入時由 Google 提供的 email、姓名與帳號識別碼。只用來確認您是否獲得授權。</li>
+  <li><b>授權資料</b>：教材作者為您建立的授權編號、權限範圍、授權期間、姓名與備註。</li>
+  <li><b>使用紀錄</b>：最近登入時間、同意使用條款的時間與版本，以及授權的建立、修改、停權紀錄。</li>
+</ul>
+<p>每頁投影片會顯示您的授權編號，用來辨識授權來源；不會顯示您的 email。</p>
+
+<h2>三、資料存放與保護</h2>
+<ul>
+  <li>資料存放在 Supabase（雲端資料庫服務）；網站由 Vercel 提供。</li>
+  <li>只有教材作者（管理員）能查看授權名單；其他使用者無法看到彼此的資料。</li>
+  <li>登入狀態以加密的 session cookie 保存在您的瀏覽器，只用於維持登入，不用於追蹤。</li>
+</ul>
+
+<h2>四、不會做的事</h2>
+<ul>
+  <li>不出售、出租或分享您的資料給第三方。</li>
+  <li>不用於行銷或廣告。</li>
+  <li>不讀取您 Google 帳號裡的其他資料（信件、雲端硬碟、聯絡人等）。</li>
+</ul>
+
+<h2>五、瀏覽器本機設定</h2>
+<p>「授課設定」中的授課講師姓名只存在您的瀏覽器（sessionStorage 或 localStorage），不會上傳到伺服器；可隨時在「授課設定」按「清除設定」移除。</p>
+
+<h2>六、保存期間與刪除</h2>
+<p>授權期間內保存上述資料。授權結束或您要求刪除時，我們會停止授權並刪除可識別您的資料；為避免授權編號重複使用，編號本身會保留。如需查詢或刪除，請來信 <a href="mailto:hh4832@gmail.com">hh4832@gmail.com</a>。</p>
+
+<h2>七、聯絡方式</h2>
+<p>教材作者：懷顥（Hwai Haw）｜<a href="mailto:hh4832@gmail.com">hh4832@gmail.com</a></p>
+<p class="upd">本政策如有更新，會修改本頁並標示更新日期。</p>
+</main>
+</body>
+</html>
