@@ -124,7 +124,7 @@ table.ac tr.gstart td{border-top:3px solid #d9d4c7}
 #help{position:fixed;right:14px;top:12px;color:#8090ad;font:500 13px var(--mono);z-index:10;opacity:.75;user-select:none}
 #notes{position:fixed;left:0;right:0;bottom:5px;max-height:32vh;overflow:auto;background:rgba(14,22,38,.96);color:#e6ebf5;font-size:18px;line-height:1.6;padding:16px 26px;display:none;z-index:11;border-top:2px solid var(--red)}
 #notes.on{display:block}
-#notes::before{content:"講者備註 Speaker notes";display:block;font:700 13px var(--mono);letter-spacing:.14em;color:#ff8f9f;margin-bottom:6px}
+#notes::before{content:"補充說明";display:block;font:700 13px var(--mono);letter-spacing:.14em;color:#ff8f9f;margin-bottom:6px}
 .notes{display:none}
 #mnav{display:none}
 
