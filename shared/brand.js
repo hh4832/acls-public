@@ -17,6 +17,9 @@
     license: "CC BY-NC-SA 4.0"
   }, window.ACLS_SITE || {});
   const me = document.currentScript;
+  /* 受保護版本由伺服器在 HTML 加上 <meta name="acls-license">（只有授權編號，不含 email） */
+  const licMeta = document.querySelector('meta[name="acls-license"]');
+  const LIC = licMeta ? licMeta.getAttribute("content") || "" : "";
 
   /* ---- 授課講師姓名 ---- */
   const KEY = "acls-instructor", MAX = 40;
@@ -54,7 +57,7 @@
   function decorateDeck() {
     document.documentElement.setAttribute("data-edition", S.edition);
     /* 1) 每頁 Footer */
-    const foot = `© ${S.year} ${S.author} · ACLS 教學投影片 ${S.editionName} ${S.version} · ${S.origin} · ${S.license}`;
+    const foot = `© ${S.year} ${S.author} · ACLS 教學投影片 ${S.editionName} ${S.version} · ${S.origin} · ${S.license}` + (LIC ? ` · 授權編號 ${LIC}` : "");
     slides.forEach(s => {
       if (s.querySelector(":scope > .slide-foot")) return;
       const d = document.createElement("div");
@@ -122,6 +125,7 @@
 .acls-teach-dlg .row button.pri{background:#14284b;border-color:#14284b;color:#fff}
 .acls-teach-dlg button.x{border:0;background:none;font-size:22px;line-height:1;padding:2px 6px;color:#7a8191;float:right;margin:-8px -6px 0 0;cursor:pointer}
 .acls-teach-dlg .st{font-size:13px;color:#0f6e6e;min-height:18px;margin:10px 0 0}
+.acls-acct{margin-top:14px!important;font-size:13px!important;opacity:.85}.acls-acct a{color:inherit}
 @media(max-width:560px){.acls-teach-anchor{padding-top:64px!important}.acls-teach-btn{top:14px;right:14px;font-size:14px}}
 `;
     document.head.appendChild(css);
@@ -166,5 +170,14 @@
     });
     $(".clr").addEventListener("click", () => { Instructor.clear(); inp.value = ""; rem.checked = false; render(); st.textContent = "已清除"; });
     render();
+    if (LIC) {                                   /* 授權帳號資訊：授權編號、登出、（管理員）授權管理 */
+      const acct = document.createElement("p");
+      acct.className = "acls-acct";
+      const t = document.createElement("span"); t.textContent = "授權編號 " + LIC; acct.appendChild(t);
+      const links = [["/auth/logout", "登出"]];
+      if (licMeta.dataset.admin === "1") links.unshift(["/admin", "授權管理"]);
+      for (const [h, x] of links) { acct.appendChild(document.createTextNode(" · ")); const a = document.createElement("a"); a.href = h; a.textContent = x; acct.appendChild(a); }
+      (host.querySelector(".wrap") || host).appendChild(acct);
+    }
   }
 })();
